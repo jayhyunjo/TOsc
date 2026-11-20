@@ -79,3 +79,6 @@ asimov_curve: asimov_curve.o $(DIR_SRC)/TOsc.o
 
 asimov_ee: asimov_ee.o $(DIR_SRC)/TOsc.o
 	$(CC) -o $@ asimov_ee.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+asimov_mumu: asimov_mumu.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ asimov_mumu.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2

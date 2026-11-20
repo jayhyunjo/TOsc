@@ -1,0 +1,12 @@
+16:05:03 orchestrator up; waiting for dm80
+17:45:24 dm80 done: 19 files
+17:55:26 k400 row 33 done
+18:05:31 k400 row 34 done
+18:15:32 k400 row 35 done
+18:25:35 k400 row 36 done
+18:35:54 k400 row 37 done
+18:35:54 dm80 seed-2 replica start
+21:10:07 dm80 seed-2 done: 19 files
+21:10:21 extractions done
+21:10:21 OVERNIGHT COMPLETE
+16:50:30 overnight queue armed

@@ -73,3 +73,9 @@ diag_band3: diag_band3.o $(DIR_SRC)/TOsc.o
 
 diag_profile: diag_profile.o $(DIR_SRC)/TOsc.o
 	$(CC) -o $@ diag_profile.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+asimov_curve: asimov_curve.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ asimov_curve.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+asimov_ee: asimov_ee.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ asimov_ee.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2

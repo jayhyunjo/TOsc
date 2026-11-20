@@ -120,6 +120,11 @@ int main(int argc, char** argv)
   for(int j=0;j<n;j++)
     fprintf(f, "%d %.6f %.6f %.6f\n", j, P(0,j), sqrt(S(j,j)), sqrt(m2[j]/(NTOY-1)));
   fclose(f);
+  if(argc>4){// full covariance dump ("fullcov")
+    FILE *g = fopen(argv[4],"w");
+    for(int i=0;i<n;i++) for(int j2=0;j2<n;j2++) fprintf(g, "%.8g\n", S(i,j2));
+    fclose(g);
+  }
   printf("wrote %d bins\n", n);
   return 0;
 }

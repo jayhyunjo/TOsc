@@ -1,0 +1,165 @@
+# Toy-free localisation of the sensitivity discrepancy (2026-11-20)
+
+New tool: `asimov_curve.cxx`. For one dm2 it profiles the Asimov separation
+D(x) = (p3nu - p4nu)^T C4^-1 (p3nu - p4nu) over the degenerate family at fixed
+x = sin^2(2theta_mue), then reports the x at which D crosses the asymptotic CLs
+thresholds: D=3.841 (median limit), D=7.438 (+1sigma, weak edge), D=1.994
+(-1sigma, strong edge). No toys of any kind are involved.
+
+## Result (ratios ours/published)
+
+    dm2    median   -1sig   +1sig   width   | ours/gh_asimov
+    0.30   1.023    1.031   1.009   0.969   |  1.090
+    0.60   1.019    1.034   0.996   0.949   |  1.080
+    1.00   1.024    1.054   1.024   0.959   |  1.068
+    1.50   1.085    1.115   1.063   0.934   |  0.951
+    2.00   1.147    1.174   1.133   0.949   |  0.890
+    2.37   1.195    1.227   1.186   0.950   |  0.836
+    3.00   1.252    1.287   1.221   0.926   |  0.830
+    4.00   1.311    1.295   1.268   0.969   |  0.801
+   10.00   1.198    1.210   1.191   0.977   |  0.842
+   30.00   1.258    1.261   1.235   0.970   |  0.809
+   80.00   1.250    1.266   1.227   0.955   |  0.809
+
+## What this establishes
+
+1. Below ~1 eV^2 the toy-free curve reproduces the published median AND both
+   band edges to 2-5 percent, and the band width to within 3-5 percent.
+2. Above ~1.5 eV^2 it is 20-31 percent too weak, and median and both edges move
+   by the SAME factor (width ratio stays 0.93-0.98). The discrepancy is a pure
+   horizontal shift of the whole sensitivity family, not a change of width.
+3. So a 20-31 percent shift exists at the asymptotic level, where seeding,
+   capping, toy counts and the CLs quantile construction play no role at all.
+   Those cannot be what produces IT. Note this compares our asymptotic curve
+   against their toy median, and our own toys sit in between (1.085 at high
+   dm2), so whether the residual toy-level 8-13 percent has the same cause is
+   not settled here: the restricted toy rows decide that.
+
+## The constraint that makes this sharp
+
+Our DATA limit matches the published one at 0.993 (10-80 eV^2) and 1.006
+(1.3-4 eV^2). The data limit uses the SAME profiled chi2 and the SAME CLs
+construction; it differs only in which dataset is fed in. So the chi2 and the
+profiling cannot be globally wrong. Whatever differs must affect the Asimov /
+pseudo-experiment hypothesis while leaving the data profiling where it is.
+
+Direction: the published sensitivity is STRONGER (smaller x), so their profiled
+D at fixed x is LARGER by a factor ~1.5-1.7 (n=2, so 1.25^2). A larger profiled
+minimum means a MORE RESTRICTED family. A restriction can tighten the Asimov
+minimum while leaving the data minimum untouched if the data minimum already
+sits inside the allowed region.
+
+## Status of gh_asimov
+
+The published file also carries `gh_asimov`. It is not reproduced by any single
+Dchi2 threshold: ours/theirs runs 1.09, 1.08, 1.07 at low dm2 but 0.80-0.84 at
+high dm2, i.e. the disagreement changes sign. Published median/gh_asimov is
+1.04-1.065 below 1 eV^2 but 0.61-0.70 above, so in the published result the toy
+median is far stronger than their own Asimov at high dm2. Treat gh_asimov as an
+unidentified construction; the comparison targets remain gh_meas,
+gh_median_val and the two band edges.
+
+
+## Toy-level verdict on the hypothesis choice (rows 47/61/40, 15:17)
+
+Asimov-profiled fixed hypothesis (`-prof 1`) is REFUTED. It is worse than the
+current default on both observables, and the data curve is the veto:
+
+    config   dm2     data   median   left   right
+    final2   1.059   0.89   1.04     1.07   1.04
+    asimov   1.059   1.23   1.07     1.08   1.05
+    final2   2.371   1.01   1.21     1.25   1.24
+    asimov   2.371   1.06   1.23     1.20   1.23
+    final2  11.885   0.95   1.10     0.93   1.21
+    asimov  11.885   1.52   1.28     1.24   1.33
+
+The per-toy-profiling (`-fc 1`) legs were cancelled: ~1.75 h per row, and the
+implementation is a hybrid whose 4nu ensemble still sits at the data-profiled
+hypothesis. Hypothesis choice alone does not close the gap, which agrees with
+the toy-free table above.
+
+## The profiling rule is stated in the paper (resolves the open question)
+
+Methods, arxiv_src/MicroBooNE_SterileNeutrino.tex line 2140:
+
+  "The exclusion contour in any two-dimensional parameter space is obtained by
+   profiling the third free parameter. At any point in the two-dimensional
+   space, the value of the profiled parameter that minimises the chi2 with
+   respect to the data is chosen."
+
+So the third parameter is data-minimised, which is exactly the `scan_3p1_exact`
+default. The `-prof 1` and `-fc 1` alternatives are both wrong, consistent with
+the toy test that refuted `-prof 1`.
+
+## Toy-free curve under the paper rule (`-sel 1`)
+
+    dm2   median  -1sig  +1sig  width |  old min-D rule
+    0.60  0.975   0.956  0.971  1.021 |  1.019
+    1.00  1.001   1.036  1.007  0.961 |  1.024
+    1.50  1.069   1.098  1.048  0.935 |  1.085
+    2.37  1.190   1.216  1.183  0.960 |  1.195
+    4.00  0.955   0.930  0.966  1.055 |  1.311
+   10.00  1.088   1.029  1.134  1.142 |  1.198
+   30.00  1.078   0.979  1.132  1.213 |  1.258
+   80.00  1.104   0.990  1.144  1.208 |  1.250
+
+This reproduces the full toy scan (final2: 1.04 at 1.06, 1.21 at 2.37, 1.10 at
+11.9, 1.10 at 42.2) to within a couple of percent at every dm2. Two consequences:
+
+1. The toy pipeline is validated. It lands where the toy-free calculation under
+   the same rule says it should, so seeding, capping, counts, contour extraction
+   and quantiles are all behaving.
+2. Iteration is now ~5 min per dm2 instead of hours.
+
+## What actually remains
+
+Residual under the paper rule: 1.19 at the kink, 1.08-1.10 on the high-dm2
+plateau, 0.96-1.07 everywhere else. The shape is the issue, not a scale:
+OUR sensitivity minimum sits at dm2 ~ 4 (1.09e-3) while the PUBLISHED minimum
+sits at 2.37 (0.98e-3). Our dip is shallower and displaced upward in dm2.
+
+Note the 2023 PRL BNB-only sensitivity also bottoms out near 4-10 eV^2, and our
+BNB-only curve does too (min at 4). So the displaced dip is not obviously a BNB
+oscillation error; it is in how BNB and NuMI combine near the kink.
+
+## Correction on BNB-only
+
+There is no Nature BNB-only result. `BNB_only_3p1_App_*.root` in
+natureReproducer/data are the 2023 PRL BNB-only curves, shown in Nature only as
+dashed reference lines (Extended Data, Sensitivities). They are a different
+analysis and are NOT a certification target. The NuMI-only exclusion in that
+same figure IS from this analysis.
+
+
+## Clarification on the grid-bound tests
+
+The convention scan tested the t24 bound ONLY, and under min-D selection:
+capping t24 at the official 0.955 changed nothing (config A = baseline to 4
+digits, config C = config B). That does NOT exclude the grid geometry as the
+explanation. Config D showed the profiled minimum sits on the UPPER t14 branch,
+and the official lattice also bounds t14 to [1e-4, 0.9963] over 4000 log steps.
+For an upper-branch member t14 ~ 1 - x/(4*t24), which exceeds 0.9963 whenever
+t24 > ~x/0.0148: at x ~ 1.2e-3 every upper-branch member with t24 > ~0.08 is
+absent from the production lattice. Our profiled minimum lives exactly there.
+The t14 bound is the untested one and is the live candidate.
+
+## Tail checks while waiting for Xiangpan (16:25-16:50)
+
+1. Quantile-stage drop rate (ours): 3-4 toys of 1000 per row; counting dropped
+   toys as weak moves quantiles < 1%. Our quantile sample is complete. The
+   silent-drop mechanism (production func_quantiles removes toys whose first
+   contour graph does not span the dm2 row; First() per level, fragments lost)
+   cannot bias OUR curves, but would bias production's strong if their contour
+   fragmentation rate was high.
+2. 2-sigma asymptotic thresholds derived (Gaussian CLs): strong edge D=1.107,
+   weak edge D=13.366. Toy-free weak (+2s) edge / published: 1.03-1.19,
+   tracking OUR toys (1.04-1.23), not the published curve. Our toys are
+   internally consistent with asymptotics at 1 sigma AND 2 sigma.
+
+Picture: our pipeline is self-consistent (toys = asymptotics everywhere); the
+published median and weak-side edges are STRONGER than Gaussian-CLs asymptotics
+of our D at the kink and high dm2, the same regions where published median is
+far stronger than published gh_asimov (0.61-0.70). Consistent with production's
+per-toy-contour quantile sample losing weak/fragmented toys. Xiangpan's two
+numbers (profiled t24, median pseudo delta-chi2) discriminate this from a
+genuine D difference.

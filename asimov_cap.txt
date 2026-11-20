@@ -1,0 +1,8 @@
+RESULT dm2=        0.3  k=  50 tmax= 0.9550 branch= 0  med= 1.734417e-02  left= 2.458411e-02  right= 1.231729e-02  width= -0.300
+RESULT dm2=       2.37  k=  50 tmax= 0.9550 branch= 0  med= 1.172839e-03  left= 1.629799e-03  right= 8.471721e-04  width= -0.284
+RESULT dm2=          1  k=  50 tmax= 0.9550 branch= 0  med= 2.244219e-03  left= 3.169356e-03  right= 1.601840e-03  width= -0.296
+RESULT dm2=        1.5  k=  50 tmax= 0.9550 branch= 0  med= 1.436318e-03  left= 2.014301e-03  right= 1.031427e-03  width= -0.291
+RESULT dm2=         10  k=  50 tmax= 0.9550 branch= 0  med= 1.674160e-03  left= 2.338123e-03  right= 1.204394e-03  width= -0.288
+RESULT dm2=          4  k=  50 tmax= 0.9550 branch= 0  med= 1.498199e-03  left= 2.086594e-03  right= 1.079719e-03  width= -0.286
+RESULT dm2=         30  k=  50 tmax= 0.9550 branch= 0  med= 1.842442e-03  left= 2.572744e-03  right= 1.325377e-03  width= -0.288
+RESULT dm2=         80  k=  50 tmax= 0.9550 branch= 0  med= 1.845894e-03  left= 2.577001e-03  right= 1.328088e-03  width= -0.288

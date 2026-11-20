@@ -77,7 +77,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 
 int main(int argc, char** argv)
 {
-  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0;
+  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0;
   int seed_global = 20261119;
   int branchsel = 0;
   int profmode = 0;// 0 = choose hypothesis by profiling on DATA, 1 = on the 3nu Asimov// 0 = both t14 solutions, 1 = lower branch only, 2 = upper branch only// fixed seed for the two GLOBAL toy ensembles (see below)
@@ -94,6 +94,8 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-o")==0 )    { outdir = argv[i+1]; }
     if( strcmp(argv[i],"-row")==0 )  { stringstream c(argv[i+1]); c>>onerow; }
     if( strcmp(argv[i],"-crn")==0 )  { stringstream c(argv[i+1]); c>>crn; }
+    if( strcmp(argv[i],"-sub")==0 )  { stringstream c(argv[i+1]); c>>submode; }
+    if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
     if( strcmp(argv[i],"-fc")==0 )   { stringstream c(argv[i+1]); c>>fcmode; }
     if( strcmp(argv[i],"-toyflip")==0 ){ stringstream c(argv[i+1]); c>>toyflip; }
     if( strcmp(argv[i],"-toyclip")==0 ){ stringstream c(argv[i+1]); c>>toyclip; }
@@ -203,8 +205,10 @@ int main(int argc, char** argv)
   osc_test->Set_oscillation_pars(0, 0, 0, 0);
   osc_test->Apply_oscillation();
   osc_test->Set_apply_POT();
-  TMatrixD P3 = osc_test->matrix_tosc_eff_newworld_pred;
-  TMatrixD S3 = osc_test->matrix_tosc_eff_newworld_abs_syst_total;
+  int SUBLO = 0, SUBHI = osc_test->matrix_tosc_eff_newworld_pred.GetNcols()-1;
+  if( submode==2 ){ SUBLO = 26*7; SUBHI = 26*14 - 1; }// NuMI-only sub-analysis
+  TMatrixD P3 = osc_test->matrix_tosc_eff_newworld_pred.GetSub(0,0,SUBLO,SUBHI);
+  TMatrixD S3 = osc_test->matrix_tosc_eff_newworld_abs_syst_total.GetSub(SUBLO,SUBHI,SUBLO,SUBHI);
   TMatrixD C3inv = pearson_inv(P3, S3);
 
   //////////////////////////////////////////// ensemble A: 3nu pseudo for the p-value distribution
@@ -226,7 +230,7 @@ int main(int argc, char** argv)
   vector<double> x3(( size_t)ntoys*NB);
   vector<double> chi2_3_on_x3(ntoys);
   for(int i=1;i<=ntoys;i++){
-    const double *src = osc_test->map_matrix_tosc_toy_pred[i].GetMatrixArray();
+    const double *src = osc_test->map_matrix_tosc_toy_pred[i].GetMatrixArray() + SUBLO;
     copy(src, src+NB, x3.begin()+(size_t)(i-1)*NB);
   }
   for(int i=0;i<ntoys;i++) chi2_3_on_x3[i] = quadform_diff(&x3[(size_t)i*NB], p3raw, c3raw, NB, &buf[0]);
@@ -238,7 +242,7 @@ int main(int argc, char** argv)
   vector<double> xsm((size_t)nsm*NB);
   vector<double> chi2_3_on_xsm(nsm);
   for(int i=1;i<=nsm;i++){
-    const double *src = osc_test->map_matrix_tosc_toy_pred[i].GetMatrixArray();
+    const double *src = osc_test->map_matrix_tosc_toy_pred[i].GetMatrixArray() + SUBLO;
     copy(src, src+NB, xsm.begin()+(size_t)(i-1)*NB);
   }
   for(int i=0;i<nsm;i++) chi2_3_on_xsm[i] = quadform_diff(&xsm[(size_t)i*NB], p3raw, c3raw, NB, &buf[0]);
@@ -250,7 +254,8 @@ int main(int argc, char** argv)
   if( !crn ) osc_test->tosc_rand->SetSeed(0);
 
   osc_test->Set_meas2fitdata();
-  TMatrixD D = osc_test->matrix_tosc_fitdata_newworld;
+  TMatrixD D = osc_test->matrix_tosc_fitdata_newworld.GetSub(0,0,SUBLO,SUBHI);
+  if( asimovdata ) D = P3;// 3nu Asimov treated exactly like the data
   double chi2_3_data = quadform_diff(D.GetMatrixArray(), p3raw, c3raw, NB, &buf[0]);
   cout<<endl<<" ---> chi2_3nu(data) = "<<chi2_3_data
       <<"   [ntoys "<<ntoys<<", nSMtoys "<<nsm<<", grid "<<NUM_dm2<<"x"<<NUM_amp<<", k "<<n_t24<<"]"<<endl;
@@ -303,8 +308,8 @@ int main(int argc, char** argv)
         osc_test->Set_oscillation_pars(t_dm2, t14, t24, 0);
         osc_test->Apply_oscillation();
         osc_test->Set_apply_POT();
-        TMatrixD P4 = osc_test->matrix_tosc_eff_newworld_pred;
-        TMatrixD S4 = osc_test->matrix_tosc_eff_newworld_abs_syst_total;
+        TMatrixD P4 = osc_test->matrix_tosc_eff_newworld_pred.GetSub(0,0,SUBLO,SUBHI);
+        TMatrixD S4 = osc_test->matrix_tosc_eff_newworld_abs_syst_total.GetSub(SUBLO,SUBHI,SUBLO,SUBHI);
         TMatrixD C4inv = pearson_inv(P4, S4);
         const double *p4raw = P4.GetMatrixArray();
         const double *c4raw = C4inv.GetMatrixArray();
@@ -328,8 +333,8 @@ int main(int argc, char** argv)
     osc_test->Set_oscillation_pars(t_dm2, t_t14_d, t_t24_d, 0);
     osc_test->Apply_oscillation();
     osc_test->Set_apply_POT();
-    TMatrixD P4 = osc_test->matrix_tosc_eff_newworld_pred;
-    TMatrixD S4 = osc_test->matrix_tosc_eff_newworld_abs_syst_total;
+    TMatrixD P4 = osc_test->matrix_tosc_eff_newworld_pred.GetSub(0,0,SUBLO,SUBHI);
+    TMatrixD S4 = osc_test->matrix_tosc_eff_newworld_abs_syst_total.GetSub(SUBLO,SUBHI,SUBLO,SUBHI);
     TMatrixD C4inv = pearson_inv(P4, S4);
 
     // Common random numbers across grid points (variance reduction): the 4nu
@@ -347,7 +352,7 @@ int main(int argc, char** argv)
     const double *c4raw2 = C4inv.GetMatrixArray();
     vector<double> Dchi2_4vPseudo(ntoys), Dchi2_3vPseudo(ntoys);
     for(int i=0;i<ntoys;i++){
-      const double *x4 = osc_test->map_matrix_tosc_toy_pred[i+1].GetMatrixArray();
+      const double *x4 = osc_test->map_matrix_tosc_toy_pred[i+1].GetMatrixArray() + SUBLO;
       Dchi2_4vPseudo[i] = quadform_diff(x4, p4raw2, c4raw2, NB, &buf[0]) - quadform_diff(x4, p3raw, c3raw, NB, &buf[0]);
       Dchi2_3vPseudo[i] = quadform_diff(&x3[(size_t)i*NB], p4raw2, c4raw2, NB, &buf[0]) - chi2_3_on_x3[i];
     }
@@ -376,7 +381,7 @@ int main(int argc, char** argv)
       // fit_t24 code path as the data grids.
       vector<double> min4(ntoys,1e99), min3(ntoys,1e99), minsm(nsm,1e99);
       vector<const double*> x4raw(ntoys);
-      for(int i=0;i<ntoys;i++) x4raw[i] = osc_test->map_matrix_tosc_toy_pred[i+1].GetMatrixArray();
+      for(int i=0;i<ntoys;i++) x4raw[i] = osc_test->map_matrix_tosc_toy_pred[i+1].GetMatrixArray() + SUBLO;
       for(int k=0;k<n_t24;k++){
         double t24 = pow(10, lg_lo + (lg_hi-lg_lo)*( n_t24==1 ? 1.0 : double(k)/(n_t24-1) ));
         if( t24 < t_amp ) t24 = t_amp;
@@ -392,8 +397,8 @@ int main(int argc, char** argv)
           osc_test->Set_oscillation_pars(t_dm2, t14, t24, 0);
           osc_test->Apply_oscillation();
           osc_test->Set_apply_POT();
-          TMatrixD Ph = osc_test->matrix_tosc_eff_newworld_pred;
-          TMatrixD Sh = osc_test->matrix_tosc_eff_newworld_abs_syst_total;
+          TMatrixD Ph = osc_test->matrix_tosc_eff_newworld_pred.GetSub(0,0,SUBLO,SUBHI);
+          TMatrixD Sh = osc_test->matrix_tosc_eff_newworld_abs_syst_total.GetSub(SUBLO,SUBHI,SUBLO,SUBHI);
           TMatrixD Chinv = pearson_inv(Ph, Sh);
           const double *ph = Ph.GetMatrixArray();
           const double *chv = Chinv.GetMatrixArray();

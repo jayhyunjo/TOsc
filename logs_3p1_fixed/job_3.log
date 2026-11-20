@@ -1,0 +1,908 @@
+
+ ---> Hello TOsc
+
+
+ ---> Set_default_cv_cov
+
+      ---> default_cv_file       ./data_inputs/dataset_input/merge.root
+      ---> default_dirtadd_file  ./data_inputs/dataset_input/merge.root
+      ---> default_mcstat_file   ./data_inputs/dataset_input/0.log
+      ---> default_fluxXs_dir    ./data_inputs/dataset_input/hist_rootfiles/XsFlux_edit/
+      ---> default_detector_dir  ./data_inputs/dataset_input/hist_rootfiles/DetVar_edit/
+
+      ---> matrix_tosc_transform
+      ---> default_oldworld_rows  1092
+      ---> default_newworld_rows  364
+
+      ---> measurement
+        1,  bins 26, nueCC_FC_bnb_12_kine_reco_Enu_all
+        2,  bins 26, nueCC_PC_bnb_12_kine_reco_Enu_all
+        3,  bins 26, numuCC_nopi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+        4,  bins 26, numuCC_nopi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+        5,  bins 26, CCpi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+        6,  bins 26, CCpi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+        7,  bins 26, NCpi0_nonueCC_bnb_12_kine_reco_Enu_all
+        8,  bins 26, nueCC_FC_numi_44_kine_reco_Enu_all
+        9,  bins 26, nueCC_PC_numi_44_kine_reco_Enu_all
+       10,  bins 26, numuCC_nopi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       11,  bins 26, numuCC_nopi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       12,  bins 26, CCpi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       13,  bins 26, CCpi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       14,  bins 26, NCpi0_nonueCC_numi_44_kine_reco_Enu_all
+
+      ---> prediction
+        1,  bins 26, nueCC_FC_bnb_12_kine_reco_Enu_all
+        2,  bins 26, nueCC_PC_bnb_12_kine_reco_Enu_all
+        3,  bins 26, numuCC_nopi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+        4,  bins 26, numuCC_nopi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+        5,  bins 26, CCpi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+        6,  bins 26, CCpi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+        7,  bins 26, NCpi0_nonueCC_bnb_12_kine_reco_Enu_all
+        8,  bins 26, nueCC_FC_bnb_12_kine_reco_Enu_all
+        9,  bins 26, nueCC_PC_bnb_12_kine_reco_Enu_all
+       10,  bins 26, numuCC_nopi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+       11,  bins 26, numuCC_nopi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+       12,  bins 26, CCpi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+       13,  bins 26, CCpi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+       14,  bins 26, NCpi0_nonueCC_bnb_12_kine_reco_Enu_all
+       15,  bins 26, nueCC_FC_bnb_12_kine_reco_Enu_all
+       16,  bins 26, nueCC_PC_bnb_12_kine_reco_Enu_all
+       17,  bins 26, numuCC_nopi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+       18,  bins 26, numuCC_nopi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+       19,  bins 26, CCpi0_nonueCC_FC_bnb_12_kine_reco_Enu_all
+       20,  bins 26, CCpi0_nonueCC_PC_bnb_12_kine_reco_Enu_all
+       21,  bins 26, NCpi0_nonueCC_bnb_12_kine_reco_Enu_all
+       22,  bins 26, nueCC_FC_numi_44_kine_reco_Enu_all
+       23,  bins 26, nueCC_PC_numi_44_kine_reco_Enu_all
+       24,  bins 26, numuCC_nopi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       25,  bins 26, numuCC_nopi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       26,  bins 26, CCpi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       27,  bins 26, CCpi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       28,  bins 26, NCpi0_nonueCC_numi_44_kine_reco_Enu_all
+       29,  bins 26, nueCC_FC_numi_44_kine_reco_Enu_all
+       30,  bins 26, nueCC_PC_numi_44_kine_reco_Enu_all
+       31,  bins 26, numuCC_nopi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       32,  bins 26, numuCC_nopi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       33,  bins 26, CCpi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       34,  bins 26, CCpi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       35,  bins 26, NCpi0_nonueCC_numi_44_kine_reco_Enu_all
+       36,  bins 26, nueCC_FC_numi_44_kine_reco_Enu_all
+       37,  bins 26, nueCC_PC_numi_44_kine_reco_Enu_all
+       38,  bins 26, numuCC_nopi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       39,  bins 26, numuCC_nopi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       40,  bins 26, CCpi0_nonueCC_FC_numi_44_kine_reco_Enu_all
+       41,  bins 26, CCpi0_nonueCC_PC_numi_44_kine_reco_Enu_all
+       42,  bins 26, NCpi0_nonueCC_numi_44_kine_reco_Enu_all
+
+      ---> Dirt: additional uncertainty, Yes
+
+      ---> MCstat, Yes
+
+      ---> flux, Yes
+
+      ---> geant, Yes
+
+      ---> Xs, Yes
+
+      ---> detector, Yes
+
+ ---> Set_oscillation_base
+
+      ---> flag_NuMI_nueCC_from_intnue
+
+            ---> entries      31776     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 2.32038e+22	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_intrinsic_nue_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries      17371     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries      35391     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 2.87845e+22	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_intrinsic_nue_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries      21638     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries       1222     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 9.746e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_intrinsic_nue_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries        798     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries     106554     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 7.70275e+22	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_intrinsic_nue_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries      58639     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries      31417     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 2.47712e+22	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_intrinsic_nue_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries      19311     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_intrinsic.root   --> tree_nueCC_from_intnue_PC
+            ---> (self-check) work on pred_channel:  22,  oscillation mode: nue2nue   
+            ---> (self-check) work on pred_channel:  23,  oscillation mode: nue2nue   
+
+      ---> flag_NuMI_nueCC_from_overlaynumu
+
+            ---> entries         37     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries         83     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries         38     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries         98     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries         40     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries        106     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries         41     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries         83     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries        135     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries        302     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:  22,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:  23,  oscillation mode: numu2numu 
+
+      ---> flag_NuMI_nueCC_from_overlaynueNC
+
+            ---> entries          2     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          3     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          2     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries          1     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          4     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          4     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries          4     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:  22,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:  23,  oscillation mode: nueNC     
+
+      ---> flag_NuMI_nueCC_from_overlaynumuNC
+
+            ---> entries         61     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries         40     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries         64     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries         43     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries         73     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries         33     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries         80     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries         53     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries        200     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries        143     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:  22,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:  23,  oscillation mode: numuNC    
+
+      ---> flag_NuMI_numuCC_from_overlaynumu
+
+            ---> entries      16117     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries      48386     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      11354     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries      38286     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      15665     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries      45515     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      12598     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries      39933     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      35521     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries     120772     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:  24,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:  25,  oscillation mode: numu2numu 
+
+      ---> flag_NuMI_numuCC_from_overlaynueNC
+
+            ---> entries         81     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries         76     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries         42     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries         56     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries         60     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries         62     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries         67     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries         76     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries        173     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries        216     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:  24,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:  25,  oscillation mode: nueNC     
+
+      ---> flag_NuMI_numuCC_from_overlaynumuNC
+
+            ---> entries       1666     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries       2118     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       1313     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries       1843     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       1608     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries       1954     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       1554     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries       2043     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       4327     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries       5892     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:  24,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:  25,  oscillation mode: numuNC    
+
+      ---> flag_NuMI_CCpi0_from_overlaynumu
+
+            ---> entries       1772     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries       5679     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       1278     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries       5109     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       1696     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries       5599     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       1509     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries       5927     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       3967     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries      15844     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:  26,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:  27,  oscillation mode: numu2numu 
+
+      ---> flag_NuMI_CCpi0_from_overlaynueNC
+
+            ---> entries         14     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries         13     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries         16     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries         14     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries         21     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries         19     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries         11     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries         20     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries         43     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries         38     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:  26,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:  27,  oscillation mode: nueNC     
+
+      ---> flag_NuMI_CCpi0_from_overlaynumuNC
+
+            ---> entries        320     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries        375     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        287     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries        386     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        319     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries        367     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        355     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries        451     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        881     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries       1130     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:  26,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:  27,  oscillation mode: numuNC    
+
+      ---> flag_NuMI_NCpi0_from_overlaynumu
+
+            ---> entries       1821     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+
+            ---> entries       1449     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+
+            ---> entries       1758     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+
+            ---> entries       1840     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+
+            ---> entries       4532     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> (self-check) work on pred_channel:  28,  oscillation mode: numu2numu 
+
+      ---> flag_NuMI_NCpi0_from_overlaynueNC
+
+            ---> entries        130     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+
+            ---> entries        111     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+
+            ---> entries        138     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+
+            ---> entries        109     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+
+            ---> entries        288     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> (self-check) work on pred_channel:  28,  oscillation mode: nueNC     
+
+      ---> flag_NuMI_NCpi0_from_overlaynumuNC
+
+            ---> entries       2805     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 1.11674e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_nu_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+
+            ---> entries       2197     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 8.68535e+20	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_nu_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+
+            ---> entries       2765     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 1.0796e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_nu_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+
+            ---> entries       2861     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 9.97282e+20	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_nu_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+
+            ---> entries       7066     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 2.70209e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_nu_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> (self-check) work on pred_channel:  28,  oscillation mode: numuNC    
+
+      ---> flag_NuMI_nueCC_from_appnue
+
+            ---> entries      90535     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 3.1589e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_fullosc_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries      53616     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries      89058     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 3.26871e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_fullosc_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries      57400     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries      50371     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 1.71448e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_fullosc_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries      29577     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries      46856     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 1.67856e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_fullosc_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries      29918     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries     106303     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 3.85168e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_fullosc_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries      67967     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_nueCC_from_appnue_PC
+            ---> (self-check) work on pred_channel:  36,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  37,  oscillation mode: numu2nue  
+
+      ---> flag_NuMI_numuCC_from_appnue
+
+            ---> entries       8140     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 3.1589e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_fullosc_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries      18064     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries       8021     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 3.26871e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_fullosc_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries      18855     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries       4494     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 1.71448e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_fullosc_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries       9286     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries       4167     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 1.67856e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_fullosc_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries       9679     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries      10100     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 3.85168e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_fullosc_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries      22669     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_numuCC_from_appnue_PC
+            ---> (self-check) work on pred_channel:  38,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  39,  oscillation mode: numu2nue  
+
+      ---> flag_NuMI_CCpi0_from_appnue
+
+            ---> entries       2157     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 3.1589e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_fullosc_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+            ---> entries       3901     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       2141     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 3.26871e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_fullosc_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+            ---> entries       4376     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       1205     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 1.71448e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_fullosc_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+            ---> entries       2215     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       1152     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 1.67856e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_fullosc_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+            ---> entries       2281     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       2568     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 3.85168e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_fullosc_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> entries       5096     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_CCpi0_from_appnue_PC
+            ---> (self-check) work on pred_channel:  40,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  41,  oscillation mode: numu2nue  
+
+      ---> flag_NuMI_NCpi0_from_appnue
+
+            ---> entries      19007     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_FHC_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 3.1589e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_fhc_fullosc_overlay.root
+            ---> DD POT 1.97e+20	./data_inputs/dataset_input/run1_fhc_data_numi.root
+
+            ---> entries      18348     ./data_inputs/dataset_input/roofile_obj_NuMI_run1_RHC_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 3.26871e+21	./data_inputs/dataset_input/checkout_prodgenie_run1_rhc_fullosc_overlay.root
+            ---> DD POT 5.9e+19	./data_inputs/dataset_input/run1_rhc_data_numi.root
+
+            ---> entries       9915     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_FHC_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 1.71448e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_fhc_fullosc_overlay.root
+            ---> DD POT 1.28e+20	./data_inputs/dataset_input/run2_fhc_data_numi.root
+
+            ---> entries       9070     ./data_inputs/dataset_input/roofile_obj_NuMI_run2_RHC_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 1.67856e+21	./data_inputs/dataset_input/checkout_prodgenie_run2_rhc_fullosc_overlay.root
+            ---> DD POT 2.16e+20	./data_inputs/dataset_input/run2_rhc_data_numi.root
+
+            ---> entries      21270     ./data_inputs/dataset_input/roofile_obj_NuMI_run3_RHC_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 3.85168e+21	./data_inputs/dataset_input/checkout_prodgenie_run3_rhc_fullosc_overlay.root
+            ---> DD POT 4.54e+20	./data_inputs/dataset_input/run3_rhc_data_numi.root
+            ---> (self-check) work on pred_channel:  42,  oscillation mode: numu2nue  
+
+      ---> flag_BNB_nueCC_from_intnue
+
+            ---> entries      17570     ./data_inputs/dataset_input/roofile_obj_BNB_run1_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 3.99791e+22	./data_inputs/dataset_input/checkout_prodgenie_bnb_intrinsic_nue_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries      11112     ./data_inputs/dataset_input/roofile_obj_BNB_run1_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries      55623     ./data_inputs/dataset_input/roofile_obj_BNB_run2_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 1.24584e+23	./data_inputs/dataset_input/checkout_prodgenie_bnb_intrinsic_nue_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries      34235     ./data_inputs/dataset_input/roofile_obj_BNB_run2_intrinsic.root   --> tree_nueCC_from_intnue_PC
+
+            ---> entries      39777     ./data_inputs/dataset_input/roofile_obj_BNB_run3_intrinsic.root   --> tree_nueCC_from_intnue_FC
+            ---> MC POT 8.84158e+22	./data_inputs/dataset_input/checkout_prodgenie_bnb_intrinsic_nue_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries      24813     ./data_inputs/dataset_input/roofile_obj_BNB_run3_intrinsic.root   --> tree_nueCC_from_intnue_PC
+            ---> (self-check) work on pred_channel:   1,  oscillation mode: nue2nue   
+            ---> (self-check) work on pred_channel:   2,  oscillation mode: nue2nue   
+
+      ---> flag_BNB_nueCC_from_overlaynumu
+
+            ---> entries         27     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries         37     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries         28     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries         40     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+
+            ---> entries         25     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynumu_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries         30     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:   1,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:   2,  oscillation mode: numu2numu 
+
+      ---> flag_BNB_nueCC_from_overlaynueNC
+
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+
+            ---> entries          0     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries          1     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:   1,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:   2,  oscillation mode: nueNC     
+
+      ---> flag_BNB_nueCC_from_overlaynumuNC
+
+            ---> entries         26     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries         15     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries         53     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries         20     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+
+            ---> entries         31     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries         19     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_nueCC_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:   1,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:   2,  oscillation mode: numuNC    
+
+      ---> flag_BNB_numuCC_from_overlaynumu
+
+            ---> entries      32721     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries      76010     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      41744     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries      96604     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+
+            ---> entries      32116     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynumu_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries      74850     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:   3,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:   4,  oscillation mode: numu2numu 
+
+      ---> flag_BNB_numuCC_from_overlaynueNC
+
+            ---> entries         25     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries         17     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries         22     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries         23     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+
+            ---> entries         22     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries         25     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:   3,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:   4,  oscillation mode: nueNC     
+
+      ---> flag_BNB_numuCC_from_overlaynumuNC
+
+            ---> entries       1918     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries       1772     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       2319     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries       2210     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+
+            ---> entries       1891     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries       1771     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_numuCC_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:   3,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:   4,  oscillation mode: numuNC    
+
+      ---> flag_BNB_CCpi0_from_overlaynumu
+
+            ---> entries       3243     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries       5952     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       4064     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries       7432     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+
+            ---> entries       3202     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries       5873     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynumu_PC
+            ---> (self-check) work on pred_channel:   5,  oscillation mode: numu2numu 
+            ---> (self-check) work on pred_channel:   6,  oscillation mode: numu2numu 
+
+      ---> flag_BNB_CCpi0_from_overlaynueNC
+
+            ---> entries          2     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries          3     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries         10     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries          5     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+
+            ---> entries          2     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries          5     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynueNC_PC
+            ---> (self-check) work on pred_channel:   5,  oscillation mode: nueNC     
+            ---> (self-check) work on pred_channel:   6,  oscillation mode: nueNC     
+
+      ---> flag_BNB_CCpi0_from_overlaynumuNC
+
+            ---> entries        267     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries        253     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        337     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries        316     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+
+            ---> entries        263     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_FC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries        250     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_CCpi0_from_overlaynumuNC_PC
+            ---> (self-check) work on pred_channel:   5,  oscillation mode: numuNC    
+            ---> (self-check) work on pred_channel:   6,  oscillation mode: numuNC    
+
+      ---> flag_BNB_NCpi0_from_overlaynumu
+
+            ---> entries       2175     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+
+            ---> entries       2685     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+
+            ---> entries       2002     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_NCpi0_from_overlaynumu
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> (self-check) work on pred_channel:   7,  oscillation mode: numu2numu 
+
+      ---> flag_BNB_NCpi0_from_overlaynueNC xx
+
+            ---> entries         26     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+
+            ---> entries         29     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+
+            ---> entries         34     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_NCpi0_from_overlaynueNC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> (self-check) work on pred_channel:   7,  oscillation mode: nueNC     
+
+      ---> flag_BNB_NCpi0_from_overlaynumuNC
+
+            ---> entries       3955     ./data_inputs/dataset_input/roofile_obj_BNB_run1_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 7.2559e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+
+            ---> entries       4905     ./data_inputs/dataset_input/roofile_obj_BNB_run2_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 9.12846e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+
+            ---> entries       3756     ./data_inputs/dataset_input/roofile_obj_BNB_run3_nu_overlay.root   --> tree_NCpi0_from_overlaynumuNC
+            ---> MC POT 7.04498e+20	./data_inputs/dataset_input/checkout_prodgenie_bnb_nu_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> (self-check) work on pred_channel:   7,  oscillation mode: numuNC    
+
+      ---> flag_BNB_nueCC_from_appnue
+
+            ---> entries      94432     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 1.27926e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries      45164     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries      98736     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 1.31474e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries      45739     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_nueCC_from_appnue_PC
+
+            ---> entries      94269     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_nueCC_from_appnue_FC
+            ---> MC POT 1.27761e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries      44737     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_nueCC_from_appnue_PC
+            ---> (self-check) work on pred_channel:  15,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  16,  oscillation mode: numu2nue  
+
+      ---> flag_BNB_numuCC_from_appnue
+
+            ---> entries       9614     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 1.27926e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries      18907     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries      10179     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 1.31474e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries      18814     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_numuCC_from_appnue_PC
+
+            ---> entries      10003     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_numuCC_from_appnue_FC
+            ---> MC POT 1.27761e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries      18911     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_numuCC_from_appnue_PC
+            ---> (self-check) work on pred_channel:  17,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  18,  oscillation mode: numu2nue  
+
+      ---> flag_BNB_CCpi0_from_appnue
+
+            ---> entries       2528     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 1.27926e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+            ---> entries       3436     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       2563     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 1.31474e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+            ---> entries       3348     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_CCpi0_from_appnue_PC
+
+            ---> entries       2441     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_CCpi0_from_appnue_FC
+            ---> MC POT 1.27761e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> entries       3426     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_CCpi0_from_appnue_PC
+            ---> (self-check) work on pred_channel:  19,  oscillation mode: numu2nue  
+            ---> (self-check) work on pred_channel:  20,  oscillation mode: numu2nue  
+
+      ---> flag_BNB_NCpi0_from_appnue
+
+            ---> entries      16132     ./data_inputs/dataset_input/roofile_obj_BNB_run1_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 1.27926e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run1.root
+            ---> DD POT 1.42319e+20	./data_inputs/dataset_input/run1_data_bnb.root
+
+            ---> entries      16294     ./data_inputs/dataset_input/roofile_obj_BNB_run2_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 1.31474e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run2.root
+            ---> DD POT 2.5413e+20	./data_inputs/dataset_input/run2_data_bnb.root
+
+            ---> entries      16189     ./data_inputs/dataset_input/roofile_obj_BNB_run3_appnue.root   --> tree_NCpi0_from_appnue
+            ---> MC POT 1.27761e+21	./data_inputs/dataset_input/checkout_prodgenie_bnb_numu2nue_overlay_run3.root
+            ---> DD POT 2.40466e+20	./data_inputs/dataset_input/run3_data_bnb.root
+            ---> (self-check) work on pred_channel:  21,  oscillation mode: numu2nue  
+
+
+ ---> chi2_3nu(data) = 212.79   [ntoys 7000, nSMtoys 500, grid 60x60, k 50]
+     done     5 pts (ipt 79: cls_data 1.0018, t24hat 1)
+     done    10 pts (ipt 174: cls_data 0.8401, t24hat 1)
+     done    15 pts (ipt 269: cls_data 0.9947, t24hat 1)
+     done    20 pts (ipt 364: cls_data 1.0055, t24hat 1)
+     done    25 pts (ipt 459: cls_data 0.9213, t24hat 1)
+     done    30 pts (ipt 554: cls_data 1.0166, t24hat 1)
+     done    35 pts (ipt 649: cls_data 0.2141, t24hat 1)
+     done    40 pts (ipt 744: cls_data 0.9571, t24hat 1)
+     done    45 pts (ipt 839: cls_data 0.0000, t24hat 1)
+     done    50 pts (ipt 934: cls_data 0.5859, t24hat 1)
+     done    55 pts (ipt 1029: cls_data 0.9756, t24hat 1)
+     done    60 pts (ipt 1124: cls_data 0.0000, t24hat 0.102)
+     done    65 pts (ipt 1219: cls_data 0.8002, t24hat 1)
+     done    70 pts (ipt 1314: cls_data 0.0000, t24hat 1)
+     done    75 pts (ipt 1409: cls_data 0.0023, t24hat 0.101)
+     done    80 pts (ipt 1504: cls_data 0.9004, t24hat 1)
+     done    85 pts (ipt 1599: cls_data 0.0000, t24hat 0.0556)
+     done    90 pts (ipt 1694: cls_data 0.1356, t24hat 1)
+     done    95 pts (ipt 1789: cls_data 0.0000, t24hat 1)
+     done   100 pts (ipt 1884: cls_data 0.0000, t24hat 0.0318)
+     done   105 pts (ipt 1979: cls_data 0.0000, t24hat 1)
+     done   110 pts (ipt 2074: cls_data 0.0000, t24hat 0.0564)
+     done   115 pts (ipt 2169: cls_data 0.1644, t24hat 0.0224)
+     done   120 pts (ipt 2264: cls_data 0.0000, t24hat 1)
+     done   125 pts (ipt 2359: cls_data 0.0000, t24hat 1)
+     done   130 pts (ipt 2454: cls_data 0.0000, t24hat 1)
+     done   135 pts (ipt 2549: cls_data 0.0000, t24hat 0.0321)
+     done   140 pts (ipt 2644: cls_data 0.4799, t24hat 1)
+     done   145 pts (ipt 2739: cls_data 0.0000, t24hat 0.0817)
+     done   150 pts (ipt 2834: cls_data 0.0239, t24hat 1)
+     done   155 pts (ipt 2929: cls_data 0.0000, t24hat 1)
+     done   160 pts (ipt 3024: cls_data 0.0000, t24hat 0.0255)
+     done   165 pts (ipt 3119: cls_data 0.0000, t24hat 1)
+     done   170 pts (ipt 3214: cls_data 0.0000, t24hat 0.0378)
+     done   175 pts (ipt 3309: cls_data 0.2306, t24hat 1)
+     done   180 pts (ipt 3404: cls_data 0.0000, t24hat 0.532)
+     done   185 pts (ipt 3499: cls_data 0.0000, t24hat 0.0419)
+     done   190 pts (ipt 3594: cls_data 0.0000, t24hat 1)
+
+ ---> job 3/19 finished, 190 points

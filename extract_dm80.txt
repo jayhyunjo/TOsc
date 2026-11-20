@@ -1,0 +1,26 @@
+
+Processing plot_3p1_exact.C("output_3p1_dm80", 80, 60)...
+ grid entries: 4800 (expect 4800),  SM toys: 1000
+ data contour points: 139
+   ... 100/1000 toy contours
+   ... 200/1000 toy contours
+   ... 300/1000 toy contours
+   ... 400/1000 toy contours
+   ... 500/1000 toy contours
+   ... 600/1000 toy contours
+   ... 700/1000 toy contours
+   ... 800/1000 toy contours
+   ... 900/1000 toy contours
+   ... 1000/1000 toy contours
+ usable toy contours: 1000
+ median sens points: 1880
+Info in <TCanvas::Print>: png file contour_3p1_exact.png has been created
+Info in <TCanvas::Print>: pdf file contour_3p1_exact.pdf has been created
+
+   dm2 (eV2)  |  this-data    pub-data  ratio |  this-med     pub-med  ratio
+       0.10   |  8.294e-02  8.189e-02   1.01 |  1.335e-01  1.256e-01   1.06
+       0.30   |  8.961e-03  9.086e-03   0.99 |  1.666e-02  1.695e-02   0.98
+       1.00   |  1.033e-03  1.025e-03   1.01 |  2.217e-03  2.192e-03   1.01
+       3.00   |  7.387e-04  8.950e-04   0.83 |  1.109e-03  9.717e-04   1.14
+      10.00   |  7.797e-04  7.659e-04   1.02 |  1.436e-03  1.396e-03   1.03
+      50.00   |  8.313e-04  8.135e-04   1.02 |  1.451e-03  1.496e-03   0.97

@@ -11,3 +11,15 @@
 21:10:21 OVERNIGHT COMPLETE
 16:50:30 overnight queue armed
 16:55:29 overnight2 armed
+16:58:41 stage0 numi_scan finished
+
+Processing regress_check.C...
+REGRESSION row40: 60 points compared, max |diff| over chi2d_min/Dchi2_data/t24_d = 0.000e+00  -> PASS
+16:58:42 stage1 regression checked
+17:05:19 stage2 NuMI-only extension done
+17:29:10 stage3 asimov-as-data rows done
+17:51:02 stage4 high-stat SM rows done
+18:09:56 stage5 toy-free appearance curve done
+18:18:46 stage6 toy-free ee curve done
+18:18:49 OVERNIGHT QUEUE COMPLETE
+18:29:22 stage8 toy-free mumu curve done

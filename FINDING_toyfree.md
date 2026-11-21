@@ -163,3 +163,31 @@ far stronger than published gh_asimov (0.61-0.70). Consistent with production's
 per-toy-contour quantile sample losing weak/fragmented toys. Xiangpan's two
 numbers (profiled t24, median pseudo delta-chi2) discriminate this from a
 genuine D difference.
+
+## Overnight results 2026-11-20 evening (stages 0-8; 60x60 grid still running)
+
+1. REGRESSION PASS exactly (0.000e+00 over 60 points): -sub/-asimovdata patches
+   do not perturb the default path.
+2. gh_asimov IDENTIFIED and REPRODUCED: it is the CLs curve with the 3nu Asimov
+   treated as the dataset. Ours/published = 0.95-1.04 at ALL nine rows,
+   including the kink (0.982) and plateau (0.99-1.01). Fourth published curve
+   reproduced (after data, NuMI-only low-dm2, and the low-dm2 median/bands).
+3. Consequence: published median / published asimov = 0.6-0.7 at dm2 >= 2.4,
+   while OUR median / OUR asimov-CLs = 0.9-1.1 (statistically expected for a
+   clean quantile-of-toys). Production's own median is inconsistent with
+   production's own Asimov in exactly the regions we cannot reproduce it.
+   Strongest evidence yet for the weak-toy truncation hypothesis.
+4. High-stat kink rows (4000 SM toys): med 1.218 at 2.371 (MC error ~1%),
+   med 1.133 / +1s 1.210 at 11.885. Residuals confirmed, not MC noise.
+5. Toy-free ee-disappearance AND numu-disappearance show the SAME shape:
+   match (0.92-1.04) below ~2.4 eV2, then 1.10-1.19 weak above ~3-4 eV2.
+   The plateau residual is GLOBAL across all three published planes.
+6. NuMI-only DATA exclusion: matches published at 0.98-1.02 below 2.4 eV2 and
+   1.05 at 42, but 1.09-1.19 weak at 4.2-21 eV2, exactly the dm2 window where
+   our chi2 was never certified against the official map (cached slices were
+   0.15 / 2.4 / 38 eV2 only). Ranged-download certification of slices at
+   dm2 = 4.2 / 6.0 / 9.5 / 15.1 running now (mapcheck4.sh).
+   If chi2 disagrees there: genuine NuMI chi2 bug in that dm2 window (would
+   not move the BNB-dominated combined curves much, ~0.5% weight).
+   If chi2 agrees: the published NuMI-only curve itself inherits the same
+   production toy/quantile effect as the medians.

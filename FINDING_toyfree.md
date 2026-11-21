@@ -226,3 +226,26 @@ the median of (vec_chi2_4v_on_3vPseudo - vec_chi2_3v_on_3vPseudo) at
 dm2=2.37, x=1e-3. Secondary question raised tonight: how exactly the published
 NuMI-only exclusion was computed (its weakness window does not match any
 mechanism on our side now that chi2 is certified there).
+
+## Post-midnight tests (01:00)
+
+9. TRUNCATION REFUTED quantitatively (trunc_fit.C): fitting a weak-toy drop
+   fraction f to the published median predicts the wrong weak edges wherever
+   the residual is large (kink: f=0.43 fits med but predicts +1s at 0.85 and
+   +2s at 0.65 of published; plateau rows similar). No single truncation can
+   explain median and weak edges together.
+10. THE SKEW LEDGER (same macro): our own med/asimov ratio vs production's,
+    row by row: 30: 1.050 vs 1.049; 40: 1.034 vs 1.030; 52: 0.616 vs 0.622;
+    66: 0.669 vs 0.654 (all match!); 47: 0.867 vs 0.699; 56: 0.875 vs 0.814;
+    61: 0.747 vs 0.662; 72: 0.728 vs 0.657 (ours weaker). The med-below-asimov
+    skew is REAL, non-Gaussian-toy induced (capping+Poisson), and reproduced
+    exactly at the rows where our median matches. The entire remaining median
+    residual = a skew-STRENGTH difference at rows 47/56/61/72.
+11. Poisson stat IS in our toys (TOsc.cxx Set_toy_variations line ~79:
+    PoissonD on the capped universe): the missing-stat hypothesis is dead.
+12. RUNNING (01:03): -smdata variant: SM pseudo-experiments thrown around the
+    DATA instead of the 3nu prediction (cov still 3nu). Fits every observation
+    qualitatively: imprints the BNB nue deficit on every pseudo-experiment
+    (stronger limits exactly at the kink, mildly on the plateau, nothing at
+    low dm2), leaves data curve / asimov curve / widths untouched. Rows
+    30 (control: must NOT move) / 47 / 61, 2000 SM toys.

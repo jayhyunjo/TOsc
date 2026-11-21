@@ -77,7 +77,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 
 int main(int argc, char** argv)
 {
-  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0;
+  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0;
   int seed_global = 20261119;
   int branchsel = 0;
   int profmode = 0;// 0 = choose hypothesis by profiling on DATA, 1 = on the 3nu Asimov// 0 = both t14 solutions, 1 = lower branch only, 2 = upper branch only// fixed seed for the two GLOBAL toy ensembles (see below)
@@ -96,6 +96,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-crn")==0 )  { stringstream c(argv[i+1]); c>>crn; }
     if( strcmp(argv[i],"-sub")==0 )  { stringstream c(argv[i+1]); c>>submode; }
     if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
+    if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
     if( strcmp(argv[i],"-fc")==0 )   { stringstream c(argv[i+1]); c>>fcmode; }
     if( strcmp(argv[i],"-toyflip")==0 ){ stringstream c(argv[i+1]); c>>toyflip; }
     if( strcmp(argv[i],"-toyclip")==0 ){ stringstream c(argv[i+1]); c>>toyclip; }
@@ -238,7 +239,20 @@ int main(int argc, char** argv)
   //////////////////////////////////////////// ensemble B: 3nu "SM toys" = pseudo-DATA for sensitivity
   //////////////////////////////////////////// (independent set; each treated exactly like data)
 
+  if( smdata ){
+    // VARIANT UNDER TEST: throw the SM pseudo-experiments around the DATA
+    // instead of the 3nu prediction (universe = data + syst fluct, capped,
+    // then Poisson). Covariance stays the 3nu one already loaded.
+    osc_test->Set_meas2fitdata();
+    osc_test->matrix_tosc_eff_newworld_pred = osc_test->matrix_tosc_fitdata_newworld;
+  }
   osc_test->Set_toy_variations(nsm);
+  if( smdata ){
+    // restore the 3nu prediction for everything downstream
+    osc_test->Set_oscillation_pars(0,0,0,0);
+    osc_test->Apply_oscillation();
+    osc_test->Set_apply_POT();
+  }
   vector<double> xsm((size_t)nsm*NB);
   vector<double> chi2_3_on_xsm(nsm);
   for(int i=1;i<=nsm;i++){

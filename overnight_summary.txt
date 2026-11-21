@@ -27,3 +27,16 @@ NuMI-only DATA exclusion, ours vs published (ratio):
   asimov   dm2= 11.885 | data  1.52 | med  1.28 | left  1.24 | right  1.33 | width 0.324 vs 0.293
 
 --- raw toy-free appearance (oa_*.txt) and ee (oe_*.txt) written, plot tomorrow
+
+--- stage9: 60x60 production-granularity grid vs published:
+60x60 grid vs published (ratios):
+  dm2    data   med    -1s    +1s    -2s    +2s
+  0.34   1.01   0.99   0.95   1.02   0.92   1.17
+  0.67   0.99   0.99   1.02   1.00   1.01   1.07
+  1.06   0.99   1.04   1.06   1.04   1.02   1.09
+  2.37   1.06   1.22   1.28   1.24   1.12   1.21
+  4.22   1.06   1.00   0.90   1.03   0.96   1.10
+ 11.88   0.92   1.10   0.99   1.17   0.76   1.17
+ 21.14   1.06   1.05   1.02   1.13   0.90   1.16
+ 42.17   1.12   1.09   0.95   1.16   0.93   1.21
+--- stage8: toy-free mumu curve in om_*.txt (compare tomorrow vs note_numuDIS file)

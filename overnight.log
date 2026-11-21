@@ -23,3 +23,6 @@ REGRESSION row40: 60 points compared, max |diff| over chi2d_min/Dchi2_data/t24_d
 18:18:46 stage6 toy-free ee curve done
 18:18:49 OVERNIGHT QUEUE COMPLETE
 18:29:22 stage8 toy-free mumu curve done
+20:26:03 stage9 60x60 grid done
+20:26:09 OVERNIGHT2 COMPLETE
+22:04:22 MAPCHECK4 COMPLETE

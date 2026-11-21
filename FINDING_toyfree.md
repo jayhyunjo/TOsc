@@ -191,3 +191,38 @@ genuine D difference.
    not move the BNB-dominated combined curves much, ~0.5% weight).
    If chi2 agrees: the published NuMI-only curve itself inherits the same
    production toy/quantile effect as the medians.
+
+## Final overnight results (22:04, read 00:56)
+
+7. chi2 certification EXTENDED to the previously untested window: map slices at
+   dm2 = 4.17 / 6.03 / 9.55 / 15.14 give rms 0.0018-0.0026 with the global-min
+   offset IDENTICAL across slices (104.2240-104.2247). Our chi2 is exact at
+   4-21 eV2 too. The NuMI-only data-curve mismatch there (1.09-1.19) is
+   therefore NOT a chi2 difference: it has to live in how the published
+   NuMI-only curve was produced (toy ensembles, profiling restriction, or the
+   provenance of NuMIonly_data in the reproducer file).
+8. 60x60 production-granularity grid: identical to final2 within MC scatter
+   (kink med 1.22, plateau 1.05-1.10, weak edge 1.13-1.17). Lattice pitch does
+   NOT move our quantiles; granularity is excluded as a mechanism in OUR
+   pipeline (it can still matter in theirs only via contour fragmentation).
+
+## Where this leaves the reproduction (summary for the morning)
+
+Reproduced against published: data curve (all dm2), gh_asimov (all dm2, 0.95-
+1.04), NuMI-only data below 2.4 eV2 and at 42 eV2, median+bands below ~2 eV2,
+band widths below the kink, chi2 against every certified map slice (now
+including 4-21 eV2), covariance vs HEPData.
+
+Not reproduced: toy-median and weak band edge above ~2.4 eV2 in ALL three
+planes (appearance 1.13-1.22, ee 1.10-1.22, mumu 1.10-1.16), the +2sigma edge
+at all dm2 (1.07-1.26), and the NuMI-only data curve at 4.2-21 eV2 (1.09-1.19).
+
+The one coherent explanation left standing: production's toy/quantile stage
+(the per-toy contour ensemble) sits strong of its own Asimov by 40-60% above
+2.4 eV2, which no clean quantile-of-toys reproduces; our ensemble sits exactly
+where Gaussian-CLs asymptotics of the certified chi2 puts it, at 1sigma AND
+2sigma. Open discriminator: Xiangpan's min_sin2_theta_24_val + min_chi2 and
+the median of (vec_chi2_4v_on_3vPseudo - vec_chi2_3v_on_3vPseudo) at
+dm2=2.37, x=1e-3. Secondary question raised tonight: how exactly the published
+NuMI-only exclusion was computed (its weakness window does not match any
+mechanism on our side now that chi2 is certified there).

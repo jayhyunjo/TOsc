@@ -249,3 +249,14 @@ mechanism on our side now that chi2 is certified there).
     (stronger limits exactly at the kink, mildly on the plateau, nothing at
     low dm2), leaves data curve / asimov curve / widths untouched. Rows
     30 (control: must NOT move) / 47 / 61, 2000 SM toys.
+13. SM-TOYS-AROUND-DATA REFUTED (01:11): everything goes far too strong
+    EVERYWHERE including the low-dm2 control (row 30: 0.955 -> 0.735, row 47
+    0.79, row 61 0.75). The data deficit imprints at all dm2, so production
+    did not bootstrap pseudo-experiments off the data. Control row worked as
+    designed.
+14. RUNNING (01:12, lastknobs.sh): the final two untested knobs, rows 47/61:
+    -crn 1 (common random numbers per grid point, in case production re-seeded
+    each grid-point job identically) and -t 7000 (the pdf-toy count the user
+    remembers; noisier p-values, more per-toy contour fragmentation).
+    After these, the LOCAL test space is exhausted; the remaining skew-strength
+    difference at rows 47/56/61/72 is Xiangpan's two numbers to settle.

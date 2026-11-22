@@ -260,3 +260,15 @@ mechanism on our side now that chi2 is certified there).
     remembers; noisier p-values, more per-toy contour fragmentation).
     After these, the LOCAL test space is exhausted; the remaining skew-strength
     difference at rows 47/56/61/72 is Xiangpan's two numbers to settle.
+15. FINAL KNOBS NULL (evaluated 22:10 Nov 21): CRN per-point ensembles gives
+    med 1.196/1.106 (rows 47/61) and 7000 pdf toys gives 1.219/1.101, both
+    identical to the clean reference (1.218/1.133) within MC. Randomness policy
+    and pdf-toy count are excluded.
+
+LOCAL TEST SPACE EXHAUSTED. Ledger: reproduced = data curve, gh_asimov, NuMI-
+only (except 4-21 eV2 strip), median+bands below ~2 eV2, chi2 vs every map
+slice, covariance vs HEPData, med/asimov skew at rows 30/40/52/66. Open =
+skew-strength difference at rows 47/56/61/72 (med 1.10-1.22, weak edges), the
++2sigma edge, and the NuMI-only 4-21 eV2 strip. All wait on Xiangpan's two
+numbers at (dm2 2.37, x 1e-3), plus the follow-up question of how the
+published NuMI-only exclusion was computed.

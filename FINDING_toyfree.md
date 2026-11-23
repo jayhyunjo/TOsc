@@ -333,3 +333,15 @@ dm2 wants the capped recipe. No single member of this family fits all rows.
 Data-curve ratios scatter +-6% across recipes (cannot discriminate). The
 decisive remaining question is the exact production recipe, including whether
 the pseudo-data ensembles and the chi2-distribution ensembles shared it.
+
+## NuMI-only strip CLOSED (12:31): it was the toy recipe
+
+NuMI-only data exclusion rerun with flip+rethrow: 52: 1.094->1.016,
+56: 1.126->1.027, 61: 1.120->1.026, 66: 1.191->1.072, control 47: 1.024->0.997.
+The 4-21 eV2 weak strip was the same recipe vintage as the plateau. Residual
+1.07 at row 66 plausibly the full-364-bin rejection caveat (production would
+reject on the 182 NuMI bins only) or scatter. Strong corroboration that the
+published curves, NuMI-only included, were produced with flip+rethrow toys.
+Remaining open: the ~15% kink core, and the low-dm2 tension (combined median
+prefers cap there: 0.955 vs 0.914), which suggests asking whether all published
+curves came from one toy-code version in one pass.

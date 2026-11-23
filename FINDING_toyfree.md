@@ -272,3 +272,22 @@ skew-strength difference at rows 47/56/61/72 (med 1.10-1.22, weak edges), the
 +2sigma edge, and the NuMI-only 4-21 eV2 strip. All wait on Xiangpan's two
 numbers at (dm2 2.37, x 1e-3), plus the follow-up question of how the
 published NuMI-only exclusion was computed.
+
+## Xiangpan's reply #1 (2026-11-21 evening)
+
+He reports: fitted sin2_t24 = 0.0107 at (dm2 2.37, x 1e-3) for real data, and
+median sensitivity = median of 1000 exclusion curves of 3nu-pseudo toys.
+Both IDENTICAL to ours (t24 0.0107 vs our 0.011; same construction). He did
+not yet give the pseudo Dchi2 number and asked where our "~3.8" came from
+(asymptotic shorthand; dropping it in favour of direct numbers).
+
+Our numbers at exactly his point (dm2=2.371, x=1e-3, t24=0.0107), 1000 capped
+Poisson 3nu pseudos, production seed (dchi2_median.cxx):
+  upper branch t14=0.97606: Asimov D = 2.81; median pseudo Dchi2 = 4.15
+                            (16th pct 0.60, 84th pct 8.08)
+  lower branch t14=0.02394: Asimov D = 4.03; median pseudo Dchi2 = 14.60
+His branch matters: ask his fitted t14. Everything upstream now certified
+identical: chi2 (vs his released map), fitted t24, construction. What remains:
+his median of (vec_chi2_4v_on_3vPseudo - vec_chi2_3v_on_3vPseudo) at that
+point vs our 4.15, and how many of his 1000 curves fail to cross dm2=2.37
+(the per-toy contour truncation probe).

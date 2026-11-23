@@ -82,3 +82,6 @@ asimov_ee: asimov_ee.o $(DIR_SRC)/TOsc.o
 
 asimov_mumu: asimov_mumu.o $(DIR_SRC)/TOsc.o
 	$(CC) -o $@ asimov_mumu.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+dchi2_median: dchi2_median.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ dchi2_median.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2

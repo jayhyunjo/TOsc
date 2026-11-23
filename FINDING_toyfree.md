@@ -319,3 +319,17 @@ Message to Xiangpan should now ask the RECIPE question directly: which
 negative-universe handling produced the published ensembles (flip+rethrow or
 cap), and whether low-dm2 and high-dm2 rows could have different vintages
 (e.g. reprocessed at different times).
+
+## Vintage ladder complete (11:35)
+
+  recipe                         row30   row36   row47   row61
+  cap, no rethrow (post-pub)     0.955     -     1.218   1.133
+  flip<2 + rethrow (final code)  0.914     -     1.199   1.030
+  flip<0.8 + rethrow (oldest)    0.900   0.919   1.151   1.007
+
+Monotone: more re-throwing -> stronger ensembles everywhere. Plateau solved by
+the production-era recipes; kink moves 1.22 -> 1.15 but keeps a ~15% core; low
+dm2 wants the capped recipe. No single member of this family fits all rows.
+Data-curve ratios scatter +-6% across recipes (cannot discriminate). The
+decisive remaining question is the exact production recipe, including whether
+the pseudo-data ensembles and the chi2-distribution ensembles shared it.

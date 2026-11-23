@@ -291,3 +291,31 @@ identical: chi2 (vs his released map), fitted t24, construction. What remains:
 his median of (vec_chi2_4v_on_3vPseudo - vec_chi2_3v_on_3vPseudo) at that
 point vs our 4.15, and how many of his 1000 curves fail to cross dm2=2.37
 (the per-toy contour truncation probe).
+
+## Git archaeology: the toy-recipe vintages (2026-11-21 ~11:00)
+
+Three documented negative-universe treatments in the repo history:
+  8f3c9c8 (oldest):   val<0 -> flip the bin if pred<0.8, else RE-THROW universe
+  ec53810 (Xiangpan's final, handed to Jesse): same but threshold pred<2
+  2284bcb (Jesse, POST-publication, "corrected negative pseudo generation"):
+                      cap at 0, no re-throw  <- what Xiangpan described on Slack
+Our final2 used the corrected recipe (-toyclip 1). The published curves were
+made with flip+re-throw. Xiangpan's "capping" Slack answer matches his CURRENT
+code ("my current case"), not the production-era code.
+
+## Production-era recipe test (-toyclip 0 = ec53810 behaviour), 2000 SM toys
+
+  row  dm2     data   med    -1s    +1s    -2s    +2s  | clip med (was)
+  30  0.335   0.924  0.914  0.828  0.976  0.829  1.037 |  0.955
+  47  2.371   0.991  1.199  1.195  1.163  1.089  1.141 |  1.218
+  61 11.885   0.948  1.030  0.958  1.120  0.911  1.102 |  1.133
+
+PLATEAU LARGELY EXPLAINED: med 1.133 -> 1.030, weak edge 1.21 -> 1.12,
++2sigma 1.23 -> 1.10. The kink is recipe-insensitive (1.22 -> 1.20). The
+low-dm2 control DEGRADES under flip (0.955 -> 0.914, strong edge 0.83), so no
+single recipe fits all rows yet. At Xiangpan's point the median pseudo Dchi2
+is 4.15 (cap) vs 4.61 (flip). Now testing the oldest vintage (pred<0.8).
+Message to Xiangpan should now ask the RECIPE question directly: which
+negative-universe handling produced the published ensembles (flip+rethrow or
+cap), and whether low-dm2 and high-dm2 rows could have different vintages
+(e.g. reprocessed at different times).

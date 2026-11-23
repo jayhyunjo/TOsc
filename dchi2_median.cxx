@@ -111,7 +111,7 @@ int main(int argc,char**argv){
                                Configure_Osc::default_mcstat_file,Configure_Osc::default_fluxXs_dir,
                                Configure_Osc::default_detector_dir);
   osc_test->Set_oscillation_base(Configure_Osc::default_eventlist_dir);
-  osc_test->flag_osc_appearance_only=false; osc_test->flag_toy_clip0=true;
+  osc_test->flag_osc_appearance_only=false; osc_test->flag_toy_clip0=(argc>1 && TString(argv[1])=="-clip");
   // 3nu
   osc_test->Set_oscillation_pars(0,0,0,0); osc_test->Apply_oscillation(); osc_test->Set_apply_POT();
   TMatrixD P3=osc_test->matrix_tosc_eff_newworld_pred;

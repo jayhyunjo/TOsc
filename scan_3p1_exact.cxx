@@ -78,6 +78,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 int main(int argc, char** argv)
 {
   int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0;
+  double toythresh = 2;
   int seed_global = 20261119;
   int branchsel = 0;
   int profmode = 0;// 0 = choose hypothesis by profiling on DATA, 1 = on the 3nu Asimov// 0 = both t14 solutions, 1 = lower branch only, 2 = upper branch only// fixed seed for the two GLOBAL toy ensembles (see below)
@@ -97,6 +98,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-sub")==0 )  { stringstream c(argv[i+1]); c>>submode; }
     if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
     if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
+    if( strcmp(argv[i],"-toythresh")==0 ){ stringstream c(argv[i+1]); c>>toythresh; }
     if( strcmp(argv[i],"-fc")==0 )   { stringstream c(argv[i+1]); c>>fcmode; }
     if( strcmp(argv[i],"-toyflip")==0 ){ stringstream c(argv[i+1]); c>>toyflip; }
     if( strcmp(argv[i],"-toyclip")==0 ){ stringstream c(argv[i+1]); c>>toyclip; }
@@ -200,6 +202,7 @@ int main(int argc, char** argv)
   osc_test->flag_osc_appearance_only = false;// FULL 3+1
   osc_test->flag_toy_flip_all = toyflip;
   osc_test->flag_toy_clip0 = toyclip;
+  osc_test->toy_flip_thresh = toythresh;
 
   //////////////////////////////////////////// H0 = 3nu reference
 

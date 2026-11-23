@@ -1,0 +1,2 @@
+FLIP RES branch 0 t14= 0.02394 t24=0.0107 : Asimov D =  4.0257 ; pseudo Dchi2 median = 15.4494  (16th pct 10.5684, 84th pct 21.0281)
+FLIP RES branch 1 t14= 0.97606 t24=0.0107 : Asimov D =  2.8094 ; pseudo Dchi2 median =  4.6064  (16th pct  0.2780, 84th pct  8.6535)

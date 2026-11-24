@@ -1,1 +1,12 @@
 16:57:57 overnight3 armed
+17:19:58 flipgrid done
+
+Processing vplots_flip.C...
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_data_flipgrid.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_median_flipgrid.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_bands_flipgrid.png has been created
+17:20:01 stage1-2 compare, plots, fragmentation done
+17:35:32 fliphi row 47 done
+17:51:24 fliphi row 61 done
+18:03:00 numi flip extension done
+18:03:00 OVERNIGHT3 COMPLETE

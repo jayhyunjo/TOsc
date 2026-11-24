@@ -5,8 +5,8 @@ void numiflip_compare(){
   auto ev=[](TGraph*g,double y)->double{ for(int k=0;k<g->GetN()-1;k++){double x0,y0,x1,y1;g->GetPoint(k,x0,y0);g->GetPoint(k+1,x1,y1);
     if((y0-y)*(y1-y)<=0&&y0!=y1&&x0>0&&x1>0) return exp(log(x0)+(log(x1)-log(x0))*(log(y/y0))/(log(y1/y0)));} return -1.;};
   printf("\nNuMI-only DATA, production-era toy recipe (flip+rethrow), ours vs published:\n row   dm2      ours        pub       ratio\n");
-  int rows[5]={47,52,56,61,66};
-  for(int ir=0;ir<5;ir++){ int ROW=rows[ir];
+  int rows[9]={30,36,40,47,52,56,61,66,72};
+  for(int ir=0;ir<9;ir++){ int ROW=rows[ir];
     TChain ch("tree"); ch.Add(TString::Format("test_numiflip_r%d/*.root",ROW));
     if(ch.GetEntries()==0) continue;
     int idm2,iamp; double cls;

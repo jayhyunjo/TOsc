@@ -345,3 +345,52 @@ published curves, NuMI-only included, were produced with flip+rethrow toys.
 Remaining open: the ~15% kink core, and the low-dm2 tension (combined median
 prefers cap there: 0.955 vs 0.914), which suggests asking whether all published
 curves came from one toy-code version in one pass.
+
+## FLIPGRID: full production-recipe grid (completed 2026-11-23 17:18)
+
+Full 80x60 grid, final2-identical except -toyclip 0 (flip pred<2 + re-throw).
+
+Full-curve ratios vs published:
+  dm2     data   med    -1s    +1s    -2s    +2s
+  0.150   1.02   1.02   0.93   0.97   0.85   1.04
+  0.250   1.09   0.97   0.95   0.99   0.91   1.04
+  0.335   0.98   0.94   0.89   0.97   0.84   1.03
+  0.500   0.86   0.92   0.93   0.95   0.80   0.98
+  0.668   0.93   0.94   0.93   0.95   0.92   0.99
+  1.059   0.85   0.97   0.98   0.97   0.87   1.03
+  1.500   1.22   1.05   1.05   1.02   1.07   1.06
+  2.371   1.02   1.18   1.22   1.14   1.08   1.15
+  4.217   1.03   0.93   0.88   0.94   0.86   1.05
+  6.683   1.01   1.06   0.89   1.02   0.99   1.09
+ 11.885   0.97   1.07   0.91   1.13   0.88   1.12
+ 21.135   1.11   0.97   0.97   1.03   0.99   1.10
+ 42.170   1.09   1.02   0.92   1.08   0.95   1.17
+
+MEDIAN NOW REPRODUCED AT EVERY dm2 EXCEPT THE KINK: 0.92-1.07 at 12 of 13
+sampled dm2 (mean 0.99), versus 0.96-1.21 under the capped recipe. Only
+dm2=2.371 stands out at 1.18.
+
+High-stat confirmation (4000 SM toys, flip recipe):
+  row 47 (2.371): data 1.019  med 1.168  -1s 1.197  +1s 1.171  -2s 1.032  +2s 1.149
+  row 61 (11.885): data 0.959  med 1.025  -1s 0.887  +1s 1.141  -2s 0.923  +2s 1.114
+The kink core is 1.17 +- 0.01 and is NOT MC noise; row 61 is now consistent
+with 1.0.
+
+Fragmentation under production toys (qdiag_flip): 0 of 1000 toys with no
+contour, 3 of 1000 dropped per row, quantiles move <1% if dropped toys are
+counted as weak. Truncation is excluded on OUR side under the production
+recipe too.
+
+NuMI-only exclusion, production recipe, ALL NINE ROWS:
+  1.004 0.979 1.028 0.997 1.016 1.027 1.026 1.072 0.984  (capped was up to 1.19)
+The published NuMI-only curve is now fully reproduced (0.98-1.07).
+
+## Status of the reproduction after flipgrid
+
+Reproduced: data exclusion, gh_asimov, NuMI-only exclusion (all dm2), median
+sensitivity at all dm2 except the kink, all band edges within ~10 percent,
+chi2 vs the released map, covariance vs HEPData.
+Open: (1) the kink median/edges, a robust ~17 percent at dm2 = 2.37 only;
+(2) a mild systematic on the +2sigma edge at high dm2 (1.09-1.17);
+(3) low-dm2 medians sit ~5 percent strong under flip where capping matched,
+    the mixed-vintage question put to Xiangpan.

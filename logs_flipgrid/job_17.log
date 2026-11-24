@@ -912,3 +912,9 @@
      done   220 pts (ipt 4178: cls_data 0.0000, t24hat 0.0632)
      done   225 pts (ipt 4273: cls_data 0.0497, t24hat 1)
      done   230 pts (ipt 4368: cls_data 0.0000, t24hat 1)
+     done   235 pts (ipt 4463: cls_data 0.0000, t24hat 0.023)
+     done   240 pts (ipt 4558: cls_data 0.0000, t24hat 1)
+     done   245 pts (ipt 4653: cls_data 0.0000, t24hat 0.0361)
+     done   250 pts (ipt 4748: cls_data 0.2985, t24hat 1)
+
+ ---> job 17/19 finished, 252 points

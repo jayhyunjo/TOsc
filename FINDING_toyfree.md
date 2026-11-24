@@ -431,3 +431,27 @@ So the residual is now ONE localised feature: ~16-22% weak at 2.1-3.0 eV2,
 about 0.15 dex wide. Everything below 2 eV2 and above 3.3 eV2 reproduces at
 0.95-1.03. scan_3p1_exact gained -t14max/-t24max; toy-level confirmation rows
 (50/51/52 + controls 47/61) running with flip recipe + bounds.
+
+## Toy-level confirmation of the lattice-bound fix (16:32)
+
+flip recipe + bounds (t14<=0.9963, t24<=0.955), 2000 SM toys:
+  row  dm2      data   med    -1s    +1s   | flipgrid med (was)
+  50   3.350   1.039  1.051  0.989  1.139  |  1.084
+  51   3.758   1.136  0.968  0.978  1.004  |  0.915
+  52   4.217   1.118  0.980  0.962  0.972  |  0.924
+  47   2.371   1.017  1.179  1.149  1.165  |  1.179  <- control, EXACTLY unchanged
+  61  11.885   1.103  1.017  1.011  1.109  |  1.074
+
+Controls behaved as predicted: row 47 identical (no corner selection there),
+row 61 slightly improved. WATCH: row-wise data ratios at rows 51/52/61 came out
+1.10-1.14; row-wise data extraction is a single noisy crossing, so this must be
+re-checked on the full-curve extraction before the bounds are called final.
+The data curve is the veto.
+
+## DEFINITIVE GRID RUNNING (launched 16:33)
+
+final_grid.sh -> output_3p1_prod, contour_3p1_prod.root, verdict_*_prod.png,
+prod_compare.txt; log prodgrid.log ends "PRODGRID COMPLETE" (~21:00 EST).
+Configuration: production toy recipe (-toyclip 0) + production lattice bounds
+(-t14max 0.9963 -t24max 0.955), otherwise identical to final2. This is the
+best-justified configuration: production recipe AND production lattice.

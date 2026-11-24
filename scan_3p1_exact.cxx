@@ -79,6 +79,7 @@ int main(int argc, char** argv)
 {
   int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0;
   double toythresh = 2;
+  double t14max = 1.0, t24max = 1.0;// official lattice bounds: 0.9963 / 0.955
   int seed_global = 20261119;
   int branchsel = 0;
   int profmode = 0;// 0 = choose hypothesis by profiling on DATA, 1 = on the 3nu Asimov// 0 = both t14 solutions, 1 = lower branch only, 2 = upper branch only// fixed seed for the two GLOBAL toy ensembles (see below)
@@ -99,6 +100,8 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
     if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
     if( strcmp(argv[i],"-toythresh")==0 ){ stringstream c(argv[i+1]); c>>toythresh; }
+    if( strcmp(argv[i],"-t14max")==0 ){ stringstream c(argv[i+1]); c>>t14max; }
+    if( strcmp(argv[i],"-t24max")==0 ){ stringstream c(argv[i+1]); c>>t24max; }
     if( strcmp(argv[i],"-fc")==0 )   { stringstream c(argv[i+1]); c>>fcmode; }
     if( strcmp(argv[i],"-toyflip")==0 ){ stringstream c(argv[i+1]); c>>toyflip; }
     if( strcmp(argv[i],"-toyclip")==0 ){ stringstream c(argv[i+1]); c>>toyclip; }
@@ -311,7 +314,7 @@ int main(int argc, char** argv)
     double sel_min = 1e99;
     for(int m=0;m<nsm;m++) chi2sm_min[m] = 1e99;
 
-    double lg_lo = log10(t_amp), lg_hi = 0;
+    double lg_lo = log10(t_amp), lg_hi = log10(t24max);
     for(int k=0;k<n_t24;k++){
       double t24 = pow(10, lg_lo + (lg_hi-lg_lo)*( n_t24==1 ? 1.0 : double(k)/(n_t24-1) ));
       if( t24 < t_amp ) t24 = t_amp;
@@ -322,6 +325,7 @@ int main(int argc, char** argv)
         if( branchsel==1 && br==1 ) continue;
         if( branchsel==2 && br==0 && root!=0 ) continue;
         double t14 = (br==0) ? (1-root)/2 : (1+root)/2;
+        if( t14 > t14max ) continue;// off the production lattice
         osc_test->Set_oscillation_pars(t_dm2, t14, t24, 0);
         osc_test->Apply_oscillation();
         osc_test->Set_apply_POT();
@@ -411,6 +415,7 @@ int main(int argc, char** argv)
         if( branchsel==1 && br==1 ) continue;
         if( branchsel==2 && br==0 && root!=0 ) continue;
           double t14 = (br==0) ? (1-root)/2 : (1+root)/2;
+          if( t14 > t14max ) continue;// off the production lattice
           osc_test->Set_oscillation_pars(t_dm2, t14, t24, 0);
           osc_test->Apply_oscillation();
           osc_test->Set_apply_POT();

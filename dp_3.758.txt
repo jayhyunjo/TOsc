@@ -1,0 +1,1 @@
+RESULT dm2=      3.758  sel= 1 sub= 0 k=  50 tmax= 1.0000 t14max= 1.00000 branch= 0  med= 1.028071e-03  left= 1.622832e-03  right= 7.268739e-04  width= -0.349  left2= 2.355497e-03  right2= 5.367597e-04

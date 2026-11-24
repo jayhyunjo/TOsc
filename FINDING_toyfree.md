@@ -394,3 +394,40 @@ Open: (1) the kink median/edges, a robust ~17 percent at dm2 = 2.37 only;
 (2) a mild systematic on the +2sigma edge at high dm2 (1.09-1.17);
 (3) low-dm2 medians sit ~5 percent strong under flip where capping matched,
     the mixed-vintage question put to Xiangpan.
+
+## The 2-4 eV2 region resolved into TWO separate effects (2026-11-24 15:00)
+
+Prompted by the user's observation that only 2-4 eV2 still disagrees.
+
+Dip position: our median minimum sits at dm2 = 3.76 eV2, published at 2.65,
+but the DEPTH agrees to 2% (9.82e-4 vs 9.61e-4). Row-wise medians (rows 44-56)
+show our curve is flat at ~1.15e-3 from 2.1 to 3.35 then notches to 0.98e-3 at
+row 51 (3.758) before rising. The grid is complete (4800 pts, 60 amp x 1000
+toys per row), and the toy-free Asimov curve has the SAME notch, so it is in
+the chi2/profiling, not the toys.
+
+Lattice density refuted: k=200 reproduces k=50 to 0.2% at every dm2 in the dip.
+
+MECHANISM (selection ladders): at dm2 = 3.758 the data rule selects the
+t24 = 1 degenerate corner for every amplitude up to 1.0e-3, i.e. right where
+the limit crosses; at 2.661 it selects t24 ~ 0.011 smoothly. That corner has
+t14 = 0.9997, beyond the official lattice bound 0.9963, so production could
+never select it. (Earlier I tested the bounds only at 0.6/1/1.5/2.37/4/10/30/80
+and dismissed the one row that DID move, dm2=4: 0.955 -> 1.015. That was an
+under-read of a real signal.)
+
+Applying the official bounds (t14 <= 0.9963, t24 <= 0.955) across the dip:
+   dm2     unbounded   bounded
+   2.113     1.156      1.158   (unchanged, as predicted)
+   2.371     1.190      1.191   (unchanged)
+   2.661     1.216      1.218   (unchanged)
+   2.985     1.206      1.210   (unchanged)
+   3.350     1.114      1.103
+   3.758     0.958      1.014   (notch erased)
+   4.217     0.964      1.022
+   4.732     0.975      1.029
+
+So the residual is now ONE localised feature: ~16-22% weak at 2.1-3.0 eV2,
+about 0.15 dex wide. Everything below 2 eV2 and above 3.3 eV2 reproduces at
+0.95-1.03. scan_3p1_exact gained -t14max/-t24max; toy-level confirmation rows
+(50/51/52 + controls 47/61) running with flip recipe + bounds.

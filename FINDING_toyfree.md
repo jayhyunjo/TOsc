@@ -531,3 +531,36 @@ log-log transform on the red solid measured curve (gh_meas). Figure/TGraph
 ratios across the dip: 0.94-0.99, i.e. the figure follows the TGraph, not our
 curve (which would require ~1.19). The reproducer file is faithful; the dip is
 really in the publication.
+
+## Extended Data Fig 1 (SuppFig1) certification: parameter dependence certified
+
+SuppFig1 publishes nue 4nu/3nu rate ratios, BNB (log x) vs NuMI (linear y), at
+dm2_41 = 1.4 eV2, as a grid: red curves at fixed sin^2(2theta_ee) = 0...0.5,
+teal curves at fixed sin^2(2theta_mue) = 0...0.025. Each intersection is a
+published prediction at a known (t14, t24): t14 from sin^2(2theta_ee) =
+4t14(1-t14), t24 = sin^2(2theta_mue)/sin^2(2theta_ee). Both nue rates are
+branch-symmetric so the lower branch suffices. Calibration from the major ticks:
+R_BNB = 10^((X-993.2)/1344.5), R_NuMI = 1.3-(Y-100.0)/1603.3, verified by the
+(1,1) anchor landing at 1.0000/1.0001.
+
+31 intersections compared (ours/figure):
+   BNB  FC only   mean 1.0093  spread 0.0065  max dev 1.94%
+   NuMI FC+PC     mean 0.9872  spread 0.0077  max dev 2.74%
+The ~1% mean offsets are consistent with pixel-calibration systematics; the
+crucial number is the SPREAD of 0.65-0.77%, which says our parameter dependence
+matches point by point across the whole range, including sin^2(2theta_ee) up to
+0.5. That is the large-nue-disappearance regime the data profiling selects at
+the dip, so the interplay our profiled chi2 relies on is now certified.
+
+## Certification coverage, and the one remaining gap
+
+  NuMI chi2 vs Zenodo map : dm2 = 0.15, 2.40, 4.17, 6.03, 9.55, 15.1, 38.0  (rms <= 0.0026)
+  BNB+NuMI rates vs Fig 1 : dm2 = 1.2, four appearance/disappearance cases (1-4%)
+  BNB+NuMI rates vs SuppFig1: dm2 = 1.4, 31 parameter points (spread 0.7%)
+Note the NuMI map covers 2.40 eV2, i.e. the dip itself. The only uncertified
+corner is the BNB prediction at 1.9-3.0 eV2, where no published object exists
+(SuppFig3 is 3nu-only NuMI numu spectra; Figures 2-3 are the results). Checked
+the obvious mechanism there: BNB per-event baselines are a physical
+distribution (mean 447.4 m, rms 15.0, range 413-473) and Etrue mean 1439 MeV,
+not a fixed value, and the same code path produces the certified 1.2/1.4 eV2
+results and the certified NuMI numbers at 2.40 eV2.

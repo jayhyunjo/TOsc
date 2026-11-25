@@ -489,3 +489,15 @@ MEDIAN only 3-10%: the opposite of the published pattern (data fine, median
 dipped). A stale-flux sensitivity production cannot explain the dip. The
 1.9-3.0 eV2 median dip survives every input and configuration variant we can
 construct; it is now solely a question for Xiangpan.
+
+## Alternate-plane construction REFUTED (2026-11-25 10:52)
+
+Hypothesis from the commented array_t24 mapping in ea_frequentis_CLs.cc: scan
+the plane in y = sin^2(2theta_14), fit t24 to data per point, map the crossing
+to x = y * t24_fit. Toy-free test (asimov_altplane): control row 1.06 eV2 comes
+out at 0.153 of published with 0.45-dex widths. The published low-dm2 median
+and widths, which the direct (dm2, x) construction reproduces at 1.00,
+exclude this mapping in any form that would also move the kink. 17th mechanism
+refuted. The commented lines were evidently for one of the special curves
+(the fixed 0.99/3e-3 factors point at NuMI-only or LSND overlays), not the
+appearance median.

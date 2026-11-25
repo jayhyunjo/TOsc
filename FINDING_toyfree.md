@@ -455,3 +455,21 @@ prod_compare.txt; log prodgrid.log ends "PRODGRID COMPLETE" (~21:00 EST).
 Configuration: production toy recipe (-toyclip 0) + production lattice bounds
 (-t14max 0.9963 -t24max 0.955), otherwise identical to final2. This is the
 best-justified configuration: production recipe AND production lattice.
+
+## Morning readout 2026-11-25: overnight4 complete
+
+- NuMI-only under the final config (flip recipe + lattice bounds): 1.002 /
+  1.038 / 1.000 / 0.977 / 1.030 / 1.005 at rows 30/40/47/52/61/72. The
+  4-21 eV2 strip is GONE; the NuMI-only published curve is now fully
+  reproduced. (numiprod_compare.C)
+- High-stat core rows (4000 toys): med 1.104/1.118/1.180/1.212 at
+  1.88/2.11/2.37/2.66 eV2, both edges shifted identically, data 0.97-1.00.
+- Toy-free core ladder: OUR median is FLAT at ~1.17e-3 across 2.1-3.0 eV2;
+  the published curve dips to 0.96e-3 at 2.65. The residual is literally one
+  dip in the published median that our certified chi2 does not produce.
+- Data-curve veto: prod mean |log ratio| 0.0709 vs final2 0.0666, no
+  systematic region. Passes.
+SOLE REMAINING ITEM: the 1.9-3.0 eV2 median dip. Everything else in the Nature
+appearance result, plus NuMI-only, reproduces at the few-percent level under
+the production recipe + lattice bounds. Awaiting Xiangpan's reply (3-question
+message sent Nov 23).

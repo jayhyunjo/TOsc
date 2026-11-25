@@ -1,1 +1,8 @@
 PRODGRID START 16:33 EST
+PRODGRID SCAN DONE 20:51 EST
+
+Processing vplots_prod.C...
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_data_prod.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_median_prod.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_bands_prod.png has been created
+PRODGRID COMPLETE 20:51 EST

@@ -80,6 +80,7 @@ int main(int argc, char** argv)
   int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0;
   double toythresh = 2;
   double t14max = 1.0, t24max = 1.0;// official lattice bounds: 0.9963 / 0.955
+  TString fluxdir_override = "";// test stale-flux hypothesis: alternate XsFlux_edit dir
   int seed_global = 20261119;
   int branchsel = 0;
   int profmode = 0;// 0 = choose hypothesis by profiling on DATA, 1 = on the 3nu Asimov// 0 = both t14 solutions, 1 = lower branch only, 2 = upper branch only// fixed seed for the two GLOBAL toy ensembles (see below)
@@ -104,6 +105,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-t24max")==0 ){ stringstream c(argv[i+1]); c>>t24max; }
     if( strcmp(argv[i],"-fc")==0 )   { stringstream c(argv[i+1]); c>>fcmode; }
     if( strcmp(argv[i],"-toyflip")==0 ){ stringstream c(argv[i+1]); c>>toyflip; }
+    if( strcmp(argv[i],"-fluxdir")==0 ){ fluxdir_override = argv[i+1]; }
     if( strcmp(argv[i],"-toyclip")==0 ){ stringstream c(argv[i+1]); c>>toyclip; }
     if( strcmp(argv[i],"-seed")==0 )   { stringstream c(argv[i+1]); c>>seed_global; }
     if( strcmp(argv[i],"-branch")==0 ) { stringstream c(argv[i+1]); c>>branchsel; }
@@ -196,10 +198,12 @@ int main(int argc, char** argv)
   /////// set only one time
 
 
+  TString use_fluxdir = (fluxdir_override!="") ? fluxdir_override : Configure_Osc::default_fluxXs_dir;
+  if( fluxdir_override!="" ) cout<<" ---> FLUX OVERRIDE: "<<use_fluxdir<<endl;
   osc_test->Set_default_cv_cov(Configure_Osc::default_cv_file,
                                Configure_Osc::default_dirtadd_file,
                                Configure_Osc::default_mcstat_file,
-                               Configure_Osc::default_fluxXs_dir,
+                               use_fluxdir,
                                Configure_Osc::default_detector_dir);
   osc_test->Set_oscillation_base(Configure_Osc::default_eventlist_dir);
   osc_test->flag_osc_appearance_only = false;// FULL 3+1

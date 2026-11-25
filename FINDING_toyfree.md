@@ -473,3 +473,19 @@ SOLE REMAINING ITEM: the 1.9-3.0 eV2 median dip. Everything else in the Nature
 appearance result, plus NuMI-only, reproduces at the few-percent level under
 the production recipe + lattice bounds. Awaiting Xiangpan's reply (3-question
 message sent Nov 23).
+
+## Stale-flux hypothesis REFUTED (2026-11-25 09:25)
+
+Old (input2, pre-patch) XsFlux_edit under the otherwise-final production
+config, rows 40/46/47/48/61, 2000 SM toys:
+  row  dm2     data    med    | new-flux med
+  40   1.059   0.859   0.977  |  0.970
+  46   2.113   0.896   1.111  |  1.118
+  47   2.371   0.870   1.136  |  1.180
+  48   2.661   0.885   1.110  |  1.212
+  61  11.885   1.103   0.986  |  1.060
+The old flux moves the DATA curve strongly (the known 0.86-0.90 strip) but the
+MEDIAN only 3-10%: the opposite of the published pattern (data fine, median
+dipped). A stale-flux sensitivity production cannot explain the dip. The
+1.9-3.0 eV2 median dip survives every input and configuration variant we can
+construct; it is now solely a question for Xiangpan.

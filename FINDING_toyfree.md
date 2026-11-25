@@ -501,3 +501,33 @@ exclude this mapping in any form that would also move the kink. 17th mechanism
 refuted. The commented lines were evidently for one of the special curves
 (the fixed 0.99/3e-3 factors point at NuMI-only or LSND overlays), not the
 appearance median.
+
+## Figure 1 certification: our oscillated spectra match the published ones (2026-11-25 13:30)
+
+Nature Fig 1 publishes OSCILLATED spectra at exact parameters: dm2_41 = 1.2 eV2,
+sin^2(2theta_mue) = 0.003, with sin^2(theta_24) = 0.018 and 0.0045 (which fix
+t14 = 0.0435645 and 0.2113249 on the lower branch). Extracted the three filled
+histograms per panel from the arXiv vector figure and compared integral ratios
+4nu/3nu (pixel heights; the y scale cancels in a ratio):
+
+                      figure    ours
+  BNB  t24=0.018      1.156     1.129
+  BNB  t24=0.0045     1.006     0.998
+  NuMI t24=0.018      0.937     0.941
+  NuMI t24=0.0045     0.669     0.694
+
+Agreement 1-4% in all four, within the digitisation precision. This is the
+FIRST certification of our BNB oscillated prediction against published numbers
+(the Zenodo map is NuMI-only), and it validates the full appearance plus
+nue-disappearance interplay: the BNB near-cancellation at t24=0.0045 (1.006 vs
+0.998) only holds if the appearance and disappearance magnitudes, and hence the
+BNB intrinsic-nue fraction, are right to the percent level.
+
+## Comparison target validated (same session)
+
+gh_median_val (4001 pts, 0.001-dex dm2 lattice) was checked against the median
+curve drawn in SuppFig2a by extracting the teal dashed path and calibrating the
+log-log transform on the red solid measured curve (gh_meas). Figure/TGraph
+ratios across the dip: 0.94-0.99, i.e. the figure follows the TGraph, not our
+curve (which would require ~1.19). The reproducer file is faithful; the dip is
+really in the publication.

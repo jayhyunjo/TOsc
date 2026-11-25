@@ -88,3 +88,6 @@ dchi2_median: dchi2_median.o $(DIR_SRC)/TOsc.o
 
 asimov_altplane: asimov_altplane.o $(DIR_SRC)/TOsc.o
 	$(CC) -o $@ asimov_altplane.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+dump_fig1: dump_fig1.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ dump_fig1.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2

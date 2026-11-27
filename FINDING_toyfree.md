@@ -564,3 +564,39 @@ the obvious mechanism there: BNB per-event baselines are a physical
 distribution (mean 447.4 m, rms 15.0, range 413-473) and Etrue mean 1439 MeV,
 not a fixed value, and the same code path produces the certified 1.2/1.4 eV2
 results and the certified NuMI numbers at 2.40 eV2.
+
+## 2026-11-27: XIANGPAN'S SCRIPTS ARRIVED. CONSTRUCTION IDENTIFIED.
+
+He sent the three production stages outside TOsc plus the actual intermediates
+(Xiangpan_reference/): read_01_cls.cxx (per grid point: p-value counts per
+toydata), read_02_results.cxx (per-toydata 2D CLs maps + ROOT contour per
+toydata), read_ue_.cc (quantiles over per-toydata contour crossings), and
+zz_results_plines_total.root / zz_results_pvalue_map.root.
+
+Verified against the publication:
+- toydata 1 contour = gh_meas (0.96-1.05 at all rows), toydata 2 = gh_asimov
+  (0.99-1.01): gh_asimov is officially CLs-with-Asimov-as-data, as we found.
+- Quantiles over toydata 3..1002 rebuild gh_median_val at 0.99-1.06 at ALL
+  rows including the kink (1.022): the files are the production vintage.
+- Grid: 80x60 over the same lattice (gen_list_grid.cc), 1002 toydata
+  (1 meas, 2 asimov, 1000 pseudo-experiments), final quantiles with the same
+  exact-index convention we replicated.
+
+THE ANSWER: the step_3 tree stores, PER TOYDATA, data_val_t24_prof,
+chi2_4v_with_data, dchi2_with_data AND the toy ensembles (vec_chi2_*_with_*Toy).
+Production profiled EACH pseudo-experiment separately (its own t24, its own
+dchi2, its own ensembles): the full FC-style CLs. For toydata 1 and 2 this
+coincides with data-/asimov-profiling, which is why we reproduced the data and
+asimov curves everywhere while missing the median exactly where per-toy
+profiling diverges from data-profiling (the bimodal kink; moderately on the
+plateau). The CLs convention matches ours (count dchi2_toy > dchi2_obs,
+CLs = n4/n3, with their extra clamp CLs=1 when n4>=n3).
+
+Also: his data (toydata 1) confidence map vs our prod grid agrees at <1% below
+2 eV2; his is stronger by 2-6% per point above 2.6 eV2, consistent with
+per-dataset profiling making the test statistic more extreme there.
+
+Running: -fc 1 hybrid (per-dataset profiling, ensembles at the data-profiled
+member) rows 47/61. Next: implement -fc 2 (ensembles at each toydata's own
+profiled member) and compare both against his per-toydata crossing
+distributions directly.

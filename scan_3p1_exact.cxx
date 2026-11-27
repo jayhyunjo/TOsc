@@ -398,6 +398,98 @@ int main(int argc, char** argv)
     t_Dchi2_data = t_chi2d_min - chi2_3_data;
     t_cls_data   = cls_of( t_Dchi2_data );
 
+    if( fcmode==2 ){
+      // TRUE production construction (read_01_cls.cxx structure): every tested
+      // dataset (data and each SM pseudo-experiment) gets its OWN profiled
+      // family member (min chi2_4v over the lattice-bounded family), its own
+      // dchi2, AND its own toy ensembles generated AT that member. Members are
+      // cached per amplitude: datasets concentrate on a few members.
+      // pdf toys are NOT individually profiled (plugin CLs at the member).
+      struct Member { double t14, t24; };
+      vector<Member> fam;
+      for(int k=0;k<n_t24;k++){
+        double t24 = pow(10, lg_lo + (lg_hi-lg_lo)*( n_t24==1 ? 1.0 : double(k)/(n_t24-1) ));
+        if( t24 < t_amp ) t24 = t_amp;
+        if( t24 > t24max ) t24 = t24max;
+        double r = t_amp/t24; if( r>1 ) r = 1;
+        double root = sqrt(1-r);
+        for(int br=0; br<2; br++){
+          if( br==1 && root==0 ) continue;
+          if( branchsel==1 && br==1 ) continue;
+          if( branchsel==2 && br==0 && root!=0 ) continue;
+          double t14 = (br==0) ? (1-root)/2 : (1+root)/2;
+          if( t14 > t14max ) continue;
+          fam.push_back({t14,t24});
+        }
+      }
+      int nf = fam.size();
+      // pass 1: chi2_4v of data and every SM toy at every member -> argmin
+      vector<double> bestd(1,1e99); vector<int> jd(1,-1);
+      vector<double> bestm(nsm,1e99); vector<int> jm(nsm,-1);
+      vector< vector<double> > fam_p4(nf), fam_c4(nf);
+      for(int j=0;j<nf;j++){
+        osc_test->Set_oscillation_pars(t_dm2, fam[j].t14, fam[j].t24, 0);
+        osc_test->Apply_oscillation();
+        osc_test->Set_apply_POT();
+        TMatrixD Ph = osc_test->matrix_tosc_eff_newworld_pred.GetSub(0,0,SUBLO,SUBHI);
+        TMatrixD Sh = osc_test->matrix_tosc_eff_newworld_abs_syst_total.GetSub(SUBLO,SUBHI,SUBLO,SUBHI);
+        TMatrixD Chinv = pearson_inv(Ph, Sh);
+        const double *ph = Ph.GetMatrixArray();
+        const double *chv = Chinv.GetMatrixArray();
+        fam_p4[j].assign(ph, ph+NB);
+        fam_c4[j].assign(chv, chv+(size_t)NB*NB);
+        double cd = quadform_diff(D.GetMatrixArray(), ph, chv, NB, &buf[0]);
+        if( cd < bestd[0] ){ bestd[0]=cd; jd[0]=j; }
+        for(int m=0;m<nsm;m++){
+          double c = quadform_diff(&xsm[(size_t)m*NB], ph, chv, NB, &buf[0]);
+          if( c < bestm[m] ){ bestm[m]=c; jm[m]=j; }
+        }
+      }
+      // pass 2: ensembles at each SELECTED member (lazy), then CLs per dataset
+      map<int, pair< vector<double>, vector<double> > > ens;// j -> sorted (4v,3v) dchi2
+      auto build=[&](int j){
+        if( ens.count(j) ) return;
+        vector<double> d4(ntoys), d3(ntoys);
+        const double *ph = &fam_p4[j][0];
+        const double *chv = &fam_c4[j][0];
+        for(int i=0;i<ntoys;i++)
+          d3[i] = quadform_diff(&x3[(size_t)i*NB], ph, chv, NB, &buf[0]) - chi2_3_on_x3[i];
+        osc_test->Set_oscillation_pars(t_dm2, fam[j].t14, fam[j].t24, 0);
+        osc_test->Apply_oscillation();
+        osc_test->Set_apply_POT();
+        osc_test->Set_toy_variations(ntoys);
+        for(int i=0;i<ntoys;i++){
+          const double *x4 = osc_test->map_matrix_tosc_toy_pred[i+1].GetMatrixArray() + SUBLO;
+          d4[i] = quadform_diff(x4, ph, chv, NB, &buf[0]) - quadform_diff(x4, p3raw, c3raw, NB, &buf[0]);
+        }
+        sort(d4.begin(),d4.end()); sort(d3.begin(),d3.end());
+        ens[j] = make_pair(d4,d3);
+      };
+      auto cls_at=[&](int j, double dobs)->double{
+        build(j);
+        vector<double>&E4=ens[j].first; vector<double>&E3=ens[j].second;
+        int n_sb = E4.end() - upper_bound(E4.begin(), E4.end(), dobs);
+        int n_b  = E3.end() - upper_bound(E3.begin(), E3.end(), dobs);
+        if( n_b==0 ) return 1.0;
+        double v = n_sb*1./n_b;
+        if( n_sb>=n_b ) v = 1.0;// production clamp (read_02_results.cxx)
+        return v;
+      };
+      t_t14_d = fam[jd[0]].t14; t_t24_d = fam[jd[0]].t24; t_chi2d_min = bestd[0];
+      t_Dchi2_data = bestd[0] - chi2_3_data;
+      t_cls_data   = cls_at( jd[0], t_Dchi2_data );
+      t_cls_sm->clear(); t_cls_sm_prof->clear();
+      for(int m=0;m<nsm;m++){
+        double dm = bestm[m] - chi2_3_on_xsm[m];
+        t_cls_sm->push_back( cls_at( jm[m], dm ) );
+        t_cls_sm_prof->push_back( dm );// store the FC statistic for diagnostics
+      }
+      outtree->Fill();
+      ndone++;
+      if( ndone % 5 == 0 ) cout<<TString::Format("     done %5d pts (FC2, ipt %d: cls_data %.4f, members used %zu/%d)", ndone, ipt, t_cls_data, ens.size(), nf)<<endl;
+      continue;
+    }
+
     if( fcmode ){
       // PROFILED-EVERYWHERE variant (Feldman-Cousins-like): chi2_4nu of EVERY
       // tested dataset -- each 4nu pseudo, each 3nu pseudo, each SM toy, and the

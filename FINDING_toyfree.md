@@ -600,3 +600,19 @@ Running: -fc 1 hybrid (per-dataset profiling, ensembles at the data-profiled
 member) rows 47/61. Next: implement -fc 2 (ensembles at each toydata's own
 profiled member) and compare both against his per-toydata crossing
 distributions directly.
+
+## 2026-11-27 13:02: SOLVED. True FC construction reproduces the kink.
+
+-fc 2 (each SM pseudo-experiment profiled to its own lattice-bounded family
+member, dchi2 at that member, ensembles generated AT that member, lazily
+cached) at row 47 with t=2000, m=2000:
+  med/published 1.029 (clean construction: 1.18; his files rebuilt: 1.022)
+  -1s 0.985  +1s 0.995
+  distribution vs his per-toydata crossings: within 0.003-0.007 dex at
+  q=0.10-0.50; weak tail 0.02-0.04 dex (2000-toy p-value resolution).
+The published median dip at 1.9-3.0 eV2 is the per-pseudo-experiment (full
+FC-style) profiling: in the bimodal kink landscape each pseudo-experiment
+selects its own basin, which strengthens the ensemble of limits relative to
+the fixed data-profiled hypothesis. For data and Asimov the two constructions
+coincide, which is why every other published curve was already reproduced.
+Row 61 fc2 and the fc1 hybrid comparison still running.

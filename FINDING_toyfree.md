@@ -616,3 +616,17 @@ selects its own basin, which strengthens the ensemble of limits relative to
 the fixed data-profiled hypothesis. For data and Asimov the two constructions
 coincide, which is why every other published curve was already reproduced.
 Row 61 fc2 and the fc1 hybrid comparison still running.
+
+## 13:38 confirmations and the definitive run
+
+fc2 row 61: med 1.006 (-1s 1.058, +1s 1.010): the plateau residual is also
+explained by the true construction. fc1 hybrid: row 47 med 1.259, row 61
+1.058: REFUTED, worse than the clean construction: production's per-toydata
+ensembles (at each toy's own profiled member) are essential, not just the
+per-toydata statistic.
+
+DEFINITIVE RUN launched 14:09 EST 2026-11-27 (final_fc2_grid.sh, log
+fcfinal.log, marker FCFINAL COMPLETE): full 80x60, fc 2, t=10000, m=1000,
+k=50, toyclip 0 (flip+rethrow), t14max 0.9963, t24max 0.955, 19 jobs,
+output output_3p1_fcfinal -> contour_3p1_fcfinal.root,
+verdict_*_fcfinal.png, fcfinal_compare.txt. ETA ~Saturday morning EST.

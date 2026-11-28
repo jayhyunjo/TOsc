@@ -282,11 +282,43 @@ fix: band width 0.195 → 0.309 dex at Δm² = 0.944, row-wise and contour
 extractions agree (they differed by 13% before), and per-toy contours are now
 1–2 clean pieces of 124–139 points instead of 18–39 fragments.
 
-**Remaining**: the median runs 8–13% weak in the 1.3–4 eV² kink window and at
-Δm² > 10 eV², and the bands overshoot ~25% at high Δm². The band overshoot
-implies D ∝ x^1.49 there against x^1.93 for production, which points at the
-high-Δm² rapid-oscillation numerics measured against the official Δχ² map on
-day one (~4 χ² units at 38 eV²), not at the CLs construction.
+**History of the remaining discrepancy (solved 2026-11-27).** After the seed
+fix, the median still ran 10-20% weak at 1.9-3.0 eV2 and on the high-dm2
+plateau, with the data and Asimov curves exact. Over a week, 19 candidate
+mechanisms were tested and refuted (profiling conventions, lattice bounds,
+grid pitch, toy recipes and counts, quantile conventions, input vintages,
+selection switching; see FINDING_toyfree.md for the full ledger), while the
+ingredients were certified against every available published object: the
+Zenodo NuMI-only chi2 map at seven dm2 slices (rms <= 0.0026), the HEPData
+covariance (1e-5), the oscillated spectra of Nature Fig. 1 (1-4%) and the
+rate-ratio grid of Extended Data Fig. 1 (0.7% spread over 31 points).
+
+The answer came from Xiangpan's production scripts outside TOsc
+(`Xiangpan_reference/`: read_01_cls.cxx, read_02_results.cxx, read_ue_.cc plus
+the actual intermediate files): **production profiled every pseudo-experiment
+separately** (full Feldman-Cousins-style CLs). Each of the 1000 SM toys gets
+its own fitted family member (min chi2_4nu over the lattice-bounded (t14,t24)
+family), its own dchi2 at that member, and its own toy ensembles generated AT
+that member. For the data (toydata 1) and the Asimov (toydata 2) this
+coincides with fixed-hypothesis profiling, which is why those curves
+reproduced all along; at the bimodal kink the pseudo-experiments split between
+basins and the ensemble of limits strengthens by exactly the missing 15-20%.
+The hybrid (per-toy statistic, common ensembles) is refuted (kink 1.26).
+
+This construction is `scan_3p1_exact -fc 2`, with the official lattice bounds
+(`-t14max 0.9963 -t24max 0.955`, from the Zenodo grid axes) and the production
+toy recipe (`-toyclip 0`, flip+rethrow). Row-level validation against
+production: kink median 1.029 (clean construction: 1.18; production files
+rebuilt: 1.022), plateau 1.006, per-toy crossing distribution on production's
+to <0.01 dex.
+
+```bash
+# definitive production-fidelity run (started 2026-11-27, ~2.5 days on 19 cores)
+for j in $(seq 0 18); do ./scan_3p1_exact -j $j -n 19 -t 10000 -m 1000 -k 50 \
+    -gdm2 80 -gamp 60 -toyclip 0 -t14max 0.9963 -t24max 0.955 -fc 2 \
+    -o output_3p1_fcfinal > logs_fcfinal/job_$j.log 2>&1 & done; wait
+root -l -b -q 'plot_3p1_exact.C("output_3p1_fcfinal", 80, 60)'
+```
 
 ### Performance note
 

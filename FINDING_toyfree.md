@@ -656,3 +656,17 @@ cheap; the logs show 4800 entries and 1000 contours processed.)
 The Nature nue-appearance result (data exclusion, median sensitivity, 1s and
 2s bands) is reproduced at the few-percent level everywhere, from certified
 inputs through the exact production construction.
+
+## 2026-11-30 00:3x: USER CAUGHT A REAL REGRESSION in the fcfinal data curve
+
+Band-mean data/published at 8-80 eV2: fcfinal 1.099, prod 1.094 (both with
+lattice caps) vs flipgrid 1.010, final2 1.003 (no caps). Bin-by-bin against
+Xiangpan's toydata-1 confidence map at rows 56-78: unbounded ours-his =
++0.005 average (sub-percent), bounded = -0.05 everywhere. Production's t24
+profiling for the appearance scan was continuous up to the PHYSICAL boundary;
+the 0.955/0.9963 caps are properties of the separate NuMI-only Zenodo grid
+product, wrongly imported into the profiling. The caps fixed the 3.76 eV2
+median notch in the FIXED-hypothesis construction, but under fc2 the per-toy
+selection changes the dynamics, so fc2-without-caps may be right everywhere.
+Testing rows 47 (kink), 51 (old notch), 61 (plateau): if med AND data pass,
+the full grid must be rerun as fc2 UNBOUNDED (physical limits only).

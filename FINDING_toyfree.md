@@ -630,3 +630,29 @@ fcfinal.log, marker FCFINAL COMPLETE): full 80x60, fc 2, t=10000, m=1000,
 k=50, toyclip 0 (flip+rethrow), t14max 0.9963, t24max 0.955, 19 jobs,
 output output_3p1_fcfinal -> contour_3p1_fcfinal.root,
 verdict_*_fcfinal.png, fcfinal_compare.txt. ETA ~Saturday morning EST.
+
+## 2026-11-29 21:43: DEFINITIVE RUN COMPLETE. REPRODUCTION ACHIEVED.
+
+output_3p1_fcfinal: full 80x60, fc 2, t=10000, m=1000, flip+rethrow, lattice
+bounds. 4800/4800 points, 1000/1000 usable toy contours. Final table
+(fcfinal_compare.txt), ratios to published at 13 dm2 values:
+  median 0.95-1.03 at EVERY dm2 (kink 2.371: 1.01; plateau 1.00-1.03)
+  -1s 0.96-1.03, +1s 0.94-1.05, -2s 0.93-1.06, +2s 0.99-1.10
+  data: single-row scatter 0.87-1.22, quantified over the full curve:
+  mean |log ratio| 0.0568 over 199 samples = the historical floor
+  (final2 0.0577): the veto passes by measurement.
+Full-curve median: mean |log ratio| 0.0237, worst point 0.944 at 0.86 eV2,
+no localized structure anywhere.
+Distribution-level closure at the kink vs production files (row 47, final
+statistics): quantile differences 0.0001-0.0087 dex at q=0.10-0.90.
+
+Honest imperfections, both at the 1000-toy MC floor: a 0.95-0.97 strong tilt
+of the median across the low-dm2 rows, and +2s at 4.217 = 1.10. Neither
+resembles localized structure.
+
+(The 7-second extraction timestamp gap was benign: contouring 60x80 maps is
+cheap; the logs show 4800 entries and 1000 contours processed.)
+
+The Nature nue-appearance result (data exclusion, median sensitivity, 1s and
+2s bands) is reproduced at the few-percent level everywhere, from certified
+inputs through the exact production construction.

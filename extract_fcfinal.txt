@@ -1,0 +1,31 @@
+
+Processing plot_3p1_exact.C("output_3p1_fcfinal", 80, 60)...
+ grid entries: 4800 (expect 4800),  SM toys: 1000
+ data contour points: 141
+   ... 100/1000 toy contours
+   ... 200/1000 toy contours
+   ... 300/1000 toy contours
+   ... 400/1000 toy contours
+   ... 500/1000 toy contours
+   ... 600/1000 toy contours
+   ... 700/1000 toy contours
+   ... 800/1000 toy contours
+   ... 900/1000 toy contours
+   ... 1000/1000 toy contours
+ usable toy contours: 1000
+ median sens points: 1880
+Info in <TCanvas::Print>: png file contour_3p1_exact.png has been created
+Info in <TCanvas::Print>: pdf file contour_3p1_exact.pdf has been created
+
+   dm2 (eV2)  |  this-data    pub-data  ratio |  this-med     pub-med  ratio
+       0.10   |  7.873e-02  8.189e-02   0.96 |  1.246e-01  1.256e-01   0.99
+       0.30   |  9.080e-03  9.086e-03   1.00 |  1.622e-02  1.695e-02   0.96
+       1.00   |  1.269e-03  1.025e-03   1.24 |  2.096e-03  2.192e-03   0.96
+       3.00   |  8.893e-04  8.950e-04   0.99 |  9.969e-04  9.717e-04   1.03
+      10.00   |  8.681e-04  7.659e-04   1.13 |  1.396e-03  1.396e-03   1.00
+      50.00   |  9.025e-04  8.135e-04   1.11 |  1.517e-03  1.496e-03   1.01
+
+Processing vplots_fcfinal.C...
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_data_fcfinal.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_median_fcfinal.png has been created
+Info in <TCanvas::Print>: png file /home/jjo/Work/MicroBooNE/ToAll_basic_nospeedup/verdict_bands_fcfinal.png has been created

@@ -77,7 +77,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 
 int main(int argc, char** argv)
 {
-  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0;
+  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0, fcsel=0;
   double toythresh = 2;
   double t14max = 1.0, t24max = 1.0;// official lattice bounds: 0.9963 / 0.955
   TString fluxdir_override = "";// test stale-flux hypothesis: alternate XsFlux_edit dir
@@ -100,6 +100,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-sub")==0 )  { stringstream c(argv[i+1]); c>>submode; }
     if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
     if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
+    if( strcmp(argv[i],"-fcsel")==0 ){ stringstream c(argv[i+1]); c>>fcsel; }
     if( strcmp(argv[i],"-toythresh")==0 ){ stringstream c(argv[i+1]); c>>toythresh; }
     if( strcmp(argv[i],"-t14max")==0 ){ stringstream c(argv[i+1]); c>>t14max; }
     if( strcmp(argv[i],"-t24max")==0 ){ stringstream c(argv[i+1]); c>>t24max; }
@@ -423,10 +424,10 @@ int main(int argc, char** argv)
         }
       }
       int nf = fam.size();
-      // pass 1: chi2_4v of data and every SM toy at every member -> argmin
-      vector<double> bestd(1,1e99); vector<int> jd(1,-1);
-      vector<double> bestm(nsm,1e99); vector<int> jm(nsm,-1);
+      // pass 1: chi2_4v of data and every SM toy at every member
       vector< vector<double> > fam_p4(nf), fam_c4(nf);
+      vector< vector<double> > chi_all(1+nsm, vector<double>(nf,1e99));// [0]=data
+      vector<int> fam_br(nf);
       for(int j=0;j<nf;j++){
         osc_test->Set_oscillation_pars(t_dm2, fam[j].t14, fam[j].t24, 0);
         osc_test->Apply_oscillation();
@@ -438,12 +439,62 @@ int main(int argc, char** argv)
         const double *chv = Chinv.GetMatrixArray();
         fam_p4[j].assign(ph, ph+NB);
         fam_c4[j].assign(chv, chv+(size_t)NB*NB);
-        double cd = quadform_diff(D.GetMatrixArray(), ph, chv, NB, &buf[0]);
-        if( cd < bestd[0] ){ bestd[0]=cd; jd[0]=j; }
-        for(int m=0;m<nsm;m++){
-          double c = quadform_diff(&xsm[(size_t)m*NB], ph, chv, NB, &buf[0]);
-          if( c < bestm[m] ){ bestm[m]=c; jm[m]=j; }
+        fam_br[j] = (fam[j].t14 > 0.5) ? 1 : 0;
+        chi_all[0][j] = quadform_diff(D.GetMatrixArray(), ph, chv, NB, &buf[0]);
+        for(int m=0;m<nsm;m++)
+          chi_all[1+m][j] = quadform_diff(&xsm[(size_t)m*NB], ph, chv, NB, &buf[0]);
+      }
+      // selection: fcsel 0 = GLOBAL argmin; fcsel 1 = LOCAL fit emulation
+      // (walk each branch in ascending t24 from the degenerate seed t24=x and
+      // stop at the FIRST local minimum; take the lower of the two branches).
+      auto select_j=[&](vector<double>&chi)->int{
+        if( fcsel==0 ){ int jb=0; for(int j=1;j<nf;j++) if(chi[j]<chi[jb]) jb=j; return jb; }
+        int best=-1;
+        for(int br=0; br<2; br++){
+          int prev=-1; int cand=-1;
+          for(int j=0;j<nf;j++){
+            if( fam_br[j]!=br ) continue;
+            if( prev>=0 && chi[j] > chi[prev] ){ cand=prev; break; }
+            prev=j;
+          }
+          if( cand<0 ) cand=prev;// monotone decrease: boundary (corner) is the min
+          if( cand>=0 && (best<0 || chi[cand]<chi[best]) ) best=cand;
         }
+        return best;
+      };
+      vector<double> bestd(1); vector<int> jd(1);
+      vector<double> bestm(nsm); vector<int> jm(nsm);
+      // DATA: thorough fit = global argmin over the physical family
+      { int jb=0; for(int j=1;j<nf;j++) if(chi_all[0][j]<chi_all[0][jb]) jb=j;
+        jd[0]=jb; bestd[0]=chi_all[0][jb]; }
+      // build per-branch ordered index lists once
+      vector<int> path0, path1;
+      for(int j=0;j<nf;j++) (fam_br[j]==0?path0:path1).push_back(j);
+      auto descend=[&](vector<double>&chi,int jstart)->int{
+        // local refit seeded at jstart: walk downhill within jstart branch path
+        vector<int>&P = (fam_br[jstart]==0)? path0 : path1;
+        int pos=0; for(size_t a=0;a<P.size();a++) if(P[a]==jstart){ pos=(int)a; break; }
+        while(true){
+          double c = chi[P[pos]];
+          double cl = (pos>0)? chi[P[pos-1]] : 1e99;
+          double cr = (pos+1<(int)P.size())? chi[P[pos+1]] : 1e99;
+          if( cl<c && cl<=cr ){ pos--; continue; }
+          if( cr<c ){ pos++; continue; }
+          break;
+        }
+        return P[pos];
+      };
+      if( fcsel==2 ){
+        for(int m=0;m<nsm;m++){ jm[m]=descend(chi_all[1+m], jd[0]); bestm[m]=chi_all[1+m][jm[m]]; }
+      } else if( fcsel==3 ){
+        // toy fits are LOCAL (small seed, no basin hop): emulate by restricting
+        // toys to the inner (lattice-capped) subfamily; data fit stays global.
+        for(int m=0;m<nsm;m++){ int jb=-1;
+          for(int j=0;j<nf;j++){ if( fam[j].t14>0.9963 || fam[j].t24>0.955 ) continue;
+            if( jb<0 || chi_all[1+m][j]<chi_all[1+m][jb] ) jb=j; }
+          jm[m]=jb; bestm[m]=chi_all[1+m][jb]; }
+      } else {
+        for(int m=0;m<nsm;m++){ jm[m]=select_j(chi_all[1+m]); bestm[m]=chi_all[1+m][jm[m]]; }
       }
       // pass 2: ensembles at each SELECTED member (lazy), then CLs per dataset
       map<int, pair< vector<double>, vector<double> > > ens;// j -> sorted (4v,3v) dchi2

@@ -670,3 +670,22 @@ median notch in the FIXED-hypothesis construction, but under fc2 the per-toy
 selection changes the dynamics, so fc2-without-caps may be right everywhere.
 Testing rows 47 (kink), 51 (old notch), 61 (plateau): if med AND data pass,
 the full grid must be rerun as fc2 UNBOUNDED (physical limits only).
+
+## Variant ledger for the selection scheme (rows 47/51/61, med ratios, t2000/m2000)
+
+  config                              r47     r51     r61    data map hi-dm2
+  fc2 caps on data+toys              1.029     -     1.006      -0.05  (x)
+  fc2 unbounded global (both)        0.939   0.992   0.970      +0.005 (ok)
+  fc3 local walk, degenerate seed    0.961   0.997   0.968      (ok)
+  fc4 toys seeded at data member     0.988   0.961   0.952      (ok)
+  his rebuild / published            1.022    ~1     1.00-1.04  0 by def
+
+Toys match ONLY the capped family (fc2-caps: kink dist <0.01 dex, plateau
+1.006); data matches ONLY unbounded (his map +0.005 at rows 56-78 vs -0.05
+capped). fc4 disproves toys-follow-data at high dm2. Interpretation: his toy
+fits were Minuit-local from a small seed and never left the inner region;
+his data fit (the total_data_grids stage) found the physical-boundary corner
+where the landscape slides there. Emulation under test (fcsel 3): data =
+global argmin over the physical family; toys = argmin over the inner
+(capped) subfamily. This is the unique config consistent with every per-point
+ground-truth comparison available from his intermediates.

@@ -689,3 +689,12 @@ where the landscape slides there. Emulation under test (fcsel 3): data =
 global argmin over the physical family; toys = argmin over the inner
 (capped) subfamily. This is the unique config consistent with every per-point
 ground-truth comparison available from his intermediates.
+
+## fcsel 3 VALIDATED (14:44): corrected definitive grid launched (14:50)
+
+fc5 rows: med 1.011 / 1.044 / 1.016 at 47/51/61; per-toy distributions on his
+files at q50 within 0.005-0.011 dex; data selection = the global physical-family
+fit already validated against his data map (+0.005 at rows 56-78). Corrected
+grid: final_fcsel3_grid.sh -> output_3p1_fcfinal2, t=10000 m=1000, log
+fcfinal2.log, marker FCFINAL2 COMPLETE, ETA ~Wed morning EST. Readout rule:
+BAND-RESOLVED comparison (band-resolved-veto memory).

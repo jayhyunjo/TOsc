@@ -65,7 +65,25 @@ proven; [C] = inference or recollection, needs confirmation.
 
   a. Raw wcpselection checkout ntuples for all samples (gpvm paths / SAM defs).
   b. Nitish's PPFX ratio file (step 1-2) or its gpvm location.
-  c. processed_checkout_rootfiles tree for the production (or regenerate via 4).
+  c. RESOLVED: the production NuMI processed-checkout tree is
+     uboonegpvm:/pnfs/uboone/persistent/users/jjo/processed_chekcout_rootfiles/
+     numi_patched/ (note the 'chekcout' typo in the path), runs 1-3 with
+     cv/ (8 files per run: nu, intrinsic_nue, fullosc, dirt x horn modes)
+     and systs/ (per-sample flux-knob universes). Its README.txt documents
+     the patch exactly as reconstructed here (weight_cv*weight_spline applies
+     the patch; weight_spline_old reverts; flux syst universes overwritten;
+     non-flux systs usable fractionally from ../numi/; DetVar bootstrapped on
+     its own CV; patching zeroes ~30% of overlay events via the geometry
+     shielding fix). The file NAMES match the certified TOsc inputs exactly.
+     PERSISTENT storage, not scratch: no purge risk.
+     NOTE on numi_latest/: it is NOT the same files. It is the native
+     "newflux" PRODUCTION (checkout_prodgenie_numi_newflux_*), extended to
+     runs 4-5, equivalent in flux model (so statistically the same physics)
+     but different events, different names, and it contains NO fullosc and
+     NO dirt samples (verified: zero matches), so it cannot feed the 3+1
+     chain as-is. For reproducing the Nature result use numi_patched.
+     BNB and pre-patch NuMI trees are alongside: bnb/, numi/,
+     numi_before_flux_patch/.
   d. det_input/ detvar WCPcheckout files incl. the DisabledDetVarSyst set
      (Jay already has the disabled ones on gpvm scratch).
   e. RESOLVED (step 9): copy the two hacked convert_checkout_hist.cxx

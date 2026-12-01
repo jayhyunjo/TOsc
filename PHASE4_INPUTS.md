@@ -72,6 +72,18 @@ The pre-patch covariance vintage kept only slot 3 for NuMI; the final fix
 added slot 6. Using the unpatched files puts a 17% strip in the data
 exclusion at 1.3-3.2 eV2 (measured during this reproduction).
 
+CONFIDENCE NOTE on the slot-6 attribution: items (iii)-(iv b) rest on the
+preserved scripts (the read_obj.cc that demonstrably produced the certified
+covariance, and extractNuMIGeometryWeights.C whose header describes the
+replacement workflow). What is NOT yet established by primary evidence is
+that the extractNuMIGeometryWeights workflow was actually executed for the
+final Nature production inputs, i.e. that the certified cov_6 NuMI block
+contains beamline-geometry universes specifically. Jay's recollection of this
+area is explicitly uncertain. CONFIRM WITH XIANGPAN before this document is
+circulated: (1) what populated the NuMI block of cov_6, (2) whether
+extractNuMIGeometryWeights.C + NuMI_Geometry_Weights_Histograms.root were
+used, and for which runs/horn modes.
+
 ## 3. Detector-variation covariance (hist_rootfiles/DetVar_edit)
 
 Ten standard variations; NINE used:

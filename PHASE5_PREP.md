@@ -63,8 +63,19 @@ proven; [C] = inference or recollection, needs confirmation.
 
 ## What Phase 5 cannot do yet (the ask-list)
 
-  a. Raw wcpselection checkout ntuples for all samples (gpvm paths / SAM defs).
-  b. Nitish's PPFX ratio file (step 1-2) or its gpvm location.
+  a. RESOLVED for the processing level Phase 5 actually starts from: the
+     per-sample processed-checkout trees are all on persistent storage at
+     uboonegpvm:/pnfs/uboone/persistent/users/jjo/processed_chekcout_rootfiles/
+       bnb/run{1,2,3}/{cv,data,systs}  (runs 4+ exist for future analyses;
+         1742 files under bnb/)
+       numi_patched/run{1,2,3}/{cv,systs} + numi_latest (post-Nature native)
+       numi/ (pre-patch systs used fractionally), numi_before_flux_patch/
+     Raw wcpselection ntuples one level further up are only needed if the
+     checkout/convert stage itself were to be redone; out of Phase 5 scope.
+  b. (dropped) Nitish's PPFX ratio file is only needed to RECREATE
+     numi_patched from the pre-patch files; the patched products are
+     preserved on persistent storage with documented provenance, so Phase 5
+     starts from numi_patched directly. Footnote only.
   c. RESOLVED: the production NuMI processed-checkout tree is
      uboonegpvm:/pnfs/uboone/persistent/users/jjo/processed_chekcout_rootfiles/
      numi_patched/ (note the 'chekcout' typo in the path), runs 1-3 with

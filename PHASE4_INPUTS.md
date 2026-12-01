@@ -92,9 +92,10 @@ DISABLED: cov_WMdEdx.root (slot 5 in DetVar_edit/read_obj.cc:
   "if(idx==5) continue;"), absent from both DetVar/ and DetVar_edit/.
   The disabled variation files live at
   uboonegpvm:/pnfs/uboone/scratch/users/jjo/to/shanshan/DisabledDetVarSyst
-  [NOTE: recollection says "one of the LY systematics" was disabled; the
-  preserved script says WMdEdx. All three LY files are present and used.
-  Verify against the gpvm directory contents.]
+  [RESOLVED, see PHASE5_PREP.md: both recollections are true and refer to
+  different stages. WMdEdx is the variation excluded from the covariance sum;
+  LYDown run3/run3b detvar SAMPLES are the "_disabled" processing variants,
+  per det_file_ch.txt.TOscInput pointing into DisabledDetVarSyst.]
 
 THE OSCILLATION-SIGNAL HACK (DetVar_edit/read_obj.cc): no detector-variation
 samples exist for the appearance-signal (numu2nue/fullosc) samples, so the
@@ -105,8 +106,9 @@ cross-blocks ("hack oscillation: use the intrinsic").
 
 ## 4. Open items for the full document
 
-- DetVar run coverage: which runs' detvar samples feed the 9 covariances
-  (recollection: run1+run3 only; how run2 is covered).
+- DetVar run coverage RESOLVED: run1 + run3/run3b only (det_input config);
+  run2 is covered by the fractional covariances of run1/run3 applied to the
+  full-run prediction (standard WC practice; state explicitly in final doc).
 - The LY-vs-WMdEdx discrepancy above.
 - POT normalisations per sample (pot files in LEEana; tabulate).
 - Upstream provenance: which productions (uboonegpvm paths / SAM definitions)

@@ -76,12 +76,20 @@ proven; [C] = inference or recollection, needs confirmation.
      its own CV; patching zeroes ~30% of overlay events via the geometry
      shielding fix). The file NAMES match the certified TOsc inputs exactly.
      PERSISTENT storage, not scratch: no purge risk.
-     NOTE on numi_latest/: it is NOT the same files. It is the native
-     "newflux" PRODUCTION (checkout_prodgenie_numi_newflux_*), extended to
-     runs 4-5, equivalent in flux model (so statistically the same physics)
-     but different events, different names, and it contains NO fullosc and
-     NO dirt samples (verified: zero matches), so it cannot feed the 3+1
-     chain as-is. For reproducing the Nature result use numi_patched.
+     NOTE on numi_latest/ (history per Jay): when the NuMI flux issue was
+     found, the fix for the Nature result was the REWEIGHTING hack applied to
+     the existing files -> numi_patched, which is what the publication used.
+     AFTER the publication the Geant4 model itself was updated and the
+     samples were REGENERATED natively -> numi_latest
+     (checkout_prodgenie_numi_newflux_*, extended to runs 4-5, with data).
+     The two sets implement the same flux model by different routes
+     (reweighted old events vs newly simulated events) and are therefore
+     expected to give the same physics within MC statistics: a checkable
+     claim (compare per-channel CV spectra patched vs latest), and a natural
+     validation item once the Phase 5 chain runs. File-level they are
+     disjoint, and numi_latest currently contains NO fullosc and NO dirt
+     samples (verified: zero matches), so the 3+1 chain cannot run from it
+     alone. For REPRODUCING the Nature result, numi_patched is the source.
      BNB and pre-patch NuMI trees are alongside: bnb/, numi/,
      numi_before_flux_patch/.
   d. det_input/ detvar WCPcheckout files incl. the DisabledDetVarSyst set

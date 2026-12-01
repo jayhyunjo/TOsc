@@ -44,20 +44,33 @@ Slot -> knob (from configurations/bnb_numi_3plus1/xf_input.txt.TOscInput):
   7 nucleonqexsec_FluxUnisim     14-16 Geant4 reinteractions (pi-,pi+,p)
                                  17 UBGenieFluxSmallUni
 
-THE NuMI FLUX HACK (XsFlux_edit/read_obj.cc, preserved in the directory):
-for flux slots (1-13):
-  a) BNB x NuMI cross-covariance zeroed (fluxes treated as uncorrelated);
-  b) in the NuMI block, ALL slots zeroed EXCEPT slot 3 and slot 6.
-     Per the script comment: slot 3 carries the NuMI "PPFX-all" universes and
-     slot 6 the NuMI beamline-geometry variations, which were stored under the
-     nucleoninexsec_FluxUnisim slot name during processing (the "hack": NuMI
-     systematics injected into BNB-named slots).  [TO CONFIRM with Xiangpan:
-     slot-3 content = PPFX master weight for NuMI samples]
-  c) slots 14-17 (Geant4 + Xs) pass through UNEDITED: fully correlated
-     across beams (same interaction/detector physics).
-The pre-patch vintage kept only slot 3 for NuMI; the "numifluxpatched" fix
-added slot 6. This patch is REQUIRED: with the unpatched files the data
-exclusion acquires a 17% strip at 1.3-3.2 eV2.
+THE NuMI FLUX TREATMENT: three upstream operations plus one covariance edit,
+all pinned to preserved scripts (wcp-uboone-bdt/scripts/ unless noted):
+
+  (i)  Flux CV patch, the origin of the "numifluxpatched" vintage:
+       patch_numiflux/patch_ntuples.C rewrites weight_spline in every NuMI
+       checkout file: multiplies (Enu, baseline)-binned species-dependent
+       ratios migrating the flux model from FLUGG/g3Chase to G4-10.4 PPFX
+       (ratios_g4_10_4_ppfx_le_g3Chase_standardbin_set1.root; N. Nayak's flux
+       studies), swaps nue<->numu ratios for the fullosc sample, zeroes events
+       failing the g3Chase decay-volume filter, keeps weight_spline_old.
+  (ii) PPFX universes: patch_numiflux/patch_ntuples_univs.C applies the same
+       migration to the universe weights -> the NuMI content of slot 3.
+  (iii) Beamline geometry: extractNuMIGeometryWeights.C +
+       NuMI_Geometry_Weights_Histograms.root (both in the repo;
+       github.com/BNLIF/wcp-uboone-bdt/blob/main/scripts/) generates
+       beamline-variation universes and writes a REPLACEMENT
+       nucleoninexsec_FluxUnisim.root per NuMI processed-checkout sample
+       -> the NuMI content of slot 6.
+  (iv) Covariance edit (XsFlux_edit/read_obj.cc, preserved in the input dir),
+       for flux slots 1-13:
+       a) BNB x NuMI cross-covariance zeroed (fluxes uncorrelated);
+       b) NuMI block: all slots zeroed EXCEPT 3 (PPFX) and 6 (beamline);
+       c) slots 14-17 (Geant4 + UBGenieFluxSmallUni) pass through UNEDITED,
+          fully correlated across beams.
+The pre-patch covariance vintage kept only slot 3 for NuMI; the final fix
+added slot 6. Using the unpatched files puts a 17% strip in the data
+exclusion at 1.3-3.2 eV2 (measured during this reproduction).
 
 ## 3. Detector-variation covariance (hist_rootfiles/DetVar_edit)
 
@@ -80,7 +93,6 @@ cross-blocks ("hack oscillation: use the intrinsic").
 
 ## 4. Open items for the full document
 
-- Slot-3 NuMI content attribution (PPFX-all): one-line confirmation.
 - DetVar run coverage: which runs' detvar samples feed the 9 covariances
   (recollection: run1+run3 only; how run2 is covered).
 - The LY-vs-WMdEdx discrepancy above.

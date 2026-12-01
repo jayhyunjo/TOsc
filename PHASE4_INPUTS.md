@@ -4,6 +4,26 @@ Working draft, assembled 2026-12-01 from the certified input set
 (`BNBNuMI_TOsc_input_numifluxpatched_confirmed`, byte-identical to Xiangpan's
 production inputs; covariance verified against the HEPData release at 1e-5).
 
+## 0. Scope and the production chain
+
+The TOsc inputs are themselves PRODUCTS of the TLee/LEEana package:
+
+  checkout_*.root (per-event trees + systematic weights)   <- TLee INPUT: the
+      |                                                        files this document
+      |  TLee merge stage, configured by                        must list
+      |  configurations/bnb_numi_3plus1/{cv,cov,xf,det,file}_*.TOscInput
+      v
+  merge.root + hist_rootfiles/XsFlux/cov_1..17 + DetVar/cov_* + eventlists
+      |
+      |  two post-processing edits (preserved as read_obj.cc in each dir):
+      |  the NuMI flux hack (section 2) and the detvar hack (section 3)
+      v
+  the TOsc input set used for the Nature result
+
+So the primary deliverable is the CHECKOUT FILE list (+ their provenance) and
+the TLee configuration that turns them into TOsc inputs; the hacks are the
+post-processing steps between TLee output and TOsc input.
+
 ## 1. Event samples (checkout_*.root, eventlist + spectra)
 
 BNB (runs 1-3): data, EXT, nu_overlay, intrinsic_nue_overlay,
@@ -65,5 +85,7 @@ cross-blocks ("hack oscillation: use the intrinsic").
   (recollection: run1+run3 only; how run2 is covered).
 - The LY-vs-WMdEdx discrepancy above.
 - POT normalisations per sample (pot files in LEEana; tabulate).
-- Upstream provenance: which processed_checkout_rootfiles productions
-  (uboonegpvm paths / SAM definitions) produced the checkout files.
+- Upstream provenance: which productions (uboonegpvm paths / SAM definitions)
+  produced the checkout files; the processed_checkout_rootfiles universes
+  referenced by xf_input.txt.TOscInput.
+- The exact TLee version/commit used for the Nature merge stage.

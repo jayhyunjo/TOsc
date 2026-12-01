@@ -34,10 +34,24 @@ proven; [C] = inference or recollection, needs confirmation.
     |        Jay's copy: uboonegpvm:/pnfs/uboone/scratch/users/jjo/to/shanshan/
     |        DisabledDetVarSyst). Some run1 "_disabled" entries as well (4).
     | 8. merge_hist -> merge.root (CV + dirt + data spectra); 0.log (MC stat)
-    | 9. [C] eventlist files roofile_obj_{BNB,NuMI}_*_{intrinsic,nu_overlay,
-    |        appnue}.root (Etrue, baseline, weights per event, read by
-    |        TOsc::Set_oscillation_base). Producer NOT FOUND in local repos
-    |        (only the reader in TOsc.cxx). ASK XIANGPAN which app wrote them.
+    | 9. [A] eventlist files roofile_obj_{BNB,NuMI}_*_{intrinsic,nu_overlay,
+    |        appnue}.root (24 files; Etrue, baseline, weights per event, read
+    |        by TOsc::Set_oscillation_base). Producer: a HACKED
+    |        convert_checkout_hist.cxx (Jay's procedure, instructed to a
+    |        student; hacked sources preserved at
+    |        uboonegpvm:/pnfs/uboone/scratch/users/jjo/to/shanshan/
+    |        convert_checkout_hist.cxx.TOscEventList.{BNB,NuMI}, differing
+    |        only in output filename). Procedure per sample:
+    |          a) strip cv_input.txt to the ONE sample being converted;
+    |          b) swap in the hacked convert_checkout_hist.cxx
+    |             (comment blocks per the .TOscEventList variant), recompile;
+    |          c) run convert_hist; a segfault AT THE END is expected and
+    |             harmless provided the "Finish:..." line printed;
+    |          d) repeat for all 24 sample/run/horn combinations
+    |             (BNB runs 1-3 x {intrinsic, appnue, nu_overlay};
+    |              NuMI {r1 FHC,RHC; r2 FHC,RHC; r3 RHC} x same three).
+    |        The stock apps/convert_checkout_hist.cxx does NOT contain the
+    |        eventlist code (verified: no roofile_obj reference locally).
     v
   post-processing edits inside the input directory:
     | 10. [A] XsFlux_edit/read_obj.cc: zero BNB-NuMI flux cross-cov; NuMI block
@@ -54,7 +68,10 @@ proven; [C] = inference or recollection, needs confirmation.
   c. processed_checkout_rootfiles tree for the production (or regenerate via 4).
   d. det_input/ detvar WCPcheckout files incl. the DisabledDetVarSyst set
      (Jay already has the disabled ones on gpvm scratch).
-  e. The roofile_obj_* eventlist producer (step 9): the one true unknown.
+  e. RESOLVED (step 9): copy the two hacked convert_checkout_hist.cxx
+     variants off gpvm scratch. URGENT: /pnfs/uboone/scratch is subject to
+     periodic purging; both these files AND the DisabledDetVarSyst copy in
+     the same directory should be moved to permanent storage promptly.
   f. TLee/wcp-uboone-bdt commit used for production; local checkout's vintage
      to be compared (local repo has the apps, including applyNuMIGeomtryWeights).
 

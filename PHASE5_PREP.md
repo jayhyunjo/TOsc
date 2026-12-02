@@ -119,3 +119,24 @@ Both recollections are correct and refer to DIFFERENT things:
     (DetVar_edit/read_obj.cc skips slot 5; no cov_WMdEdx.root in the set).
   - LYDown run3/run3b: detvar SAMPLES replaced by "_disabled" processing
     variants (det_file_ch.txt.TOscInput points into DisabledDetVarSyst).
+
+## Rescue status (2026-12-02)
+
+SECURED locally in /home/jjo/Work/MicroBooNE/gpvm_rescue/ :
+  - both eventlist-producer hacks (also committed to this repo)
+  - 7 of 8 DisabledDetVarSyst files (3.5 GB)
+  - configuration_check_20261116: production cv/cov/file_ch configs plus FULL
+    TARBALLS of LEEana and wcp-uboone-bdt WITH .git histories (the TLee
+    vintage question is answerable offline from these)
+  - shanshan_merge.root
+
+DAMAGED AT SOURCE: WCPcheckout_prodgenie_numi_nu_overlay_WCP_DetVar_
+LYAttenuation_run1_disabled.root (3.8 GB): dCache reports ONLINE but reads
+hang at ~210 MB even server-side on the gpvm (two tools, same offset).
+Stored checksum for verification of any recovered copy: ADLER32:c769b4a3.
+Recovery options, in order: (1) retry in a few days (pool hiccups recover);
+(2) Fermilab ServiceDesk ticket with the pnfs path + checksum; (3) the
+original source copy: det_file_ch.txt.TOscInput references
+/data2/renney/DisabledDetVarSyst: ASK JAY which machine hosts /data2/renney.
+Impact: NOT blocking: the certified detvar covariances exist; this sample is
+needed only to REGENERATE cov_LYatt from scratch.

@@ -130,13 +130,13 @@ SECURED locally in /home/jjo/Work/MicroBooNE/gpvm_rescue/ :
     vintage question is answerable offline from these)
   - shanshan_merge.root
 
-DAMAGED AT SOURCE: WCPcheckout_prodgenie_numi_nu_overlay_WCP_DetVar_
-LYAttenuation_run1_disabled.root (3.8 GB): dCache reports ONLINE but reads
-hang at ~210 MB even server-side on the gpvm (two tools, same offset).
-Stored checksum for verification of any recovered copy: ADLER32:c769b4a3.
-Recovery options, in order: (1) retry in a few days (pool hiccups recover);
-(2) Fermilab ServiceDesk ticket with the pnfs path + checksum; (3) the
-original source copy: det_file_ch.txt.TOscInput references
-/data2/renney/DisabledDetVarSyst: ASK JAY which machine hosts /data2/renney.
-Impact: NOT blocking: the certified detvar covariances exist; this sample is
-needed only to REGENERATE cov_LYatt from scratch.
+RESOLVED (2026-12-02): the dCache copy of WCPcheckout_prodgenie_numi_
+nu_overlay_WCP_DetVar_LYAttenuation_run1_disabled.root was CORRUPT FROM
+UPLOAD: dCache size 3,987,759,104 vs the true 4,036,977,800, with reads
+hanging at ~210 MB even on the gpvm. The original (xqian:/data2/renney/
+DisabledDetVarSyst, Jun 2023) was pulled over the BNL LAN; the recovered
+file opens cleanly in ROOT with the full detvar structure (paired *_cv /
+*_det trees under wcpselection). ALL 8 DisabledDetVarSyst files are now
+secured locally. FOLLOW-UP for Jay: replace or delete the corrupt dCache
+copy on scratch so nobody else trips on it (good copies now exist on xqian
+and aswork).

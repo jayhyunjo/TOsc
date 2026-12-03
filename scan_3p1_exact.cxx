@@ -77,7 +77,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 
 int main(int argc, char** argv)
 {
-  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0, fcsel=0;
+  int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0, fcsel=0, plane=0;
   double toythresh = 2;
   double t14max = 1.0, t24max = 1.0;// official lattice bounds: 0.9963 / 0.955
   TString fluxdir_override = "";// test stale-flux hypothesis: alternate XsFlux_edit dir
@@ -101,6 +101,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-asimovdata")==0 ){ stringstream c(argv[i+1]); c>>asimovdata; }
     if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
     if( strcmp(argv[i],"-fcsel")==0 ){ stringstream c(argv[i+1]); c>>fcsel; }
+    if( strcmp(argv[i],"-plane")==0 ){ stringstream c(argv[i+1]); c>>plane; }
     if( strcmp(argv[i],"-toythresh")==0 ){ stringstream c(argv[i+1]); c>>toythresh; }
     if( strcmp(argv[i],"-t14max")==0 ){ stringstream c(argv[i+1]); c>>t14max; }
     if( strcmp(argv[i],"-t24max")==0 ){ stringstream c(argv[i+1]); c>>t24max; }
@@ -116,7 +117,7 @@ int main(int argc, char** argv)
   gROOT->SetBatch(1);
 
   const int    NUM_dm2 = num_dm2;  const double DM2_LO = -2, DM2_HI = 2;
-  const int    NUM_amp = num_amp;  const double AMP_LO = -4, AMP_HI = 0;
+  const int    NUM_amp = num_amp;  const double AMP_LO = (plane==1)? -2.4 : -4, AMP_HI = 0;
   TH1D *h1d_dm2 = new TH1D("h1d_dm2", "", NUM_dm2, DM2_LO, DM2_HI);
   TH1D *h1d_amp = new TH1D("h1d_amp", "", NUM_amp, AMP_LO, AMP_HI);
 
@@ -408,6 +409,22 @@ int main(int argc, char** argv)
       // pdf toys are NOT individually profiled (plugin CLs at the member).
       struct Member { double t14, t24; };
       vector<Member> fam;
+      if( plane==1 ){
+        // nue-DISAPPEARANCE plane: t_amp = sin^2(2theta_ee) = 4 t14 (1-t14)
+        // fixes t14 (two branches); the third parameter t24 is profiled.
+        double rootE = sqrt(1 - ((t_amp<1)? t_amp : 1.0));
+        for(int k=0;k<n_t24;k++){
+          double t24 = pow(10, -4.0 + (log10(t24max)+4.0)*( n_t24==1 ? 1.0 : double(k)/(n_t24-1) ));
+          for(int br=0; br<2; br++){
+            if( br==1 && rootE==0 ) continue;
+            if( branchsel==1 && br==1 ) continue;
+            if( branchsel==2 && br==0 && rootE!=0 ) continue;
+            double t14 = (br==0) ? (1-rootE)/2 : (1+rootE)/2;
+            if( t14 > t14max ) continue;
+            fam.push_back({t14,t24});
+          }
+        }
+      } else
       for(int k=0;k<n_t24;k++){
         double t24 = pow(10, lg_lo + (lg_hi-lg_lo)*( n_t24==1 ? 1.0 : double(k)/(n_t24-1) ));
         if( t24 < t_amp ) t24 = t_amp;

@@ -1,0 +1,2428 @@
+diff --git a/apps/convert_checkout_hist.cxx b/apps/convert_checkout_hist.cxx
+index fdeadc9..dcc9de1 100644
+--- a/apps/convert_checkout_hist.cxx
++++ b/apps/convert_checkout_hist.cxx
+@@ -48,6 +48,340 @@ int main( int argc, char** argv )
+   TTree *T_KINEvars = (TTree*)file->Get("wcpselection/T_KINEvars");
+  
+   if (T_eval->GetBranch("weight_cv")) flag_data = false;
++  
++  /// Block to prepare eventlist file for TOsc. Comment out if needs to make regular files
++  /// start of block
++  /*
++  int e2e_pdg          = 0;
++  double e2e_Etrue     = 0;
++  double e2e_Ereco     = 0;
++  double e2e_weight_xs = 0;
++  double e2e_baseline  = 0;
++
++  if( flag_data ) return 0;;                                                                                                   
++  cout<<" -----------------------------> produce Eventlist"<<endl;                                                             
++  TFile *roofile_obj = new TFile("./roofile_obj.root", "recreate");                                                            
++  roofile_obj->cd();                                                                                                           
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_intnue_FC = new TTree("tree_nueCC_from_intnue_FC", "tree_nueCC_from_intnue_FC");                      
++  tree_nueCC_from_intnue_FC->SetDirectory( roofile_obj );                                                                      
++  tree_nueCC_from_intnue_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_nueCC_from_intnue_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_nueCC_from_intnue_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_nueCC_from_intnue_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_nueCC_from_intnue_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                        
++                                                                                                                               
++  TTree *tree_nueCC_from_intnue_PC = new TTree("tree_nueCC_from_intnue_PC", "tree_nueCC_from_intnue_PC");                      
++  tree_nueCC_from_intnue_PC->SetDirectory( roofile_obj );                                                                      
++  tree_nueCC_from_intnue_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_nueCC_from_intnue_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_nueCC_from_intnue_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_nueCC_from_intnue_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_nueCC_from_intnue_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                        
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_overlaynumu_FC = new TTree("tree_nueCC_from_overlaynumu_FC", "tree_nueCC_from_overlaynumu_FC");       
++  tree_nueCC_from_overlaynumu_FC->SetDirectory( roofile_obj );                                                                 
++  tree_nueCC_from_overlaynumu_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_nueCC_from_overlaynumu_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_nueCC_from_overlaynumu_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_nueCC_from_overlaynumu_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_nueCC_from_overlaynumu_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  TTree *tree_nueCC_from_overlaynumu_PC = new TTree("tree_nueCC_from_overlaynumu_PC", "tree_nueCC_from_overlaynumu_PC");       
++  tree_nueCC_from_overlaynumu_PC->SetDirectory( roofile_obj );                                                                 
++  tree_nueCC_from_overlaynumu_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_nueCC_from_overlaynumu_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_nueCC_from_overlaynumu_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_nueCC_from_overlaynumu_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_nueCC_from_overlaynumu_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_appnue_FC = new TTree("tree_nueCC_from_appnue_FC", "tree_nueCC_from_appnue_FC");                      
++  tree_nueCC_from_appnue_FC->SetDirectory( roofile_obj );                                                                      
++  tree_nueCC_from_appnue_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_nueCC_from_appnue_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_nueCC_from_appnue_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_nueCC_from_appnue_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_nueCC_from_appnue_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                        
++                                                                                                                               
++  TTree *tree_nueCC_from_appnue_PC = new TTree("tree_nueCC_from_appnue_PC", "tree_nueCC_from_appnue_PC");                      
++  tree_nueCC_from_appnue_PC->SetDirectory( roofile_obj );                                                                      
++  tree_nueCC_from_appnue_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_nueCC_from_appnue_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_nueCC_from_appnue_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_nueCC_from_appnue_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_nueCC_from_appnue_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                        
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_appnumu_FC = new TTree("tree_nueCC_from_appnumu_FC", "tree_nueCC_from_appnumu_FC");                   
++  tree_nueCC_from_appnumu_FC->SetDirectory( roofile_obj );                                                                     
++  tree_nueCC_from_appnumu_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                      
++  tree_nueCC_from_appnumu_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                
++  tree_nueCC_from_appnumu_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                
++  tree_nueCC_from_appnumu_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                    
++  tree_nueCC_from_appnumu_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );    
++
++
++
++  TTree *tree_nueCC_from_appnumu_PC = new TTree("tree_nueCC_from_appnumu_PC", "tree_nueCC_from_appnumu_PC");                   
++  tree_nueCC_from_appnumu_PC->SetDirectory( roofile_obj );                                                                     
++  tree_nueCC_from_appnumu_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                      
++  tree_nueCC_from_appnumu_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                
++  tree_nueCC_from_appnumu_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                
++  tree_nueCC_from_appnumu_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                    
++  tree_nueCC_from_appnumu_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                       
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_overlaynueNC_FC = new TTree("tree_nueCC_from_overlaynueNC_FC", "tree_nueCC_from_overlaynueNC_FC");    
++  tree_nueCC_from_overlaynueNC_FC->SetDirectory( roofile_obj );                                                                
++  tree_nueCC_from_overlaynueNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_nueCC_from_overlaynueNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_nueCC_from_overlaynueNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_nueCC_from_overlaynueNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_nueCC_from_overlaynueNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                  
++                                                                                                                               
++  TTree *tree_nueCC_from_overlaynueNC_PC = new TTree("tree_nueCC_from_overlaynueNC_PC", "tree_nueCC_from_overlaynueNC_PC");    
++  tree_nueCC_from_overlaynueNC_PC->SetDirectory( roofile_obj );                                                                
++  tree_nueCC_from_overlaynueNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_nueCC_from_overlaynueNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_nueCC_from_overlaynueNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_nueCC_from_overlaynueNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_nueCC_from_overlaynueNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                  
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_nueCC_from_overlaynumuNC_FC = new TTree("tree_nueCC_from_overlaynumuNC_FC", "tree_nueCC_from_overlaynumuNC_FC");
++  tree_nueCC_from_overlaynumuNC_FC->SetDirectory( roofile_obj );                                                               
++  tree_nueCC_from_overlaynumuNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_nueCC_from_overlaynumuNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_nueCC_from_overlaynumuNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_nueCC_from_overlaynumuNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_nueCC_from_overlaynumuNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  TTree *tree_nueCC_from_overlaynumuNC_PC = new TTree("tree_nueCC_from_overlaynumuNC_PC", "tree_nueCC_from_overlaynumuNC_PC");
++  tree_nueCC_from_overlaynumuNC_PC->SetDirectory( roofile_obj );                                                               
++  tree_nueCC_from_overlaynumuNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_nueCC_from_overlaynumuNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_nueCC_from_overlaynumuNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_nueCC_from_overlaynumuNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_nueCC_from_overlaynumuNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  ///////                                                                                                                      
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_overlaynumu_FC = new TTree("tree_numuCC_from_overlaynumu_FC", "tree_numuCC_from_overlaynumu_FC");    
++  tree_numuCC_from_overlaynumu_FC->SetDirectory( roofile_obj );                                                                
++  tree_numuCC_from_overlaynumu_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_numuCC_from_overlaynumu_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_numuCC_from_overlaynumu_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_numuCC_from_overlaynumu_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_numuCC_from_overlaynumu_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                  
++                                                                                                                               
++  TTree *tree_numuCC_from_overlaynumu_PC = new TTree("tree_numuCC_from_overlaynumu_PC", "tree_numuCC_from_overlaynumu_PC");    
++  tree_numuCC_from_overlaynumu_PC->SetDirectory( roofile_obj );                                                                
++  tree_numuCC_from_overlaynumu_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_numuCC_from_overlaynumu_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_numuCC_from_overlaynumu_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_numuCC_from_overlaynumu_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_numuCC_from_overlaynumu_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );
++
++
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_overlaynue_FC = new TTree("tree_numuCC_from_overlaynue_FC", "tree_numuCC_from_overlaynue_FC");       
++  tree_numuCC_from_overlaynue_FC->SetDirectory( roofile_obj );                                                                 
++  tree_numuCC_from_overlaynue_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_numuCC_from_overlaynue_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_numuCC_from_overlaynue_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_numuCC_from_overlaynue_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_numuCC_from_overlaynue_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  TTree *tree_numuCC_from_overlaynue_PC = new TTree("tree_numuCC_from_overlaynue_PC", "tree_numuCC_from_overlaynue_PC");       
++  tree_numuCC_from_overlaynue_PC->SetDirectory( roofile_obj );                                                                 
++  tree_numuCC_from_overlaynue_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_numuCC_from_overlaynue_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_numuCC_from_overlaynue_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_numuCC_from_overlaynue_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_numuCC_from_overlaynue_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_appnue_FC = new TTree("tree_numuCC_from_appnue_FC", "tree_numuCC_from_appnue_FC");                   
++  tree_numuCC_from_appnue_FC->SetDirectory( roofile_obj );                                                                     
++  tree_numuCC_from_appnue_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                      
++  tree_numuCC_from_appnue_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                
++  tree_numuCC_from_appnue_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                
++  tree_numuCC_from_appnue_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                    
++  tree_numuCC_from_appnue_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                       
++                                                                                                                               
++  TTree *tree_numuCC_from_appnue_PC = new TTree("tree_numuCC_from_appnue_PC", "tree_numuCC_from_appnue_PC");                   
++  tree_numuCC_from_appnue_PC->SetDirectory( roofile_obj );                                                                     
++  tree_numuCC_from_appnue_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                      
++  tree_numuCC_from_appnue_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                
++  tree_numuCC_from_appnue_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                
++  tree_numuCC_from_appnue_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                    
++  tree_numuCC_from_appnue_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                       
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_appnumu_FC = new TTree("tree_numuCC_from_appnumu_FC", "tree_numuCC_from_appnumu_FC");                
++  tree_numuCC_from_appnumu_FC->SetDirectory( roofile_obj );                                                                    
++  tree_numuCC_from_appnumu_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                     
++  tree_numuCC_from_appnumu_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                               
++  tree_numuCC_from_appnumu_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                               
++  tree_numuCC_from_appnumu_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                   
++  tree_numuCC_from_appnumu_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                      
++                                                                                                                               
++  TTree *tree_numuCC_from_appnumu_PC = new TTree("tree_numuCC_from_appnumu_PC", "tree_numuCC_from_appnumu_PC");                
++  tree_numuCC_from_appnumu_PC->SetDirectory( roofile_obj );                                                                    
++  tree_numuCC_from_appnumu_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                     
++  tree_numuCC_from_appnumu_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                               
++  tree_numuCC_from_appnumu_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                               
++  tree_numuCC_from_appnumu_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                   
++  tree_numuCC_from_appnumu_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                      
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_overlaynumuNC_FC = new TTree("tree_numuCC_from_overlaynumuNC_FC", "tree_numuCC_from_overlaynumuNC_FC\
++    ");                                                                                                                            
++  tree_numuCC_from_overlaynumuNC_FC->SetDirectory( roofile_obj );                                                              
++  tree_numuCC_from_overlaynumuNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                               
++  tree_numuCC_from_overlaynumuNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                         
++  tree_numuCC_from_overlaynumuNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                         
++  tree_numuCC_from_overlaynumuNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                             
++  tree_numuCC_from_overlaynumuNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );
++
++  TTree *tree_numuCC_from_overlaynumuNC_PC = new TTree("tree_numuCC_from_overlaynumuNC_PC", "tree_numuCC_from_overlaynumuNC_PC\
++    ");                                                                                                                            
++  tree_numuCC_from_overlaynumuNC_PC->SetDirectory( roofile_obj );                                                              
++  tree_numuCC_from_overlaynumuNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                               
++  tree_numuCC_from_overlaynumuNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                         
++  tree_numuCC_from_overlaynumuNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                         
++  tree_numuCC_from_overlaynumuNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                             
++  tree_numuCC_from_overlaynumuNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_numuCC_from_overlaynueNC_FC = new TTree("tree_numuCC_from_overlaynueNC_FC", "tree_numuCC_from_overlaynueNC_FC");
++  tree_numuCC_from_overlaynueNC_FC->SetDirectory( roofile_obj );                                                               
++  tree_numuCC_from_overlaynueNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_numuCC_from_overlaynueNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_numuCC_from_overlaynueNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_numuCC_from_overlaynueNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_numuCC_from_overlaynueNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  TTree *tree_numuCC_from_overlaynueNC_PC = new TTree("tree_numuCC_from_overlaynueNC_PC", "tree_numuCC_from_overlaynueNC_PC");
++  tree_numuCC_from_overlaynueNC_PC->SetDirectory( roofile_obj );                                                               
++  tree_numuCC_from_overlaynueNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_numuCC_from_overlaynueNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_numuCC_from_overlaynueNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_numuCC_from_overlaynueNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_numuCC_from_overlaynueNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  ///////                                                                                                                      
++  ///////                                                                                                                      
++  TTree *tree_CCpi0_from_overlaynumu_FC = new TTree("tree_CCpi0_from_overlaynumu_FC", "tree_CCpi0_from_overlaynumu_FC");       
++  tree_CCpi0_from_overlaynumu_FC->SetDirectory( roofile_obj );                                                                 
++  tree_CCpi0_from_overlaynumu_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_CCpi0_from_overlaynumu_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_CCpi0_from_overlaynumu_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_CCpi0_from_overlaynumu_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_CCpi0_from_overlaynumu_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  TTree *tree_CCpi0_from_overlaynumu_PC = new TTree("tree_CCpi0_from_overlaynumu_PC", "tree_CCpi0_from_overlaynumu_PC");       
++  tree_CCpi0_from_overlaynumu_PC->SetDirectory( roofile_obj );                                                                 
++  tree_CCpi0_from_overlaynumu_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                  
++  tree_CCpi0_from_overlaynumu_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                            
++  tree_CCpi0_from_overlaynumu_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                            
++  tree_CCpi0_from_overlaynumu_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                
++  tree_CCpi0_from_overlaynumu_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                   
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_CCpi0_from_appnue_FC = new TTree("tree_CCpi0_from_appnue_FC", "tree_CCpi0_from_appnue_FC");                      
++  tree_CCpi0_from_appnue_FC->SetDirectory( roofile_obj );                                                                      
++  tree_CCpi0_from_appnue_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_CCpi0_from_appnue_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_CCpi0_from_appnue_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_CCpi0_from_appnue_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_CCpi0_from_appnue_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                        
++                                                                                                                               
++  TTree *tree_CCpi0_from_appnue_PC = new TTree("tree_CCpi0_from_appnue_PC", "tree_CCpi0_from_appnue_PC");                      
++  tree_CCpi0_from_appnue_PC->SetDirectory( roofile_obj );                                                                      
++  tree_CCpi0_from_appnue_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                       
++  tree_CCpi0_from_appnue_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                 
++  tree_CCpi0_from_appnue_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                 
++  tree_CCpi0_from_appnue_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                     
++  tree_CCpi0_from_appnue_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );
++
++  ///////                                                                                                                      
++  TTree *tree_CCpi0_from_overlaynumuNC_FC = new TTree("tree_CCpi0_from_overlaynumuNC_FC", "tree_CCpi0_from_overlaynumuNC_FC");
++  tree_CCpi0_from_overlaynumuNC_FC->SetDirectory( roofile_obj );                                                               
++  tree_CCpi0_from_overlaynumuNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_CCpi0_from_overlaynumuNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_CCpi0_from_overlaynumuNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_CCpi0_from_overlaynumuNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_CCpi0_from_overlaynumuNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  TTree *tree_CCpi0_from_overlaynumuNC_PC = new TTree("tree_CCpi0_from_overlaynumuNC_PC", "tree_CCpi0_from_overlaynumuNC_PC");
++  tree_CCpi0_from_overlaynumuNC_PC->SetDirectory( roofile_obj );                                                               
++  tree_CCpi0_from_overlaynumuNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                
++  tree_CCpi0_from_overlaynumuNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                          
++  tree_CCpi0_from_overlaynumuNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                          
++  tree_CCpi0_from_overlaynumuNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                              
++  tree_CCpi0_from_overlaynumuNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                 
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_CCpi0_from_overlaynueNC_FC = new TTree("tree_CCpi0_from_overlaynueNC_FC", "tree_CCpi0_from_overlaynueNC_FC");    
++  tree_CCpi0_from_overlaynueNC_FC->SetDirectory( roofile_obj );                                                                
++  tree_CCpi0_from_overlaynueNC_FC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_CCpi0_from_overlaynueNC_FC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_CCpi0_from_overlaynueNC_FC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_CCpi0_from_overlaynueNC_FC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_CCpi0_from_overlaynueNC_FC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                  
++                                                                                                                               
++  TTree *tree_CCpi0_from_overlaynueNC_PC = new TTree("tree_CCpi0_from_overlaynueNC_PC", "tree_CCpi0_from_overlaynueNC_PC");    
++  tree_CCpi0_from_overlaynueNC_PC->SetDirectory( roofile_obj );                                                                
++  tree_CCpi0_from_overlaynueNC_PC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                 
++  tree_CCpi0_from_overlaynueNC_PC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                           
++  tree_CCpi0_from_overlaynueNC_PC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                           
++  tree_CCpi0_from_overlaynueNC_PC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                               
++  tree_CCpi0_from_overlaynueNC_PC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                  
++                                                                                                                               
++  ///////                                                                                                                      
++  ///////                                                                                                                      
++  TTree *tree_NCpi0_from_overlaynumu = new TTree("tree_NCpi0_from_overlaynumu", "tree_NCpi0_from_overlaynumu");                
++  tree_NCpi0_from_overlaynumu->SetDirectory( roofile_obj );                                                                    
++  tree_NCpi0_from_overlaynumu->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                     
++  tree_NCpi0_from_overlaynumu->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                               
++  tree_NCpi0_from_overlaynumu->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                               
++  tree_NCpi0_from_overlaynumu->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                   
++  tree_NCpi0_from_overlaynumu->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                      
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_NCpi0_from_appnue = new TTree("tree_NCpi0_from_appnue", "tree_NCpi0_from_appnue");                               
++  tree_NCpi0_from_appnue->SetDirectory( roofile_obj );                                                                         
++  tree_NCpi0_from_appnue->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                          
++  tree_NCpi0_from_appnue->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                                    
++  tree_NCpi0_from_appnue->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                                    
++  tree_NCpi0_from_appnue->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                        
++  tree_NCpi0_from_appnue->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                           
++                                                                                                                               
++  ///////                                                                                                                      
++  TTree *tree_NCpi0_from_overlaynumuNC = new TTree("tree_NCpi0_from_overlaynumuNC", "tree_NCpi0_from_overlaynumuNC");          
++  tree_NCpi0_from_overlaynumuNC->SetDirectory( roofile_obj );                                                                  
++  tree_NCpi0_from_overlaynumuNC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                   
++  tree_NCpi0_from_overlaynumuNC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                             
++  tree_NCpi0_from_overlaynumuNC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                             
++  tree_NCpi0_from_overlaynumuNC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                 
++  tree_NCpi0_from_overlaynumuNC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );
++
++  ///////                                                                                                                      
++  TTree *tree_NCpi0_from_overlaynueNC = new TTree("tree_NCpi0_from_overlaynueNC", "tree_NCpi0_from_overlaynueNC");             
++  tree_NCpi0_from_overlaynueNC->SetDirectory( roofile_obj );                                                                   
++  tree_NCpi0_from_overlaynueNC->Branch( "e2e_pdg", &e2e_pdg, "e2e_pdg/I" );                                                    
++  tree_NCpi0_from_overlaynueNC->Branch( "e2e_Etrue", &e2e_Etrue, "e2e_Etrue/D" );                                              
++  tree_NCpi0_from_overlaynueNC->Branch( "e2e_Ereco", &e2e_Ereco, "e2e_Ereco/D" );                                              
++  tree_NCpi0_from_overlaynueNC->Branch( "e2e_weight_xs", &e2e_weight_xs, "e2e_weight_xs/D" );                                  
++  tree_NCpi0_from_overlaynueNC->Branch( "e2e_baseline", &e2e_baseline, "e2e_baseline/D" );                                     
++
++  */
++  ///////// end of block
++
+ 
+   EvalInfo eval;
+   POTInfo pot;
+@@ -77,6 +411,7 @@ int main( int argc, char** argv )
+   if (ext_pot != 0) total_pot = ext_pot;
+   
+   std::cout << "Total POT: " << total_pot << " external POT: " << ext_pot << std::endl;
++  std::cout << "(TOsc) Total POT/1e19 "<<TString::Format("%12.6f", total_pot/1e19)<<" external POT/1e19"<<TString::Format("%12.6f", ext_pot/1e19)<<std::endl;
+ 
+   
+   // prepare histograms ...
+@@ -87,7 +422,7 @@ int main( int argc, char** argv )
+   
+   std::vector< std::tuple<TString,  int, float, float, TString, TString, TString, TString > > histo_infos = cov.get_histograms(input_filename,0);
+   std::copy(histo_infos.begin(), histo_infos.end(), std::back_inserter(all_histo_infos));
+-  //  std::cout << "CV:" << std::endl;
++  //std::cout << "CV:" << std::endl;
+   for (auto it = histo_infos.begin(); it != histo_infos.end(); it++){
+     TString histoname = std::get<0>(*it);
+     Int_t nbin = std::get<1>(*it);
+@@ -98,7 +433,7 @@ int main( int argc, char** argv )
+     TString add_cut = std::get<6>(*it);
+     TString weight = std::get<7>(*it);
+     
+-    //    std::cout << std::get<0>( *it)  << " " << std::get<1>(*it) << " " << std::get<4>(*it) << " " << std::get<5>(*it) << " " << std::get<6>(*it) << " " << std::get<7>(*it) << std::endl;
++    //std::cout << std::get<0>( *it)  << " " << std::get<1>(*it) << " " << std::get<4>(*it) << " " << std::get<5>(*it) << " " << std::get<6>(*it) << " " << std::get<7>(*it) << std::endl;
+     htemp = new TH1F(histoname, histoname, nbin, llimit, hlimit);
+     map_histoname_hist[histoname] = htemp;
+   }
+@@ -252,25 +587,25 @@ int main( int argc, char** argv )
+   T_PFeval->SetBranchStatus("reco_muonMomentum",1);
+   T_PFeval->SetBranchStatus("reco_showerKE",1);
+   if (!flag_data){
+-      T_PFeval->SetBranchStatus("nuvtx_diff",1);
+-      T_PFeval->SetBranchStatus("showervtx_diff",1);
+-      T_PFeval->SetBranchStatus("muonvtx_diff",1);
+-      T_PFeval->SetBranchStatus("truth_nuIntType",1);
+-      T_PFeval->SetBranchStatus("truth_muonMomentum",1);
+-      if(T_PFeval->GetBranch("truth_mother")){//prevents throwing an error for the non _PF files
+-        T_PFeval->SetBranchStatus("truth_Ntrack",1); 
+-        T_PFeval->SetBranchStatus("truth_pdg",1); 
+-        T_PFeval->SetBranchStatus("truth_mother",1); 
+-        T_PFeval->SetBranchStatus("truth_startMomentum",1); 
+-      }
++    T_PFeval->SetBranchStatus("nuvtx_diff",1);
++    T_PFeval->SetBranchStatus("showervtx_diff",1);
++    T_PFeval->SetBranchStatus("muonvtx_diff",1);
++    T_PFeval->SetBranchStatus("truth_nuIntType",1);
++    T_PFeval->SetBranchStatus("truth_muonMomentum",1);
++    if(T_PFeval->GetBranch("truth_mother")){//prevents throwing an error for the non _PF files
++      T_PFeval->SetBranchStatus("truth_Ntrack",1); 
++      T_PFeval->SetBranchStatus("truth_pdg",1); 
++      T_PFeval->SetBranchStatus("truth_mother",1); 
++      T_PFeval->SetBranchStatus("truth_startMomentum",1); 
++    }
+       
+   }
+   if (pfeval.flag_NCDelta){
+     
+-      if (!flag_data){
+-          T_PFeval->SetBranchStatus("truth_NCDelta",1);
+-          T_PFeval->SetBranchStatus("truth_NprimPio",1);
+-      }
++    if (!flag_data){
++      T_PFeval->SetBranchStatus("truth_NCDelta",1);
++      T_PFeval->SetBranchStatus("truth_NprimPio",1);
++    }
+   }
+   
+   if (pfeval.flag_recoprotonMomentum){
+@@ -336,12 +671,156 @@ int main( int argc, char** argv )
+ 	  weight_val *= osc_weight;
+       }
+       
+-      if (flag_pass)
++      if (flag_pass) {
+ 	htemp->Fill(val,weight_val);
++      }
++      
++      ///// TOsc eventlist preparation block start
++      /*
++      if( flag_pass && (!flag_data) ) {                                                                                      
++        if(  weight=="cv_spline" ) {// only for CV                                                                           
++
++          // e2e_flag_FC                                                                                                     
++          e2e_pdg = eval.truth_nuPdg;                                                                                        
++          e2e_Etrue = eval.truth_nuEnergy;                                                                                   
++          e2e_Ereco = val;                                                                                                   
++          e2e_weight_xs = weight_val;                                                                                        
++          e2e_baseline = pfeval.mcflux_dk2gen + pfeval.mcflux_gen2vtx;                                                       
++
++	  // Another "block" for TOsc
++          TString str_postfix = "_numi"; // for NuMI file preparation
++          //TString str_postfix = ""; // for BNB file preparation
++                                                                                                                             
++          /////////////////////////////////////////////////////////////////// appnue sample                                  
++                                                                                                                             
++          if( ch_name=="nueCC_FC_numu2nueoverlay" +str_postfix ) {                                                           
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_nueCC_from_appnue_FC->Fill();      
++          }                                                                                                                  
++          if( ch_name=="numuCC_nopi0_nonueCC_FC_numu2nueoverlay" +str_postfix ) {                                            
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_numuCC_from_appnue_FC->Fill();     
++          }                                                                                                                  
++          if( ch_name=="CCpi0_nonueCC_FC_numu2nueoverlay" +str_postfix ) {                                                   
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_CCpi0_from_appnue_FC->Fill();      
++          }                                                                                                                  
++                                                                                                                             
++          ///////                                                                                                            
++                                                                                                                             
++          if( ch_name=="nueCC_PC_numu2nueoverlay" +str_postfix ) {                                                           
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_nueCC_from_appnue_PC->Fill();      
++          }                                                                                                                  
++          if( ch_name=="numuCC_nopi0_nonueCC_PC_numu2nueoverlay" +str_postfix ) {                                            
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_numuCC_from_appnue_PC->Fill();     
++          }                                                                                                                  
++          if( ch_name=="CCpi0_nonueCC_PC_numu2nueoverlay" +str_postfix ) {                                                   
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_CCpi0_from_appnue_PC->Fill();      
++          }                                                                                                                  
++                                                                                                                             
++          ///////                                                                                                            
++                                                                                                                             
++          if( ch_name=="NCpi0_nonueCC_numu2nueoverlay" +str_postfix ) {                                                      
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_NCpi0_from_appnue->Fill();         
++          }                                                                                                                  
++                                                                                                                             
++          /////////////////////////////////////////////////////////////////// intrinsic nue overlay sample                   
++                                                                                                                             
++          if( ch_name=="nueCC_FC_nueoverlay" +str_postfix ) {                                                                
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_nueCC_from_intnue_FC->Fill();      
++          }                                                                                                                  
++                                                                                                                             
++          if( ch_name=="nueCC_PC_nueoverlay" +str_postfix ) {                                                                
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && eval.truth_isCC ) tree_nueCC_from_intnue_PC->Fill();      
++          }                                                                                                                  
++                                                                                                                             
++          /////////////////////////////////////////////////////////////////// nu overlay sample
++
++	  if( ch_name=="BG_nueCC_FC_overlay" +str_postfix ) {                                                                
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) )      tree_nueCC_from_overlaynueNC_FC->Fill();                                                                                                                    
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_nueCC_from_overlaynumuNC_FC->Fill();                                                                                                                   
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )  tree_nueCC_from_overlaynumu_FC->Fill();                                                                                                                     
++          }                                                                                                                  
++          if( ch_name=="numuCC_nopi0_nonueCC_FC_overlay" +str_postfix ) {                                                    
++            if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )       tree_numuCC_from_overlaynumu_FC->Fill();                                                                                                                    
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (eval.truth_isCC) )  tree_numuCC_from_overlaynue_FC->Fill();                                                                                                                     
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_numuCC_from_overlaynumuNC_FC->Fill();                                                                                                                  
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) ) tree_numuCC_from_overlaynueNC_FC->Fill();                                                                                                                   
++          }                                                                                                                  
++          if( ch_name=="CCpi0_nonueCC_FC_overlay" +str_postfix ) {                                                           
++            if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )       tree_CCpi0_from_overlaynumu_FC->Fill();                                                                                                                     
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_CCpi0_from_overlaynumuNC_FC->Fill();                                                                                                                   
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) ) tree_CCpi0_from_overlaynueNC_FC->Fill();                                                                                                                    
++          }                                                                                                                  
++                                                                                                                             
++          ///////                                                                                                            
++                                                                                                                             
++          if( ch_name=="BG_nueCC_PC_overlay" +str_postfix ) {                                                                
++            if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) )      tree_nueCC_from_overlaynueNC_PC->Fill();                                                                                                                    
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_nueCC_from_overlaynumuNC_PC->Fill();                                                                                                                   
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )  tree_nueCC_from_overlaynumu_PC->Fill();                                                                                                                     
++          }                                                                                                                  
++          if( ch_name=="numuCC_nopi0_nonueCC_PC_overlay" +str_postfix ) {                                                    
++            if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )       tree_numuCC_from_overlaynumu_PC->Fill();                                                                                                                    
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (eval.truth_isCC) )  tree_numuCC_from_overlaynue_PC->Fill();                                                                                                                     
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_numuCC_from_overlaynumuNC_PC->Fill();                                                                                                                  
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) ) tree_numuCC_from_overlaynueNC_PC->Fill();                                                                                                                   
++          }                                                                                                                  
++          if( ch_name=="CCpi0_nonueCC_PC_overlay" +str_postfix ) {                                                           
++            if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )       tree_CCpi0_from_overlaynumu_PC->Fill();                                                                                                                     
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_CCpi0_from_overlaynumuNC_PC->Fill();                                                                                                                   
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) ) tree_CCpi0_from_overlaynueNC_PC->Fill();                                                                                                                    
++          }                                                                                                                  
++                                                                                                                             
++          ///////
++
++	  if( ch_name=="NCpi0_nonueCC_overlay" +str_postfix ) {                                                              
++            if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (eval.truth_isCC) )       tree_NCpi0_from_overlaynumu->Fill();                                                                                                                        
++            else if( (eval.truth_nuPdg==14 || eval.truth_nuPdg==-14) && (!eval.truth_isCC) ) tree_NCpi0_from_overlaynumuNC->Fill();                                                                                                                      
++            else if( (eval.truth_nuPdg==12 || eval.truth_nuPdg==-12) && (!eval.truth_isCC) ) tree_NCpi0_from_overlaynueNC->Fill();                                                                                                                       
++          }                                                                                                                  
++                                                                                                                             
++        }// if(  weight=="cv_spline" )                                                                                       
++      }// if( flag_pass && (!flag_data) )  
++      
++      */
++      ///// TOsc eventlist preparation block end
++      
+     }
+   }
+   
++  ////////////////////////// TOsc eventlist preparation block start
++  /*
++  roofile_obj->cd();                                                                                                                                                                 
++                                                                                                                                                                                     
++  tree_nueCC_from_intnue_FC->Write();        tree_nueCC_from_intnue_PC->Write();                                                                                                     
++  tree_nueCC_from_overlaynumu_FC->Write();   tree_nueCC_from_overlaynumu_PC->Write();                                                                                                
++  tree_nueCC_from_appnue_FC->Write();        tree_nueCC_from_appnue_PC->Write();                                                                                                     
++  tree_nueCC_from_appnumu_FC->Write();       tree_nueCC_from_appnumu_PC->Write();                                                                                                    
++  tree_nueCC_from_overlaynueNC_FC->Write();  tree_nueCC_from_overlaynueNC_PC->Write();                                                                                               
++  tree_nueCC_from_overlaynumuNC_FC->Write(); tree_nueCC_from_overlaynumuNC_PC->Write();                                                                                              
++                                                                                                                                                                                     
++  tree_numuCC_from_overlaynumu_FC->Write();  tree_numuCC_from_overlaynumu_PC->Write();                                                                                               
++  tree_numuCC_from_overlaynue_FC->Write();   tree_numuCC_from_overlaynue_PC->Write();                                                                                                
++  tree_numuCC_from_appnue_FC->Write();       tree_numuCC_from_appnue_PC->Write();                                                                                                    
++  tree_numuCC_from_appnumu_FC->Write();      tree_numuCC_from_appnumu_PC->Write();                                                                                                   
++  tree_numuCC_from_overlaynumuNC_FC->Write();tree_numuCC_from_overlaynumuNC_PC->Write();                                                                                             
++  tree_numuCC_from_overlaynueNC_FC->Write(); tree_numuCC_from_overlaynueNC_PC->Write();                                                                                              
++                                                                                                                                                                                     
++  tree_CCpi0_from_overlaynumu_FC->Write();   tree_CCpi0_from_overlaynumu_PC->Write();                                                                                                
++  tree_CCpi0_from_appnue_FC->Write();        tree_CCpi0_from_appnue_PC->Write();                                                                                                     
++  tree_CCpi0_from_overlaynumuNC_FC->Write(); tree_CCpi0_from_overlaynumuNC_PC->Write();                                                                                              
++  tree_CCpi0_from_overlaynueNC_FC->Write();  tree_CCpi0_from_overlaynueNC_PC->Write();                                                                                               
++                                                                                                                                                                                     
++  tree_NCpi0_from_overlaynumu->Write();                                                                                                                                              
++  tree_NCpi0_from_appnue->Write();                                                                                                                                                   
++  tree_NCpi0_from_overlaynumuNC->Write();                                                                                                                                            
++  tree_NCpi0_from_overlaynueNC->Write();                                                                                                                                             
++                                                                                                                                                                                     
++  roofile_obj->Close();                                                                                                                                                              
++  cout<<" -----------------------------> Finish: produce Eventlist"<<endl;
++  */
++  ////////////////////////// end of block
++
+ 
++  
+   // save histograms ...
+   TFile *file1 = new TFile(out_filename,"RECREATE");
+   file1->cd();
+@@ -349,12 +828,15 @@ int main( int argc, char** argv )
+   T->SetDirectory(file1);
+   T->Branch("pot",&total_pot,"pot/D");
+   T->Fill();
+-  
++
++
+   for (auto it = map_histoname_hist.begin(); it!= map_histoname_hist.end(); it++){
+-    //std::cout<<"DEBUG: "<<it->first<<" "<<it->second->GetName()<<" "<<it->second->GetSum()<<"\n";
++    //std::cout<<"DEBUG: it->first: "<<it->first<<std::endl;
++    //std::cout<<"it->second->GetName():  "<<it->second->GetName()<<std::endl;
++    //std::cout<<"it->second->GetSum():   "<<it->second->GetSum()<<std::endl;
+     it->second->SetDirectory(file1);
+   }
+-  
++
+   file1->Write();
+   file1->Close();
+ 
+diff --git a/apps/det_cov_matrix.cxx b/apps/det_cov_matrix.cxx
+index fba886e..0496c37 100644
+--- a/apps/det_cov_matrix.cxx
++++ b/apps/det_cov_matrix.cxx
+@@ -46,11 +46,13 @@ int main( int argc, char** argv )
+   CovMatrix cov("./configurations/cov_input.txt", "./configurations/det_input.txt", "./configurations/det_file_ch.txt", "./configurations/rw_cv_input.txt");
+   cov.add_disabled_ch_name("BG_nueCC_FC_overlay");
+   cov.add_disabled_ch_name("BG_nueCC_PC_overlay");
++  cov.add_disabled_ch_name("BG_nueCC_FC_overlay_numi");
++  cov.add_disabled_ch_name("BG_nueCC_PC_overlay_numi");
+   // cov.add_disabled_ch_name("nueCC_FC_nueoverlay");
+   // cov.add_disabled_ch_name("nueCC_PC_nueoverlay");
+   // cov.add_disabled_ch_name("LEE_FC_nueoverlay");
+   // cov.add_disabled_ch_name("LEE_PC_nueoverlay");
+-  
++
+   cov.add_disabled_ch_name("BG_nueCC2_FC_overlay");
+   cov.add_disabled_ch_name("BG_nueCC2_PC_overlay");
+   cov.add_disabled_ch_name("BG_nueCC3_FC_overlay");
+diff --git a/apps/merge_hist.cxx b/apps/merge_hist.cxx
+index ee2f14a..38d6a8d 100644
+--- a/apps/merge_hist.cxx
++++ b/apps/merge_hist.cxx
+@@ -180,11 +180,11 @@ int main( int argc, char** argv )
+   // get predictions and its uncertainties ...,
+   cov.fill_pred_histograms(run, map_obsch_histos, map_obsch_bayes, map_obsch_infos, map_name_histogram, lee_strength, map_data_period_pot, flag_breakdown, map_obsch_subhistos);
+ 
+-    /* for (auto it = map_obsch_subhistos.begin(); it!= map_obsch_subhistos.end(); it++){ */
+-    /*         for(size_t i=0; i<it->second.size(); i++){ */
+-    /*             std::cout<<"DEBUG2: "<<it->first<<": "<<map_obsch_subhistos[it->first].at(i)->GetName()<<std::endl; */
+-    /*         } */
+-    /* } */ 
++  /* for (auto it = map_obsch_subhistos.begin(); it!= map_obsch_subhistos.end(); it++){ */
++  /*         for(size_t i=0; i<it->second.size(); i++){ */
++  /*             std::cout<<"DEBUG2: "<<it->first<<": "<<map_obsch_subhistos[it->first].at(i)->GetName()<<std::endl; */
++  /*         } */
++  /* } */ 
+ 
+   
+   
+@@ -235,8 +235,8 @@ int main( int argc, char** argv )
+ 	double cov = bayes.get_covariance();
+ 	//	double cov1 = bayes.get_covariance_mc(); //cov = cov1;
+ 	if(isnan(cov) || isinf(cov)) {
+-            cov = bayes.get_covariance_mc();
+-            //cov = h1->SetBinError(i+1, h1->GetBinError(i));
++	  cov = bayes.get_covariance_mc();
++	  //cov = h1->SetBinError(i+1, h1->GetBinError(i));
+         }
+ 	//	std::cout << obsch << " " << i << " "	  << h1->GetBinContent(i+1) << " " << cov  << " "  << h2->GetBinContent(i+1) << " " << cov1 << std::endl;
+ 
+@@ -258,732 +258,733 @@ int main( int argc, char** argv )
+     theApp.SetReturnFromRun(true);
+     //gStyle->SetOptStat(0);
+ 
++    
+     if(flag_breakdown == 0){
+-    gROOT->ProcessLine(".x DrawOption.cc");
+-    TCanvas c1("ToyMC","ToyMC",2000,800);
+-    c1.Divide(4,2);
+-    c1.Draw();
++      gROOT->ProcessLine(".x DrawOption.cc");
++      TCanvas c1("ToyMC","ToyMC",2000,800);
++      c1.Divide(4,2);
++      c1.Draw();
+     
+-    if (flag_err==1){
++      if (flag_err==1){
+       
+-      for (auto it = map_obsch_histos.begin(); it!= map_obsch_histos.end(); it++){
+-	TH1F *h1 = it->second.at(1);
+-	TH1F *h2 = it->second.at(2);
+-	for (int i=0;i!=h1->GetNbinsX()+1;i++){
+-	  h1->SetBinError(i+1,sqrt(h2->GetBinContent(i+1)));
++	for (auto it = map_obsch_histos.begin(); it!= map_obsch_histos.end(); it++){
++	  TH1F *h1 = it->second.at(1);
++	  TH1F *h2 = it->second.at(2);
++	  for (int i=0;i!=h1->GetNbinsX()+1;i++){
++	    h1->SetBinError(i+1,sqrt(h2->GetBinContent(i+1)));
++	  }
+ 	}
+-      }
+       
+       
+-      c1.cd(1);
+-      TGraphErrors *g10 = new TGraphErrors();
+-      TGraphErrors *g11 = new TGraphErrors();
+-      for (int i=0;i!=map_obsch_histos[1].at(0)->GetNbinsX()+1;i++){
+-	double x = map_obsch_histos[1].at(0)->GetBinCenter(i+1);
+-	double y = map_obsch_histos[1].at(0)->GetBinContent(i+1);
+-	double x_err = 0;
+-	double y_err = map_obsch_histos[1].at(0)->GetBinError(i+1);
+-	g10->SetPoint(i,x,y);
+-	g10->SetPointError(i,x_err,y_err);
++	c1.cd(1);
++	TGraphErrors *g10 = new TGraphErrors();
++	TGraphErrors *g11 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[1].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[1].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[1].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[1].at(0)->GetBinError(i+1);
++	  g10->SetPoint(i,x,y);
++	  g10->SetPointError(i,x_err,y_err);
+ 	
+-	y = map_obsch_histos[1].at(1)->GetBinContent(i+1);
+-	y_err = map_obsch_histos[1].at(1)->GetBinError(i+1);
++	  y = map_obsch_histos[1].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[1].at(1)->GetBinError(i+1);
+ 	
+-	g11->SetPoint(i,x,y);
+-	g11->SetPointError(i,x_err,y_err);
++	  g11->SetPoint(i,x,y);
++	  g11->SetPointError(i,x_err,y_err);
+ 	
+-	//map_obsch_histos[1].at(0)->Draw();
+-	//map_obsch_histos[1].at(1)->Draw("same");
+-	//map_obsch_histos[1].at(1)->SetLineColor(2);
+-      }
++	  //map_obsch_histos[1].at(0)->Draw();
++	  //map_obsch_histos[1].at(1)->Draw("same");
++	  //map_obsch_histos[1].at(1)->SetLineColor(2);
++	}
+       
+-      g10->Draw("A*"); g10->SetTitle("nueCC FC");
+-      g10->SetMarkerStyle(20);
+-      g11->Draw("*same");
+-      g11->SetMarkerStyle(21);
+-      g11->SetMarkerColor(2);
+-      g11->SetLineColor(2);
++	g10->Draw("A*"); g10->SetTitle("nueCC FC");
++	g10->SetMarkerStyle(20);
++	g11->Draw("*same");
++	g11->SetMarkerStyle(21);
++	g11->SetMarkerColor(2);
++	g11->SetLineColor(2);
+       
+-      // for (Int_t i=0;i!=map_obsch_histos[1].at(1)->GetNbinsX()+1;i++){
+-      //   std::cout << i << " " << map_obsch_histos[1].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[1].at(1)->GetBinError(i+1) << std::endl;
+-      // }
++	// for (Int_t i=0;i!=map_obsch_histos[1].at(1)->GetNbinsX()+1;i++){
++	//   std::cout << i << " " << map_obsch_histos[1].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[1].at(1)->GetBinError(i+1) << std::endl;
++	// }
+       
+-      c1.cd(2);
+-      // map_obsch_histos[3].at(0)->Draw();
+-      // map_obsch_histos[3].at(1)->Draw("same");
+-      // map_obsch_histos[3].at(1)->SetLineColor(2);
++	c1.cd(2);
++	// map_obsch_histos[3].at(0)->Draw();
++	// map_obsch_histos[3].at(1)->Draw("same");
++	// map_obsch_histos[3].at(1)->SetLineColor(2);
+       
+-      // for (Int_t i=0;i!=map_obsch_histos[3].at(1)->GetNbinsX()+1;i++){
+-      //   std::cout << i << " " << map_obsch_histos[3].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[3].at(1)->GetBinError(i+1) << std::endl;
+-    // }
++	// for (Int_t i=0;i!=map_obsch_histos[3].at(1)->GetNbinsX()+1;i++){
++	//   std::cout << i << " " << map_obsch_histos[3].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[3].at(1)->GetBinError(i+1) << std::endl;
++	// }
+ 
+-    TGraphErrors *g30 = new TGraphErrors();
+-    TGraphErrors *g31 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[3].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[3].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[3].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[3].at(0)->GetBinError(i+1);
+-      g30->SetPoint(i,x,y);
+-      g30->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[3].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[3].at(1)->GetBinError(i+1);
+-
+-      g31->SetPoint(i,x,y);
+-      g31->SetPointError(i,x_err,y_err);
++	TGraphErrors *g30 = new TGraphErrors();
++	TGraphErrors *g31 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[3].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[3].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[3].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[3].at(0)->GetBinError(i+1);
++	  g30->SetPoint(i,x,y);
++	  g30->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[3].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[3].at(1)->GetBinError(i+1);
++
++	  g31->SetPoint(i,x,y);
++	  g31->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[3].at(0)->Draw();
+-      //map_obsch_histos[3].at(1)->Draw("same");
+-      //map_obsch_histos[3].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[3].at(0)->Draw();
++	  //map_obsch_histos[3].at(1)->Draw("same");
++	  //map_obsch_histos[3].at(1)->SetLineColor(2);
++	}
+ 
+-    g30->Draw("A*");  g30->SetTitle("numuCC FC");
+-    g30->SetMarkerStyle(20);
+-    g31->Draw("*same");
+-    g31->SetMarkerStyle(21);
+-    g31->SetMarkerColor(2);
+-    g31->SetLineColor(2);
++	g30->Draw("A*");  g30->SetTitle("numuCC FC");
++	g30->SetMarkerStyle(20);
++	g31->Draw("*same");
++	g31->SetMarkerStyle(21);
++	g31->SetMarkerColor(2);
++	g31->SetLineColor(2);
+ 
+     
+-    c1.cd(3);
+-    // map_obsch_histos[5].at(0)->Draw();
+-    // map_obsch_histos[5].at(1)->Draw("same");
+-    // map_obsch_histos[5].at(1)->SetLineColor(2);
++	c1.cd(3);
++	// map_obsch_histos[5].at(0)->Draw();
++	// map_obsch_histos[5].at(1)->Draw("same");
++	// map_obsch_histos[5].at(1)->SetLineColor(2);
+     
+-    // for (Int_t i=0;i!=map_obsch_histos[5].at(1)->GetNbinsX()+1;i++){
+-    //   std::cout << i << " " << map_obsch_histos[5].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[5].at(1)->GetBinError(i+1) << std::endl;
+-    // }
++	// for (Int_t i=0;i!=map_obsch_histos[5].at(1)->GetNbinsX()+1;i++){
++	//   std::cout << i << " " << map_obsch_histos[5].at(1)->GetBinContent(i+1) << " " << map_obsch_histos[5].at(1)->GetBinError(i+1) << std::endl;
++	// }
+ 
+-    TGraphErrors *g50 = new TGraphErrors();
+-    TGraphErrors *g51 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[5].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[5].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[5].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[5].at(0)->GetBinError(i+1);
+-      g50->SetPoint(i,x,y);
+-      g50->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[5].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[5].at(1)->GetBinError(i+1);
+-
+-      g51->SetPoint(i,x,y);
+-      g51->SetPointError(i,x_err,y_err);
++	TGraphErrors *g50 = new TGraphErrors();
++	TGraphErrors *g51 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[5].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[5].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[5].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[5].at(0)->GetBinError(i+1);
++	  g50->SetPoint(i,x,y);
++	  g50->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[5].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[5].at(1)->GetBinError(i+1);
++
++	  g51->SetPoint(i,x,y);
++	  g51->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[5].at(0)->Draw();
+-      //map_obsch_histos[5].at(1)->Draw("same");
+-      //map_obsch_histos[5].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[5].at(0)->Draw();
++	  //map_obsch_histos[5].at(1)->Draw("same");
++	  //map_obsch_histos[5].at(1)->SetLineColor(2);
++	}
+ 
+-    g50->Draw("A*");  g50->SetTitle("CCpio FC");
+-    g50->SetMarkerStyle(20);
+-    g51->Draw("*same");
+-    g51->SetMarkerStyle(21);
+-    g51->SetMarkerColor(2);
+-    g51->SetLineColor(2);
++	g50->Draw("A*");  g50->SetTitle("CCpio FC");
++	g50->SetMarkerStyle(20);
++	g51->Draw("*same");
++	g51->SetMarkerStyle(21);
++	g51->SetMarkerColor(2);
++	g51->SetLineColor(2);
+ 
+     
+-    c1.cd(5);
+-    // map_obsch_histos[2].at(0)->Draw();
+-    // map_obsch_histos[2].at(1)->Draw("same");
+-    // map_obsch_histos[2].at(1)->SetLineColor(2);
+-
+-    TGraphErrors *g20 = new TGraphErrors();
+-    TGraphErrors *g21 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[2].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[2].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[2].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[2].at(0)->GetBinError(i+1);
+-      g20->SetPoint(i,x,y);
+-      g20->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[2].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[2].at(1)->GetBinError(i+1);
+-
+-      g21->SetPoint(i,x,y);
+-      g21->SetPointError(i,x_err,y_err);
++	c1.cd(5);
++	// map_obsch_histos[2].at(0)->Draw();
++	// map_obsch_histos[2].at(1)->Draw("same");
++	// map_obsch_histos[2].at(1)->SetLineColor(2);
++
++	TGraphErrors *g20 = new TGraphErrors();
++	TGraphErrors *g21 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[2].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[2].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[2].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[2].at(0)->GetBinError(i+1);
++	  g20->SetPoint(i,x,y);
++	  g20->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[2].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[2].at(1)->GetBinError(i+1);
++
++	  g21->SetPoint(i,x,y);
++	  g21->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[2].at(0)->Draw();
+-      //map_obsch_histos[2].at(1)->Draw("same");
+-      //map_obsch_histos[2].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[2].at(0)->Draw();
++	  //map_obsch_histos[2].at(1)->Draw("same");
++	  //map_obsch_histos[2].at(1)->SetLineColor(2);
++	}
+ 
+-    g20->Draw("A*");g20->SetTitle("nueCC PC");
+-    g20->SetMarkerStyle(20);
+-    g21->Draw("*same");
+-    g21->SetMarkerStyle(21);
+-    g21->SetMarkerColor(2);
+-    g21->SetLineColor(2);
++	g20->Draw("A*");g20->SetTitle("nueCC PC");
++	g20->SetMarkerStyle(20);
++	g21->Draw("*same");
++	g21->SetMarkerStyle(21);
++	g21->SetMarkerColor(2);
++	g21->SetLineColor(2);
+     
+ 
+     
+-    c1.cd(6);
+-    // map_obsch_histos[4].at(0)->Draw();
+-    // map_obsch_histos[4].at(1)->Draw("same");
+-    // map_obsch_histos[4].at(1)->SetLineColor(2);
+-
+-    TGraphErrors *g40 = new TGraphErrors();
+-    TGraphErrors *g41 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[4].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[4].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[4].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[4].at(0)->GetBinError(i+1);
+-      g40->SetPoint(i,x,y);
+-      g40->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[4].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[4].at(1)->GetBinError(i+1);
+-
+-      g41->SetPoint(i,x,y);
+-      g41->SetPointError(i,x_err,y_err);
++	c1.cd(6);
++	// map_obsch_histos[4].at(0)->Draw();
++	// map_obsch_histos[4].at(1)->Draw("same");
++	// map_obsch_histos[4].at(1)->SetLineColor(2);
++
++	TGraphErrors *g40 = new TGraphErrors();
++	TGraphErrors *g41 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[4].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[4].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[4].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[4].at(0)->GetBinError(i+1);
++	  g40->SetPoint(i,x,y);
++	  g40->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[4].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[4].at(1)->GetBinError(i+1);
++
++	  g41->SetPoint(i,x,y);
++	  g41->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[4].at(0)->Draw();
+-      //map_obsch_histos[4].at(1)->Draw("same");
+-      //map_obsch_histos[4].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[4].at(0)->Draw();
++	  //map_obsch_histos[4].at(1)->Draw("same");
++	  //map_obsch_histos[4].at(1)->SetLineColor(2);
++	}
+ 
+-    g40->Draw("A*"); g40->SetTitle("numuCC PC");
+-    g40->SetMarkerStyle(20);
+-    g41->Draw("*same");
+-    g41->SetMarkerStyle(21);
+-    g41->SetMarkerColor(2);
+-    g41->SetLineColor(2);
++	g40->Draw("A*"); g40->SetTitle("numuCC PC");
++	g40->SetMarkerStyle(20);
++	g41->Draw("*same");
++	g41->SetMarkerStyle(21);
++	g41->SetMarkerColor(2);
++	g41->SetLineColor(2);
+     
+-    c1.cd(7);
+-    // map_obsch_histos[6].at(0)->Draw();
+-    // map_obsch_histos[6].at(1)->Draw("same");
+-    // map_obsch_histos[6].at(1)->SetLineColor(2);
+-
+-    TGraphErrors *g60 = new TGraphErrors();
+-    TGraphErrors *g61 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[6].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[6].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[6].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[6].at(0)->GetBinError(i+1);
+-      g60->SetPoint(i,x,y);
+-      g60->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[6].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[6].at(1)->GetBinError(i+1);
+-
+-      g61->SetPoint(i,x,y);
+-      g61->SetPointError(i,x_err,y_err);
++	c1.cd(7);
++	// map_obsch_histos[6].at(0)->Draw();
++	// map_obsch_histos[6].at(1)->Draw("same");
++	// map_obsch_histos[6].at(1)->SetLineColor(2);
++
++	TGraphErrors *g60 = new TGraphErrors();
++	TGraphErrors *g61 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[6].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[6].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[6].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[6].at(0)->GetBinError(i+1);
++	  g60->SetPoint(i,x,y);
++	  g60->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[6].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[6].at(1)->GetBinError(i+1);
++
++	  g61->SetPoint(i,x,y);
++	  g61->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[6].at(0)->Draw();
+-      //map_obsch_histos[6].at(1)->Draw("same");
+-      //map_obsch_histos[6].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[6].at(0)->Draw();
++	  //map_obsch_histos[6].at(1)->Draw("same");
++	  //map_obsch_histos[6].at(1)->SetLineColor(2);
++	}
+ 
+-    g60->Draw("A*");  g60->SetTitle("CCpio PC");
+-    g60->SetMarkerStyle(20);
+-    g61->Draw("*same");
+-    g61->SetMarkerStyle(21);
+-    g61->SetMarkerColor(2);
+-    g61->SetLineColor(2);
++	g60->Draw("A*");  g60->SetTitle("CCpio PC");
++	g60->SetMarkerStyle(20);
++	g61->Draw("*same");
++	g61->SetMarkerStyle(21);
++	g61->SetMarkerColor(2);
++	g61->SetLineColor(2);
+ 
+     
+-    c1.cd(4);
+-    // map_obsch_histos[7].at(0)->Draw();
+-    // map_obsch_histos[7].at(1)->Draw("same");
+-    // map_obsch_histos[7].at(1)->SetLineColor(2);
+-
+-    TGraphErrors *g70 = new TGraphErrors();
+-    TGraphErrors *g71 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[7].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[7].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[7].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      double y_err = map_obsch_histos[7].at(0)->GetBinError(i+1);
+-      g70->SetPoint(i,x,y);
+-      g70->SetPointError(i,x_err,y_err);
+-
+-      y = map_obsch_histos[7].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[7].at(1)->GetBinError(i+1);
+-
+-      g71->SetPoint(i,x,y);
+-      g71->SetPointError(i,x_err,y_err);
++	c1.cd(4);
++	// map_obsch_histos[7].at(0)->Draw();
++	// map_obsch_histos[7].at(1)->Draw("same");
++	// map_obsch_histos[7].at(1)->SetLineColor(2);
++
++	TGraphErrors *g70 = new TGraphErrors();
++	TGraphErrors *g71 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[7].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[7].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[7].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  double y_err = map_obsch_histos[7].at(0)->GetBinError(i+1);
++	  g70->SetPoint(i,x,y);
++	  g70->SetPointError(i,x_err,y_err);
++
++	  y = map_obsch_histos[7].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[7].at(1)->GetBinError(i+1);
++
++	  g71->SetPoint(i,x,y);
++	  g71->SetPointError(i,x_err,y_err);
+       
+-      //map_obsch_histos[7].at(0)->Draw();
+-      //map_obsch_histos[7].at(1)->Draw("same");
+-      //map_obsch_histos[7].at(1)->SetLineColor(2);
+-    }
++	  //map_obsch_histos[7].at(0)->Draw();
++	  //map_obsch_histos[7].at(1)->Draw("same");
++	  //map_obsch_histos[7].at(1)->SetLineColor(2);
++	}
+ 
+-    g70->Draw("A*");  g70->SetTitle("NC pio");
+-    g70->SetMarkerStyle(20);
+-    g71->Draw("*same");
+-    g71->SetMarkerStyle(21);
+-    g71->SetMarkerColor(2);
+-    g71->SetLineColor(2);
++	g70->Draw("A*");  g70->SetTitle("NC pio");
++	g70->SetMarkerStyle(20);
++	g71->Draw("*same");
++	g71->SetMarkerStyle(21);
++	g71->SetMarkerColor(2);
++	g71->SetLineColor(2);
+     
+-  }else if (flag_err == 2){
+-    c1.cd(1);
+-    TGraphAsymmErrors *g10 = new TGraphAsymmErrors();
+-    TGraphErrors *g11 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[1].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[1].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[1].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g10->SetPoint(i,x,y);
+-      g10->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[1].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[1].at(1)->GetBinError(i+1);
+-      g11->SetPoint(i,x,y);
+-      g11->SetPointError(i,x_err,y_err);
+-    }
+-    g10->Draw("A*"); g10->SetTitle("nueCC FC");
+-    g10->SetMarkerStyle(20);
+-    g11->Draw("*same");
+-    g11->SetMarkerStyle(21);
+-    g11->SetMarkerColor(2);
+-    g11->SetLineColor(2);
+-
+-    c1.cd(5);
+-    TGraphAsymmErrors *g20 = new TGraphAsymmErrors();
+-    TGraphErrors *g21 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[2].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[2].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[2].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g20->SetPoint(i,x,y);
+-      g20->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[2].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[2].at(1)->GetBinError(i+1);
+-      g21->SetPoint(i,x,y);
+-      g21->SetPointError(i,x_err,y_err);
+-    }
+-    g20->Draw("A*");  g20->SetTitle("nueCC PC");
+-    g20->SetMarkerStyle(20);
+-    g21->Draw("*same");
+-    g21->SetMarkerStyle(21);
+-    g21->SetMarkerColor(2);
+-    g21->SetLineColor(2);
+-
+-    c1.cd(2);
+-    TGraphAsymmErrors *g30 = new TGraphAsymmErrors();
+-    TGraphErrors *g31 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[3].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[3].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[3].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g30->SetPoint(i,x,y);
+-      g30->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[3].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[3].at(1)->GetBinError(i+1);
+-      g31->SetPoint(i,x,y);
+-      g31->SetPointError(i,x_err,y_err);
+-    }
+-    g30->Draw("A*"); g30->SetTitle("numuCC FC");
+-    g30->SetMarkerStyle(20);
+-    g31->Draw("*same");
+-    g31->SetMarkerStyle(21);
+-    g31->SetMarkerColor(2);
+-    g31->SetLineColor(2);
+-
+-    c1.cd(6);
+-    TGraphAsymmErrors *g40 = new TGraphAsymmErrors();
+-    TGraphErrors *g41 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[4].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[4].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[4].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g40->SetPoint(i,x,y);
+-      g40->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[4].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[4].at(1)->GetBinError(i+1);
+-      g41->SetPoint(i,x,y);
+-      g41->SetPointError(i,x_err,y_err);
+-    }
+-    g40->Draw("A*");  g40->SetTitle("numuCC PC");
+-    g40->SetMarkerStyle(20);
+-    g41->Draw("*same");
+-    g41->SetMarkerStyle(21);
+-    g41->SetMarkerColor(2);
+-    g41->SetLineColor(2);
+-
+-    c1.cd(3);
+-    TGraphAsymmErrors *g50 = new TGraphAsymmErrors();
+-    TGraphErrors *g51 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[5].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[5].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[5].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g50->SetPoint(i,x,y);
+-      g50->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[5].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[5].at(1)->GetBinError(i+1);
+-      g51->SetPoint(i,x,y);
+-      g51->SetPointError(i,x_err,y_err);
+-    }
+-    g50->Draw("A*");  g50->SetTitle("CC pio FC");
+-    g50->SetMarkerStyle(20);
+-    g51->Draw("*same");
+-    g51->SetMarkerStyle(21);
+-    g51->SetMarkerColor(2);
+-    g51->SetLineColor(2);
+-
+-    c1.cd(7);
+-    TGraphAsymmErrors *g60 = new TGraphAsymmErrors();
+-    TGraphErrors *g61 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[6].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[6].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[6].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g60->SetPoint(i,x,y);
+-      g60->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[6].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[6].at(1)->GetBinError(i+1);
+-      g61->SetPoint(i,x,y);
+-      g61->SetPointError(i,x_err,y_err);
+-    }
+-    g60->Draw("A*"); g60->SetTitle("CCpio PC");
+-    g60->SetMarkerStyle(20);
+-    g61->Draw("*same");
+-    g61->SetMarkerStyle(21);
+-    g61->SetMarkerColor(2);
+-    g61->SetLineColor(2);
+-
+-    c1.cd(4);
+-    TGraphAsymmErrors *g70 = new TGraphAsymmErrors();
+-    TGraphErrors *g71 = new TGraphErrors();
+-    for (int i=0;i!=map_obsch_histos[7].at(0)->GetNbinsX()+1;i++){
+-      double x = map_obsch_histos[7].at(0)->GetBinCenter(i+1);
+-      double y = map_obsch_histos[7].at(0)->GetBinContent(i+1);
+-      double x_err = 0;
+-      auto result = cov.get_bayes_errors(y);
+-      double y_err = 0;
+-      g70->SetPoint(i,x,y);
+-      g70->SetPointError(i,0,0,result.first, result.second);
+-      y = map_obsch_histos[7].at(1)->GetBinContent(i+1);
+-      y_err = map_obsch_histos[7].at(1)->GetBinError(i+1);
+-      g71->SetPoint(i,x,y);
+-      g71->SetPointError(i,x_err,y_err);
+-    }
+-    g70->Draw("A*");g70->SetTitle("NCpio " );
+-    g70->SetMarkerStyle(20);
+-    g71->Draw("*same");
+-    g71->SetMarkerStyle(21);
+-    g71->SetMarkerColor(2);
+-    g71->SetLineColor(2);
++      }else if (flag_err == 2){
++	c1.cd(1);
++	TGraphAsymmErrors *g10 = new TGraphAsymmErrors();
++	TGraphErrors *g11 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[1].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[1].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[1].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g10->SetPoint(i,x,y);
++	  g10->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[1].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[1].at(1)->GetBinError(i+1);
++	  g11->SetPoint(i,x,y);
++	  g11->SetPointError(i,x_err,y_err);
++	}
++	g10->Draw("A*"); g10->SetTitle("nueCC FC");
++	g10->SetMarkerStyle(20);
++	g11->Draw("*same");
++	g11->SetMarkerStyle(21);
++	g11->SetMarkerColor(2);
++	g11->SetLineColor(2);
++
++	c1.cd(5);
++	TGraphAsymmErrors *g20 = new TGraphAsymmErrors();
++	TGraphErrors *g21 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[2].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[2].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[2].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g20->SetPoint(i,x,y);
++	  g20->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[2].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[2].at(1)->GetBinError(i+1);
++	  g21->SetPoint(i,x,y);
++	  g21->SetPointError(i,x_err,y_err);
++	}
++	g20->Draw("A*");  g20->SetTitle("nueCC PC");
++	g20->SetMarkerStyle(20);
++	g21->Draw("*same");
++	g21->SetMarkerStyle(21);
++	g21->SetMarkerColor(2);
++	g21->SetLineColor(2);
++
++	c1.cd(2);
++	TGraphAsymmErrors *g30 = new TGraphAsymmErrors();
++	TGraphErrors *g31 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[3].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[3].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[3].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g30->SetPoint(i,x,y);
++	  g30->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[3].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[3].at(1)->GetBinError(i+1);
++	  g31->SetPoint(i,x,y);
++	  g31->SetPointError(i,x_err,y_err);
++	}
++	g30->Draw("A*"); g30->SetTitle("numuCC FC");
++	g30->SetMarkerStyle(20);
++	g31->Draw("*same");
++	g31->SetMarkerStyle(21);
++	g31->SetMarkerColor(2);
++	g31->SetLineColor(2);
++
++	c1.cd(6);
++	TGraphAsymmErrors *g40 = new TGraphAsymmErrors();
++	TGraphErrors *g41 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[4].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[4].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[4].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g40->SetPoint(i,x,y);
++	  g40->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[4].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[4].at(1)->GetBinError(i+1);
++	  g41->SetPoint(i,x,y);
++	  g41->SetPointError(i,x_err,y_err);
++	}
++	g40->Draw("A*");  g40->SetTitle("numuCC PC");
++	g40->SetMarkerStyle(20);
++	g41->Draw("*same");
++	g41->SetMarkerStyle(21);
++	g41->SetMarkerColor(2);
++	g41->SetLineColor(2);
++
++	c1.cd(3);
++	TGraphAsymmErrors *g50 = new TGraphAsymmErrors();
++	TGraphErrors *g51 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[5].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[5].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[5].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g50->SetPoint(i,x,y);
++	  g50->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[5].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[5].at(1)->GetBinError(i+1);
++	  g51->SetPoint(i,x,y);
++	  g51->SetPointError(i,x_err,y_err);
++	}
++	g50->Draw("A*");  g50->SetTitle("CC pio FC");
++	g50->SetMarkerStyle(20);
++	g51->Draw("*same");
++	g51->SetMarkerStyle(21);
++	g51->SetMarkerColor(2);
++	g51->SetLineColor(2);
++
++	c1.cd(7);
++	TGraphAsymmErrors *g60 = new TGraphAsymmErrors();
++	TGraphErrors *g61 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[6].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[6].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[6].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g60->SetPoint(i,x,y);
++	  g60->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[6].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[6].at(1)->GetBinError(i+1);
++	  g61->SetPoint(i,x,y);
++	  g61->SetPointError(i,x_err,y_err);
++	}
++	g60->Draw("A*"); g60->SetTitle("CCpio PC");
++	g60->SetMarkerStyle(20);
++	g61->Draw("*same");
++	g61->SetMarkerStyle(21);
++	g61->SetMarkerColor(2);
++	g61->SetLineColor(2);
++
++	c1.cd(4);
++	TGraphAsymmErrors *g70 = new TGraphAsymmErrors();
++	TGraphErrors *g71 = new TGraphErrors();
++	for (int i=0;i!=map_obsch_histos[7].at(0)->GetNbinsX()+1;i++){
++	  double x = map_obsch_histos[7].at(0)->GetBinCenter(i+1);
++	  double y = map_obsch_histos[7].at(0)->GetBinContent(i+1);
++	  double x_err = 0;
++	  auto result = cov.get_bayes_errors(y);
++	  double y_err = 0;
++	  g70->SetPoint(i,x,y);
++	  g70->SetPointError(i,0,0,result.first, result.second);
++	  y = map_obsch_histos[7].at(1)->GetBinContent(i+1);
++	  y_err = map_obsch_histos[7].at(1)->GetBinError(i+1);
++	  g71->SetPoint(i,x,y);
++	  g71->SetPointError(i,x_err,y_err);
++	}
++	g70->Draw("A*");g70->SetTitle("NCpio " );
++	g70->SetMarkerStyle(20);
++	g71->Draw("*same");
++	g71->SetMarkerStyle(21);
++	g71->SetMarkerColor(2);
++	g71->SetLineColor(2);
+     
+-  }
+-  theApp.Run();
+-  }
+-  else // flag_breakdown == true
+-  {
+-    gROOT->ProcessLine(".x DrawOption.cc");
+-    gStyle->SetLegendBorderSize(0);
+-    gStyle->SetLegendFillColor(0);
+-    gStyle->SetLegendFont(132);
+-    gStyle->SetLegendTextSize(0.04);
+-
+-    int nchannels = map_obsch_subhistos.size();
+-    TCanvas *canvas[nchannels];
+-    TGraphAsymmErrors *gr[nchannels];
+-    TGraphAsymmErrors *gratio_mc[nchannels];
+-    TGraphAsymmErrors *gratio_data[nchannels];
+-    THStack *hstack[nchannels]; 
+-    TLegend *legend[nchannels]; 
+-    TLegend *legend2[nchannels]; 
+-    for(auto it = map_obsch_subhistos.begin(); it!= map_obsch_subhistos.end(); it++){
+-        int obschannel = it->first;
+-        std::cout<<"Channel: "<<obschannel<<std::endl;
+-        canvas[obschannel-1] = new TCanvas(Form("canvas%d", obschannel), Form("channel%d", obschannel), 1200, 900);
+-        TPad *pad1 = new TPad("pad1", "", 0.01,0.3,0.99,0.99,0,0,0);
+-        TPad *pad2 = new TPad("pad2", "", 0.01,0.01,0.99,0.3,0,0,0);
+-        pad1->SetBottomMargin(0);
+-        pad1->SetLeftMargin(0.12);
+-        pad1->SetRightMargin(0.1);
+-        pad2->SetTopMargin(0.05);
+-        pad2->SetLeftMargin(0.12);
+-        pad2->SetRightMargin(0.1);
+-        pad2->SetBottomMargin(0.20);
+-        pad1->Draw();
+-        pad2->Draw();
+-        hstack[obschannel-1] = new THStack(Form("hs%d", obschannel),"");
+-        legend[obschannel-1] = new TLegend(0.3, 0.65, 0.85, 0.92);
+-        TH1F* hdata = (TH1F*)map_obsch_histos[obschannel].at(0)->Clone("hdata");
+-        TH1F* hbadmatch = (TH1F*)hdata->Clone("hbadmatch");
+-        TH1F* hnumuCCinFV = (TH1F*)hdata->Clone("hnumuCCinFV");
+-        TH1F* hnueCCinFV = (TH1F*)hdata->Clone("hnueCCinFV");
+-        TH1F* hNCinFV = (TH1F*)hdata->Clone("hNCinFV");
+-        TH1F* hCCpi0inFV = (TH1F*)hdata->Clone("hCCpi0inFV");
+-        TH1F* hNCpi0inFV = (TH1F*)hdata->Clone("hNCpi0inFV");
+-        TH1F* houtFV = (TH1F*)hdata->Clone("houtFV");
+-        TH1F* hext = (TH1F*)hdata->Clone("hext");
+-        TH1F* hdirt = (TH1F*)hdata->Clone("hdirt");
+-        TH1F* hLEE = (TH1F*)hdata->Clone("hLEE");
+-        hbadmatch->Reset();
+-        hnumuCCinFV->Reset();
+-        hnueCCinFV->Reset();
+-        hNCinFV->Reset();
+-        hCCpi0inFV->Reset();
+-        hNCpi0inFV->Reset();
+-        houtFV->Reset();
+-        hext->Reset();
+-        hdirt->Reset();
+-        hLEE->Reset();
+-        bool flag_leeexist = false;
+-        for(size_t i=0; i<it->second.size(); i++){
++      }
++      theApp.Run();
++    }
++    else // flag_breakdown == true
++      {
++	gROOT->ProcessLine(".x DrawOption.cc");
++	gStyle->SetLegendBorderSize(0);
++	gStyle->SetLegendFillColor(0);
++	gStyle->SetLegendFont(132);
++	gStyle->SetLegendTextSize(0.04);
++
++	int nchannels = map_obsch_subhistos.size();
++	TCanvas *canvas[nchannels];
++	TGraphAsymmErrors *gr[nchannels];
++	TGraphAsymmErrors *gratio_mc[nchannels];
++	TGraphAsymmErrors *gratio_data[nchannels];
++	THStack *hstack[nchannels]; 
++	TLegend *legend[nchannels]; 
++	TLegend *legend2[nchannels]; 
++	for(auto it = map_obsch_subhistos.begin(); it!= map_obsch_subhistos.end(); it++){
++	  int obschannel = it->first;
++	  std::cout<<"Channel: "<<obschannel<<std::endl;
++	  canvas[obschannel-1] = new TCanvas(Form("canvas%d", obschannel), Form("channel%d", obschannel), 1200, 900);
++	  TPad *pad1 = new TPad("pad1", "", 0.01,0.3,0.99,0.99,0,0,0);
++	  TPad *pad2 = new TPad("pad2", "", 0.01,0.01,0.99,0.3,0,0,0);
++	  pad1->SetBottomMargin(0);
++	  pad1->SetLeftMargin(0.12);
++	  pad1->SetRightMargin(0.1);
++	  pad2->SetTopMargin(0.05);
++	  pad2->SetLeftMargin(0.12);
++	  pad2->SetRightMargin(0.1);
++	  pad2->SetBottomMargin(0.20);
++	  pad1->Draw();
++	  pad2->Draw();
++	  hstack[obschannel-1] = new THStack(Form("hs%d", obschannel),"");
++	  legend[obschannel-1] = new TLegend(0.3, 0.65, 0.85, 0.92);
++	  TH1F* hdata = (TH1F*)map_obsch_histos[obschannel].at(0)->Clone("hdata");
++	  TH1F* hbadmatch = (TH1F*)hdata->Clone("hbadmatch");
++	  TH1F* hnumuCCinFV = (TH1F*)hdata->Clone("hnumuCCinFV");
++	  TH1F* hnueCCinFV = (TH1F*)hdata->Clone("hnueCCinFV");
++	  TH1F* hNCinFV = (TH1F*)hdata->Clone("hNCinFV");
++	  TH1F* hCCpi0inFV = (TH1F*)hdata->Clone("hCCpi0inFV");
++	  TH1F* hNCpi0inFV = (TH1F*)hdata->Clone("hNCpi0inFV");
++	  TH1F* houtFV = (TH1F*)hdata->Clone("houtFV");
++	  TH1F* hext = (TH1F*)hdata->Clone("hext");
++	  TH1F* hdirt = (TH1F*)hdata->Clone("hdirt");
++	  TH1F* hLEE = (TH1F*)hdata->Clone("hLEE");
++	  hbadmatch->Reset();
++	  hnumuCCinFV->Reset();
++	  hnueCCinFV->Reset();
++	  hNCinFV->Reset();
++	  hCCpi0inFV->Reset();
++	  hNCpi0inFV->Reset();
++	  houtFV->Reset();
++	  hext->Reset();
++	  hdirt->Reset();
++	  hLEE->Reset();
++	  bool flag_leeexist = false;
++	  for(size_t i=0; i<it->second.size(); i++){
+             TH1F* htemp = map_obsch_subhistos[obschannel].at(i);
+             std::string histname = htemp->GetName();
+             std::istringstream sss(histname);
+             for(std::string line; std::getline(sss, line, '_');){
+-                if(line == "badmatch") {
+-                    std::cout<<"badmatch"<<" "<<histname<<std::endl;
+-                    hbadmatch->Add(htemp);
+-                    break;
+-                }
+-                if(line == "numuCCinFV") {
+-                    std::cout<<"numuCCinFV"<<" "<<histname<<std::endl;
+-                    hnumuCCinFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "nueCCinFV") {
+-                    std::cout<<"nueCCinFV"<<" "<<histname<<std::endl;
+-                    hnueCCinFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "NCinFV") {
+-                    std::cout<<"NCinFV"<<" "<<histname<<std::endl;
+-                    hNCinFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "CCpi0inFV") {
+-                    std::cout<<"CCpi0inFV"<<" "<<histname<<std::endl;
+-                    hCCpi0inFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "NCpi0inFV") {
+-                    std::cout<<"NCpi0inFV"<<" "<<histname<<std::endl;
+-                    hNCpi0inFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "outFV") {
+-                    std::cout<<"outFV"<<" "<<histname<<std::endl;
+-                    houtFV->Add(htemp);
+-                    break;
+-                }
+-                if(line == "ext") {
+-                    std::cout<<"ext"<<" "<<histname<<std::endl;
+-                    hext->Add(htemp);
+-                    break;
+-                }
+-                if(line == "dirt") {
+-                    std::cout<<"dirt"<<" "<<histname<<std::endl;
+-                    hdirt->Add(htemp);
+-                    break;
+-                }
+-                if(line == "LEE") {
+-                    std::cout<<"LEE"<<" "<<histname<<std::endl;
+-                    flag_leeexist = true;
+-                    hLEE->Add(htemp);
+-                    break;
+-                }
++	      if(line == "badmatch") {
++		std::cout<<"badmatch"<<" "<<histname<<std::endl;
++		hbadmatch->Add(htemp);
++		break;
++	      }
++	      if(line == "numuCCinFV") {
++		std::cout<<"numuCCinFV"<<" "<<histname<<std::endl;
++		hnumuCCinFV->Add(htemp);
++		break;
++	      }
++	      if(line == "nueCCinFV") {
++		std::cout<<"nueCCinFV"<<" "<<histname<<std::endl;
++		hnueCCinFV->Add(htemp);
++		break;
++	      }
++	      if(line == "NCinFV") {
++		std::cout<<"NCinFV"<<" "<<histname<<std::endl;
++		hNCinFV->Add(htemp);
++		break;
++	      }
++	      if(line == "CCpi0inFV") {
++		std::cout<<"CCpi0inFV"<<" "<<histname<<std::endl;
++		hCCpi0inFV->Add(htemp);
++		break;
++	      }
++	      if(line == "NCpi0inFV") {
++		std::cout<<"NCpi0inFV"<<" "<<histname<<std::endl;
++		hNCpi0inFV->Add(htemp);
++		break;
++	      }
++	      if(line == "outFV") {
++		std::cout<<"outFV"<<" "<<histname<<std::endl;
++		houtFV->Add(htemp);
++		break;
++	      }
++	      if(line == "ext") {
++		std::cout<<"ext"<<" "<<histname<<std::endl;
++		hext->Add(htemp);
++		break;
++	      }
++	      if(line == "dirt") {
++		std::cout<<"dirt"<<" "<<histname<<std::endl;
++		hdirt->Add(htemp);
++		break;
++	      }
++	      if(line == "LEE") {
++		std::cout<<"LEE"<<" "<<histname<<std::endl;
++		flag_leeexist = true;
++		hLEE->Add(htemp);
++		break;
++	      }
+             }
+-        }
+-        pad1->cd(); 
+-        float datapot = 0;
+-        if(run == 0){
++	  }
++	  pad1->cd(); 
++	  float datapot = 0;
++	  if(run == 0){
+             for(auto it=map_data_period_pot.begin(); it!=map_data_period_pot.end(); it++)
+-            {
++	      {
+                 datapot += it->second;
+-            }
+-        }else datapot = map_data_period_pot[run];
+-
+-        gr[obschannel-1] = new TGraphAsymmErrors();
+-        legend[obschannel-1]->SetNColumns(2);
+-        legend[obschannel-1]->AddEntry((TObject*)0, Form("Data POT: %.3e", datapot), "");
+-        legend[obschannel-1]->AddEntry(gr[obschannel-1], Form("BNB data, %.1f", hdata->Integral()), "lp");
+-        hstack[obschannel-1]->Add(hbadmatch); 
+-        legend[obschannel-1]->AddEntry(hbadmatch, Form("Cosmic, %.1f", hbadmatch->Integral()), "F"); 
+-        hbadmatch->SetFillStyle(3004);
+-        hbadmatch->SetFillColorAlpha(kRed+2, 0.5);
+-        hbadmatch->SetLineColor(kRed+2);
+-        hbadmatch->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hext); 
+-        legend[obschannel-1]->AddEntry(hext, Form("EXT, %.1f", hext->Integral()), "F"); 
+-        hext->SetFillStyle(3004);
+-        hext->SetFillColorAlpha(kOrange+3, 0.5);
+-        hext->SetLineColor(kOrange+3);
+-        hext->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hdirt); 
+-        legend[obschannel-1]->AddEntry(hdirt, Form("Dirt, %.1f", hdirt->Integral()), "F"); 
+-        hdirt->SetFillStyle(3224);
+-        hdirt->SetFillColorAlpha(kGray, 0.5);
+-        hdirt->SetLineColor(kGray+2);
+-        hdirt->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(houtFV);
+-        legend[obschannel-1]->AddEntry(houtFV, Form("out FV, %.1f", houtFV->Integral()), "F"); 
+-        houtFV->SetFillStyle(3224);
+-        houtFV->SetFillColorAlpha(kOrange+1, 0.5);
+-        houtFV->SetLineColor(kOrange+1);
+-        houtFV->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hNCpi0inFV); 
+-        legend[obschannel-1]->AddEntry(hNCpi0inFV, Form("NC #pi^{0} in FV,  %.1f", hNCpi0inFV->Integral()), "F"); 
+-        hNCpi0inFV->SetFillStyle(1001);
+-        hNCpi0inFV->SetFillColorAlpha(38, 0.5);
+-        hNCpi0inFV->SetLineColor(38);
+-        hNCpi0inFV->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hCCpi0inFV); 
+-        legend[obschannel-1]->AddEntry(hCCpi0inFV, Form("CC #pi^{0} in FV, %.1f", hCCpi0inFV->Integral()), "F"); 
+-        hCCpi0inFV->SetFillStyle(1001);
+-        hCCpi0inFV->SetFillColorAlpha(30, 0.5);
+-        hCCpi0inFV->SetLineColor(30);
+-        hCCpi0inFV->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hNCinFV); 
+-        legend[obschannel-1]->AddEntry(hNCinFV, Form("NC in FV, %.1f", hNCinFV->Integral()), "F"); 
+-        hNCinFV->SetFillStyle(1001);
+-        hNCinFV->SetFillColorAlpha(kOrange+1, 0.5);
+-        hNCinFV->SetLineColor(kOrange+1);
+-        hNCinFV->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hnumuCCinFV); 
+-        legend[obschannel-1]->AddEntry(hnumuCCinFV, Form("#nu_{#mu} CC in FV, %.1f", hnumuCCinFV->Integral()), "F"); 
+-        hnumuCCinFV->SetFillStyle(1001);
+-        hnumuCCinFV->SetFillColorAlpha(kAzure+6, 0.5);
+-        hnumuCCinFV->SetLineColor(kAzure+6);
+-        hnumuCCinFV->SetLineWidth(1);
+-
+-        hstack[obschannel-1]->Add(hnueCCinFV); 
+-        legend[obschannel-1]->AddEntry(hnueCCinFV, Form("#nu_{e} CC in FV, %.1f", hnueCCinFV->Integral()), "F"); 
+-        hnueCCinFV->SetFillStyle(1001);
+-        hnueCCinFV->SetFillColorAlpha(kGreen+1, 0.5);
+-        hnueCCinFV->SetLineColor(kGreen+1);
+-        hnueCCinFV->SetLineWidth(1);
++	      }
++	  }else datapot = map_data_period_pot[run];
++
++	  gr[obschannel-1] = new TGraphAsymmErrors();
++	  legend[obschannel-1]->SetNColumns(2);
++	  legend[obschannel-1]->AddEntry((TObject*)0, Form("Data POT: %.3e", datapot), "");
++	  legend[obschannel-1]->AddEntry(gr[obschannel-1], Form("Data, %.1f", hdata->Integral()), "lp");
++	  hstack[obschannel-1]->Add(hbadmatch); 
++	  legend[obschannel-1]->AddEntry(hbadmatch, Form("Cosmic, %.1f", hbadmatch->Integral()), "F"); 
++	  hbadmatch->SetFillStyle(3004);
++	  hbadmatch->SetFillColorAlpha(kRed+2, 0.5);
++	  hbadmatch->SetLineColor(kRed+2);
++	  hbadmatch->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hext); 
++	  legend[obschannel-1]->AddEntry(hext, Form("EXT, %.1f", hext->Integral()), "F"); 
++	  hext->SetFillStyle(3004);
++	  hext->SetFillColorAlpha(kOrange+3, 0.5);
++	  hext->SetLineColor(kOrange+3);
++	  hext->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hdirt); 
++	  legend[obschannel-1]->AddEntry(hdirt, Form("Dirt, %.1f", hdirt->Integral()), "F"); 
++	  hdirt->SetFillStyle(3224);
++	  hdirt->SetFillColorAlpha(kGray, 0.5);
++	  hdirt->SetLineColor(kGray+2);
++	  hdirt->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(houtFV);
++	  legend[obschannel-1]->AddEntry(houtFV, Form("out FV, %.1f", houtFV->Integral()), "F"); 
++	  houtFV->SetFillStyle(3224);
++	  houtFV->SetFillColorAlpha(kOrange+1, 0.5);
++	  houtFV->SetLineColor(kOrange+1);
++	  houtFV->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hNCpi0inFV); 
++	  legend[obschannel-1]->AddEntry(hNCpi0inFV, Form("NC #pi^{0} in FV,  %.1f", hNCpi0inFV->Integral()), "F"); 
++	  hNCpi0inFV->SetFillStyle(1001);
++	  hNCpi0inFV->SetFillColorAlpha(38, 0.5);
++	  hNCpi0inFV->SetLineColor(38);
++	  hNCpi0inFV->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hCCpi0inFV); 
++	  legend[obschannel-1]->AddEntry(hCCpi0inFV, Form("CC #pi^{0} in FV, %.1f", hCCpi0inFV->Integral()), "F"); 
++	  hCCpi0inFV->SetFillStyle(1001);
++	  hCCpi0inFV->SetFillColorAlpha(30, 0.5);
++	  hCCpi0inFV->SetLineColor(30);
++	  hCCpi0inFV->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hNCinFV); 
++	  legend[obschannel-1]->AddEntry(hNCinFV, Form("NC in FV, %.1f", hNCinFV->Integral()), "F"); 
++	  hNCinFV->SetFillStyle(1001);
++	  hNCinFV->SetFillColorAlpha(kOrange+1, 0.5);
++	  hNCinFV->SetLineColor(kOrange+1);
++	  hNCinFV->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hnumuCCinFV); 
++	  legend[obschannel-1]->AddEntry(hnumuCCinFV, Form("#nu_{#mu} CC in FV, %.1f", hnumuCCinFV->Integral()), "F"); 
++	  hnumuCCinFV->SetFillStyle(1001);
++	  hnumuCCinFV->SetFillColorAlpha(kAzure+6, 0.5);
++	  hnumuCCinFV->SetLineColor(kAzure+6);
++	  hnumuCCinFV->SetLineWidth(1);
++
++	  hstack[obschannel-1]->Add(hnueCCinFV); 
++	  legend[obschannel-1]->AddEntry(hnueCCinFV, Form("#nu_{e} CC in FV, %.1f", hnueCCinFV->Integral()), "F"); 
++	  hnueCCinFV->SetFillStyle(1001);
++	  hnueCCinFV->SetFillColorAlpha(kGreen+1, 0.5);
++	  hnueCCinFV->SetLineColor(kGreen+1);
++	  hnueCCinFV->SetLineWidth(1);
+        
+-        if(flag_leeexist){
+-        hstack[obschannel-1]->Add(hLEE); 
+-        legend[obschannel-1]->AddEntry(hLEE, Form("LEE, %.1f", hLEE->Integral()), "F");
+-        hLEE->SetFillStyle(1001);
+-        hLEE->SetFillColorAlpha(kMagenta, 0.5);
+-        hLEE->SetLineColor(kMagenta);
+-        hLEE->SetLineWidth(1);
+-        }
++	  if(flag_leeexist){
++	    hstack[obschannel-1]->Add(hLEE); 
++	    legend[obschannel-1]->AddEntry(hLEE, Form("LEE, %.1f", hLEE->Integral()), "F");
++	    hLEE->SetFillStyle(1001);
++	    hLEE->SetFillColorAlpha(kMagenta, 0.5);
++	    hLEE->SetLineColor(kMagenta);
++	    hLEE->SetLineWidth(1);
++	  }
+ 
+-        TH1F* hmc = (TH1F*)map_obsch_histos[obschannel].at(1)->Clone("hmc");
+-        hmc->Draw("hist");
+-        hmc->GetYaxis()->SetTitle("Event counts");
+-        float mcymax = hmc->GetBinContent(hmc->GetMaximumBin());
+-        float dataymax = hdata->GetBinContent(hdata->GetMaximumBin());
+-        if(dataymax>mcymax) mcymax = dataymax;
+-        hmc->SetMaximum(2.0*mcymax);
+-        hmc->GetYaxis()->SetRangeUser(-0.02*mcymax, 1.6*mcymax);
+-        hmc->SetLineColor(kBlack);
+-        hmc->SetLineWidth(5);
+-        hstack[obschannel-1]->Draw("hist same");
++	  TH1F* hmc = (TH1F*)map_obsch_histos[obschannel].at(1)->Clone("hmc");
++	  hmc->Draw("hist");
++	  hmc->GetYaxis()->SetTitle("Event counts");
++	  float mcymax = hmc->GetBinContent(hmc->GetMaximumBin());
++	  float dataymax = hdata->GetBinContent(hdata->GetMaximumBin());
++	  if(dataymax>mcymax) mcymax = dataymax;
++	  hmc->SetMaximum(2.0*mcymax);
++	  hmc->GetYaxis()->SetRangeUser(-0.02*mcymax, 1.6*mcymax);
++	  hmc->SetLineColor(kBlack);
++	  hmc->SetLineWidth(5);
++	  hstack[obschannel-1]->Draw("hist same");
+         
+-        gratio_mc[obschannel-1] = new TGraphAsymmErrors();
+-        gratio_data[obschannel-1] = new TGraphAsymmErrors();
+-        float maxratio = 1.5;
+-        for(int i=0; i<hdata->GetNbinsX(); i++)
+-        {
+-            double x = hdata->GetBinCenter(i+1);
+-            double x_err = hdata->GetBinWidth(1)*0.5;
+-            double y = hdata->GetBinContent(i+1);
+-            double y_err = hdata->GetBinError(i+1);
+-            auto bayesError = cov.get_bayes_errors(y);
+-            double bayesError_low = bayesError.first;
+-            double bayesError_up = bayesError.second;
+-            double ymc = hmc->GetBinContent(i+1);
+-            double ymc_err = hmc->GetBinError(i+1);
+-            gr[obschannel-1]->SetPoint(i,x,y);
+-            gratio_mc[obschannel-1]->SetPoint(i,x,1);
+-            if(ymc!=0){ 
++	  gratio_mc[obschannel-1] = new TGraphAsymmErrors();
++	  gratio_data[obschannel-1] = new TGraphAsymmErrors();
++	  float maxratio = 1.5;
++	  for(int i=0; i<hdata->GetNbinsX(); i++)
++	    {
++	      double x = hdata->GetBinCenter(i+1);
++	      double x_err = hdata->GetBinWidth(1)*0.5;
++	      double y = hdata->GetBinContent(i+1);
++	      double y_err = hdata->GetBinError(i+1);
++	      auto bayesError = cov.get_bayes_errors(y);
++	      double bayesError_low = bayesError.first;
++	      double bayesError_up = bayesError.second;
++	      double ymc = hmc->GetBinContent(i+1);
++	      double ymc_err = hmc->GetBinError(i+1);
++	      gr[obschannel-1]->SetPoint(i,x,y);
++	      gratio_mc[obschannel-1]->SetPoint(i,x,1);
++	      if(ymc!=0){ 
+                 gratio_data[obschannel-1]->SetPoint(i,x,y/ymc); 
+                 if(maxratio<y/ymc) maxratio = y/ymc;
+                 gratio_mc[obschannel-1]->SetPointError(i, x_err, x_err, ymc_err/ymc, ymc_err/ymc);
+-            }
+-            else { 
++	      }
++	      else { 
+                 gratio_data[obschannel-1]->SetPoint(i, x, 10); // invalid value 
+                 gratio_mc[obschannel-1]->SetPointError(i, x_err, x_err, 0, 0);
+-            }
+-            if(flag_err==2){ //update data point errors
++	      }
++	      if(flag_err==2){ //update data point errors
+                 gr[obschannel-1]->SetPointError(i, x_err, x_err, bayesError_low, bayesError_up);
+                 if(ymc!=0) gratio_data[obschannel-1]->SetPointError(i, x_err, x_err, bayesError_low/ymc, bayesError_up/ymc);
+                 else gratio_data[obschannel-1]->SetPointError(i, x_err, x_err, 0, 0);
+-            }
+-            if(flag_err==1){
++	      }
++	      if(flag_err==1){
+                 gr[obschannel-1]->SetPointError(i, x_err, x_err, y_err, y_err);
+                 if(ymc!=0) gratio_data[obschannel-1]->SetPointError(i, x_err, x_err, y_err/ymc, y_err/ymc);
+                 else gratio_data[obschannel-1]->SetPointError(i, x_err, x_err, 0, 0);
+-            }
+-        }
+-        gr[obschannel-1]->Draw("P same"); 
+-        gr[obschannel-1]->SetLineWidth(2);
+-        gr[obschannel-1]->SetMarkerStyle(20);
+-        gr[obschannel-1]->SetMarkerSize(1.5);
+-        gr[obschannel-1]->SetLineColor(kBlack);
+-
+-        //legend[obschannel-1]->SetFillStyle(0);
+-        legend[obschannel-1]->SetHeader(Form("#SigmaDATA/#Sigma(MC+EXT)=%.2f", hdata->Integral()/hmc->Integral()), "C");
+-        legend[obschannel-1]->Draw();
+-        pad2->cd();
+-        gratio_mc[obschannel-1]->Draw("a2");
+-        gratio_mc[obschannel-1]->SetFillColor(kGray);
+-        gratio_mc[obschannel-1]->GetYaxis()->SetRangeUser(0,int(1.5*maxratio));
+-        gratio_mc[obschannel-1]->GetXaxis()->SetRangeUser(hmc->GetXaxis()->GetXmin(),hmc->GetXaxis()->GetXmax());
+-        gratio_mc[obschannel-1]->GetYaxis()->SetTitle("Data/Pred");
+-        gratio_mc[obschannel-1]->GetYaxis()->SetTitleOffset(0.5);
+-        if(obschannel>=5) //hard coded at this moment
+-        {
+-            gratio_mc[obschannel-1]->GetXaxis()->SetTitle("Reco #pi^{0} mass [MeV]");
+-        }
+-        else gratio_mc[obschannel-1]->GetXaxis()->SetTitle("Reco neutrino energy [MeV]");
+-        gratio_mc[obschannel-1]->GetXaxis()->SetTitleSize(0.1);
+-        gratio_mc[obschannel-1]->GetXaxis()->SetLabelSize(0.1);
+-        gratio_mc[obschannel-1]->GetYaxis()->SetTitleSize(0.1);
+-        gratio_mc[obschannel-1]->GetYaxis()->SetTitleOffset(0.35);
+-        gratio_mc[obschannel-1]->GetYaxis()->SetLabelSize(0.1);
+-        gratio_data[obschannel-1]->Draw("P same");
+-        gratio_data[obschannel-1]->SetLineWidth(2);
+-        gratio_data[obschannel-1]->SetMarkerStyle(20);
+-        gratio_data[obschannel-1]->SetMarkerSize(1.5);
+-        gratio_data[obschannel-1]->SetLineColor(kBlack);
+-
+-        TH1F* hist = (TH1F*)hdata->Clone("hist");
+-        hist->Reset();
+-        hist->Draw("axis same");
+-
+-        TLine* line = new TLine(hmc->GetXaxis()->GetXmin(),1,hmc->GetXaxis()->GetXmax(),1);
+-        line->Draw();
+-        line->SetLineWidth(2);
+-        line->SetLineStyle(kDashed);
+-        legend2[obschannel-1] = new TLegend(0.2, 0.7, 0.8, 0.95);
+-        legend2[obschannel-1]->SetNColumns(2);
+-        legend2[obschannel-1]->AddEntry(gratio_mc[obschannel-1],"Pred stat. uncertainty (Bayesian)", "F");
+-        legend2[obschannel-1]->AddEntry(gratio_data[obschannel-1],"Data stat. uncertainty (Bayesian)", "lp");
+-        legend2[obschannel-1]->SetTextSize(0.06);
+-        legend2[obschannel-1]->SetFillStyle(0);
+-        legend2[obschannel-1]->Draw();
+-
+-        if(obschannel==1) canvas[obschannel-1]->Print("selection.pdf(");
+-        else if(obschannel==nchannels) canvas[obschannel-1]->Print("selection.pdf)");
+-        else canvas[obschannel-1]->Print("selection.pdf");
+-    } 
+-    theApp.Run();
+-  } // flag_breakdown end
++	      }
++	    }
++	  gr[obschannel-1]->Draw("P same"); 
++	  gr[obschannel-1]->SetLineWidth(2);
++	  gr[obschannel-1]->SetMarkerStyle(20);
++	  gr[obschannel-1]->SetMarkerSize(1.5);
++	  gr[obschannel-1]->SetLineColor(kBlack);
++
++	  //legend[obschannel-1]->SetFillStyle(0);
++	  legend[obschannel-1]->SetHeader(Form("#SigmaDATA/#Sigma(MC+EXT)=%.2f", hdata->Integral()/hmc->Integral()), "C");
++	  legend[obschannel-1]->Draw();
++	  pad2->cd();
++	  gratio_mc[obschannel-1]->Draw("a2");
++	  gratio_mc[obschannel-1]->SetFillColor(kGray);
++	  gratio_mc[obschannel-1]->GetYaxis()->SetRangeUser(0,int(1.5*maxratio));
++	  gratio_mc[obschannel-1]->GetXaxis()->SetRangeUser(hmc->GetXaxis()->GetXmin(),hmc->GetXaxis()->GetXmax());
++	  gratio_mc[obschannel-1]->GetYaxis()->SetTitle("Data/Pred");
++	  gratio_mc[obschannel-1]->GetYaxis()->SetTitleOffset(0.5);
++	  if(obschannel>=5) //hard coded at this moment
++	    {
++	      gratio_mc[obschannel-1]->GetXaxis()->SetTitle("Reco #pi^{0} mass [MeV]");
++	    }
++	  else gratio_mc[obschannel-1]->GetXaxis()->SetTitle("Reco neutrino energy [MeV]");
++	  gratio_mc[obschannel-1]->GetXaxis()->SetTitleSize(0.1);
++	  gratio_mc[obschannel-1]->GetXaxis()->SetLabelSize(0.1);
++	  gratio_mc[obschannel-1]->GetYaxis()->SetTitleSize(0.1);
++	  gratio_mc[obschannel-1]->GetYaxis()->SetTitleOffset(0.35);
++	  gratio_mc[obschannel-1]->GetYaxis()->SetLabelSize(0.1);
++	  gratio_data[obschannel-1]->Draw("P same");
++	  gratio_data[obschannel-1]->SetLineWidth(2);
++	  gratio_data[obschannel-1]->SetMarkerStyle(20);
++	  gratio_data[obschannel-1]->SetMarkerSize(1.5);
++	  gratio_data[obschannel-1]->SetLineColor(kBlack);
++
++	  TH1F* hist = (TH1F*)hdata->Clone("hist");
++	  hist->Reset();
++	  hist->Draw("axis same");
++
++	  TLine* line = new TLine(hmc->GetXaxis()->GetXmin(),1,hmc->GetXaxis()->GetXmax(),1);
++	  line->Draw();
++	  line->SetLineWidth(2);
++	  line->SetLineStyle(kDashed);
++	  legend2[obschannel-1] = new TLegend(0.2, 0.7, 0.8, 0.95);
++	  legend2[obschannel-1]->SetNColumns(2);
++	  legend2[obschannel-1]->AddEntry(gratio_mc[obschannel-1],"Pred stat. uncertainty (Bayesian)", "F");
++	  legend2[obschannel-1]->AddEntry(gratio_data[obschannel-1],"Data stat. uncertainty (Bayesian)", "lp");
++	  legend2[obschannel-1]->SetTextSize(0.06);
++	  legend2[obschannel-1]->SetFillStyle(0);
++	  legend2[obschannel-1]->Draw();
++
++	  if(obschannel==1) canvas[obschannel-1]->Print("selection.pdf(");
++	  else if(obschannel==nchannels) canvas[obschannel-1]->Print("selection.pdf)");
++	  else canvas[obschannel-1]->Print("selection.pdf");
++	} 
++	theApp.Run();
++      } // flag_breakdown end
+   }
+ 
+ 
+diff --git a/apps/read_TLee_v20.cxx b/apps/read_TLee_v20.cxx
+index cc94625..dfadfe7 100644
+--- a/apps/read_TLee_v20.cxx
++++ b/apps/read_TLee_v20.cxx
+@@ -259,6 +259,54 @@ int main(int argc, char** argv)
+   //Lee_test->scaleF_Lee = config_Lee::Lee_strength_for_GoF;
+   //Lee_test->Set_Collapse();
+ 
++
++    ///////////////////////// gof (for Jay)
++
++  if( 1 ) { // when looking at specific channel (CCpi0, NCpi0, etc.)
++    vector<int>vc_target_chs;
++    vc_target_chs.push_back( 1 );
++    //vc_target_chs.push_back( 4 );
++
++    vector<int>vc_support_chs;
++    vc_support_chs.push_back( 2 );
++    vc_support_chs.push_back( 3 );
++    vc_support_chs.push_back( 4 );
++    vc_support_chs.push_back( 5 );
++    vc_support_chs.push_back( 6 );
++    vc_support_chs.push_back( 7 );
++
++
++    Lee_test->Exe_Goodness_of_fit( vc_target_chs, vc_support_chs, 2 );
++  }
++
++  if( 0 ) { // when looking at lowE/highE nueCC contained by everything else
++    vector<int>vc_target_bins;
++    vector<int>vc_support_bins;
++
++
++    // lowE FC
++    for(int idx=0; idx<8; idx++){
++      vc_target_bins.push_back(idx);
++    }
++    for(int idx=8; idx<26*4+11*3; idx++){
++      vc_support_bins.push_back(idx);
++    }
++
++    /*
++    // highE FC
++    for(int idx=8; idx<26; idx++){
++      vc_target_bins.push_back(idx);
++    }
++
++    for(int idx=26; idx<26*4+11*3; idx++){
++      vc_support_bins.push_back(idx);
++    }
++    */
++    Lee_test->Exe_Goodness_of_fit_detailed( vc_target_bins, vc_support_bins, 1 );
++  }
++
++  
++  /// default
+   if( config_Lee::flag_GoF_output2file_default_0 ) {
+     file_collapsed_covariance_matrix->cd();
+ 
+diff --git a/apps/xf_cov_matrix.cxx b/apps/xf_cov_matrix.cxx
+index aebbfbc..00f5b7c 100644
+--- a/apps/xf_cov_matrix.cxx
++++ b/apps/xf_cov_matrix.cxx
+@@ -47,10 +47,11 @@ int main( int argc, char** argv )
+   if (run>17) xf_input_config_file = "./configurations/rw_sys_input.txt";
+ 
+   CovMatrix cov("./configurations/cov_input.txt", xf_input_config_file, "./configurations/xf_file_ch.txt", "./configurations/rw_cv_input.txt");
+-  // cov.add_disabled_ch_name("BG_nueCC_FC_overlay");
+-  // cov.add_disabled_ch_name("BG_nueCC_PC_overlay");
+-  // cov.add_disabled_ch_name("BG_nueCC_FC_dirt");
+-  // cov.add_disabled_ch_name("BG_nueCC_PC_dirt");
++  cov.add_disabled_ch_name("BG_nueCC_FC_overlay");
++  cov.add_disabled_ch_name("BG_nueCC_PC_overlay");
++  //cov.add_disabled_ch_name("BG_nueCC_FC_dirt");
++  //cov.add_disabled_ch_name("BG_nueCC_PC_dirt");
++
+   if (flag_osc) cov.add_osc_config();
+   
+   // special weights ...
+diff --git a/inc/WCPLEEANA/Configure_Lee.h b/inc/WCPLEEANA/Configure_Lee.h
+index 65c0865..a8bfbf4 100644
+--- a/inc/WCPLEEANA/Configure_Lee.h
++++ b/inc/WCPLEEANA/Configure_Lee.h
+@@ -59,22 +59,29 @@ namespace config_Lee
+   */
+ 
+ 
+-  
++  /*
+   TString spectra_file = "./new_TLee_input_opendata5e19/merge.root";
+   TString flux_Xs_directory = "./new_TLee_input_opendata5e19/flux_Xs/";
+   TString detector_directory = "./new_TLee_input_opendata5e19/det/";
+   TString mc_directory = "./new_TLee_input_opendata5e19/mc_stat/";
++  */
+ 
+-
++  TString spectra_file = "/home/jjo/work/uboone/LEEana/merge.root";
++  TString flux_Xs_directory = "/home/jjo/work/uboone/LEEana/hist_rootfiles/XsFlux/";
++  TString detector_directory = "/home/jjo/work/uboone/LEEana/hist_rootfiles/DetVar/";
++  TString mc_directory = "/home/jjo/work/uboone/LEEana/mc_stat/";
+   
+-  int channels_observation = 7;// data channels (=hdata_obsch_# in spectra_file above)
++
++
++  int channels_observation = 14;// data channels (=hdata_obsch_# in spectra_file above)
+                                // which is equal to the channels after collapse
+ 
+   int syst_cov_flux_Xs_begin = 1;// files in flux_Xs_directory above
+-  int syst_cov_flux_Xs_end   = 19;//cov_18.root is uncorrelated reweighting and cov_19.root is correlated
++  int syst_cov_flux_Xs_end   = 17;//cov_18.root is uncorrelated reweighting and cov_19.root is correlated
++  //int syst_cov_flux_Xs_end   = 19;//cov_18.root is uncorrelated reweighting and cov_19.root is correlated
+  
+   int syst_cov_mc_stat_begin = 0;// files in mc_directory above
+-  int syst_cov_mc_stat_end   = 99;
++  int syst_cov_mc_stat_end   = 0;
+    
+ 
+   /// some places may need to be changed when use different file-formats
+@@ -94,19 +101,20 @@ namespace config_Lee
+   bool flag_syst_detector   = 1;
+   bool flag_syst_additional = 1;
+   bool flag_syst_mc_stat    = 1;
++
+   bool flag_syst_reweight        = 0;
+   bool flag_syst_reweight_cor    = 0;
+ 
+ 
+   double Lee_strength_for_outputfile_covariance_matrix = 0;
+   
+-  bool flag_plotting_systematics   = 0;
++  bool flag_plotting_systematics   = 1;
+   
+   ////////// goodness of fit
+   
+   double Lee_strength_for_GoF         = 0;
+ 
+-  bool flag_GoF_output2file_default_0 = 1;
++  bool flag_GoF_output2file_default_0 = 0;
+ 
+   bool flag_lookelsewhere             = 0;
+   
+diff --git a/inc/WCPLEEANA/cuts.h b/inc/WCPLEEANA/cuts.h
+index c51450c..8bdd070 100644
+--- a/inc/WCPLEEANA/cuts.h
++++ b/inc/WCPLEEANA/cuts.h
+@@ -281,6 +281,16 @@ double LEEana::get_kine_var(KineInfo& kine, EvalInfo& eval, PFevalInfo& pfeval,
+   //  }else
+   if (var_name == "kine_reco_Enu"){
+     return get_reco_Enu_corr(kine, flag_data);
++  }else if (var_name == "L_o_E_bnb"){
++    double baseline=0;
++    if(flag_data){baseline=480;}else{baseline = pfeval.mcflux_dk2gen+pfeval.mcflux_gen2vtx;}
++    if(get_reco_Enu_corr(kine, flag_data)>0){
++      return baseline/get_reco_Enu_corr(kine, flag_data);}else{return 0;}
++  }else if (var_name == "L_o_E_numi"){
++    double baseline=0;
++    if(flag_data){baseline=680;}else{baseline = pfeval.mcflux_dk2gen+pfeval.mcflux_gen2vtx;}
++    if(get_reco_Enu_corr(kine, flag_data)>0){
++      return baseline/get_reco_Enu_corr(kine, flag_data);}else{return 0;}
+   }else if (var_name == "reco_showerKE"){
+     return get_reco_showerKE_corr(pfeval, flag_data) * 1000.;
+   }else if (var_name == "kine_reco_Eproton"){
+@@ -2873,11 +2883,11 @@ bool LEEana::get_cut_pass(TString ch_name, TString add_cut, bool flag_data, Eval
+     else return false;
+ 
+  // generic selection nu PC+FC 1 obs channel   
+-  }else if (ch_name == "generic_nu_overlay" || ch_name == "BG_generic_nu_ext" || ch_name =="BG_generic_nu_dirt" || ch_name == "generic_nu_bnb"){
++  }else if (ch_name == "generic_nu_overlay" || ch_name == "BG_generic_nu_ext" || ch_name =="BG_generic_nu_dirt" || ch_name == "generic_nu_bnb" || ch_name == "generic_nu_overlay_numi" || ch_name == "generic_intrinsic_nue_overlay_numi" || ch_name == "BG_generic_nu_ext_numi" || ch_name == "BG_generic_nu_dirt_numi" || ch_name == "generic_nu_numi"){
+     if (flag_generic) return true;
+     else return false;
+  // numuCC selection PC+FC 1 obs channel   
+-  }else if (ch_name == "numuCC_overlay" || ch_name == "BG_numuCC_ext" || ch_name =="BG_numuCC_dirt" || ch_name == "numuCC_bnb"){
++  }else if (ch_name == "numuCC_overlay" || ch_name == "BG_numuCC_ext" || ch_name =="BG_numuCC_dirt" || ch_name == "numuCC_bnb" || ch_name == "numuCC_numi" || ch_name == "numuCC_overlay_numi" || ch_name == "BG_numuCC_ext_numi" || ch_name == "BG_numuCC_dirt_numi"){
+     if (flag_numuCC) return true;
+     else return false;
+   }else if (ch_name == "numuCC_overlay_fc" || ch_name == "BG_numuCC_ext_fc" || ch_name =="BG_numuCC_dirt_fc" || ch_name == "numuCC_bnb_fc"){
+diff --git a/scripts/extractNuMIGeometryWeights.C b/scripts/extractNuMIGeometryWeights.C
+index e28ed3f..ae462d7 100644
+--- a/scripts/extractNuMIGeometryWeights.C
++++ b/scripts/extractNuMIGeometryWeights.C
+@@ -414,7 +414,7 @@ void extractNuMIGeometryWeights(string path_to_CV, string path_to_weightHistos,s
+       }
+     }
+ 
+-    if(truth_nuPdg==14 && hornMode=="RHC"){
++    if(truth_nuPdg==12 && hornMode=="RHC"){
+       for (size_t j=0; j<50; j++) {
+         mcweight->push_back(1+sqrt(10)*(-1+h_nue_RHC_variation1->GetBinContent(h_nue_RHC_variation1->FindBin(truth_nuEnergy/1000))));
+         mcweight->push_back(1+sqrt(10)*(-1+h_nue_RHC_variation2->GetBinContent(h_nue_RHC_variation2->FindBin(truth_nuEnergy/1000))));
+@@ -439,7 +439,7 @@ void extractNuMIGeometryWeights(string path_to_CV, string path_to_weightHistos,s
+       }
+     }
+ 
+-    if(truth_nuPdg==-14 && hornMode=="RHC"){
++    if(truth_nuPdg==-12 && hornMode=="RHC"){
+       for (size_t j=0; j<50; j++) {
+         mcweight->push_back(1+sqrt(10)*(-1+h_nuebar_RHC_variation1->GetBinContent(h_nuebar_RHC_variation1->FindBin(truth_nuEnergy/1000))));
+         mcweight->push_back(1+sqrt(10)*(-1+h_nuebar_RHC_variation2->GetBinContent(h_nuebar_RHC_variation2->FindBin(truth_nuEnergy/1000))));
+diff --git a/src/TLee.cxx b/src/TLee.cxx
+index d6ed872..27f8fb1 100644
+--- a/src/TLee.cxx
++++ b/src/TLee.cxx
+@@ -2430,8 +2430,58 @@ void TLee::Set_Spectra_MatrixCov()
+   cout<<endl<<" ---> Set_Spectra_MatrixCov"<<endl<<endl;
+   TString roostr = "";
+ 
+-  ////////////////////////////////////// pred
++
++  //// numi
++  /*
++  map_input_spectrum_ch_str[1] = "nueCC_FC_norm";
++  map_input_spectrum_ch_str[2] = "nueCC_PC_norm";
++  map_input_spectrum_ch_str[3] = "numuCC_FC_norm";
++  map_input_spectrum_ch_str[4] = "numuCC_PC_norm";
++  map_input_spectrum_ch_str[5] = "CCpi0_FC_norm";
++  map_input_spectrum_ch_str[6] = "CCpi0_PC_norm";
++  map_input_spectrum_ch_str[7] = "NCpi0_norm";
++  map_input_spectrum_ch_str[8]= "nueCC_FC_ext";
++  map_input_spectrum_ch_str[9]= "nueCC_PC_ext";
++  map_input_spectrum_ch_str[10]= "numuCC_FC_ext";
++  map_input_spectrum_ch_str[11]= "numuCC_PC_ext";
++  map_input_spectrum_ch_str[12]= "CCpi0_FC_ext";
++  map_input_spectrum_ch_str[13]= "CCpi0_PC_ext";
++  map_input_spectrum_ch_str[14]= "NCpi0_ext";
++  */
++  /// BNB+NuMI
++  
++  map_input_spectrum_ch_str[1] = "nueCC_FC_norm_bnb";
++  map_input_spectrum_ch_str[2] = "nueCC_PC_norm_bnb";
++  map_input_spectrum_ch_str[3] = "numuCC_FC_norm_bnb";
++  map_input_spectrum_ch_str[4] = "numuCC_PC_norm_bnb";
++  map_input_spectrum_ch_str[5] = "CCpi0_FC_norm_bnb";
++  map_input_spectrum_ch_str[6] = "CCpi0_PC_norm_bnb";
++  map_input_spectrum_ch_str[7] = "NCpi0_norm_bnb";
++  map_input_spectrum_ch_str[8]= "nueCC_FC_ext_bnb";
++  map_input_spectrum_ch_str[9]= "nueCC_PC_ext_bnb";
++  map_input_spectrum_ch_str[10]= "numuCC_FC_ext_bnb";
++  map_input_spectrum_ch_str[11]= "numuCC_PC_ext_bnb";
++  map_input_spectrum_ch_str[12]= "CCpi0_FC_ext_bnb";
++  map_input_spectrum_ch_str[13]= "CCpi0_PC_ext_bnb";
++  map_input_spectrum_ch_str[14]= "NCpi0_ext_bnb";
++
++  map_input_spectrum_ch_str[15] = "nueCC_FC_norm_numi";
++  map_input_spectrum_ch_str[16] = "nueCC_PC_norm_numi";
++  map_input_spectrum_ch_str[17] = "numuCC_FC_norm_numi";
++  map_input_spectrum_ch_str[18] = "numuCC_PC_norm_numi";
++  map_input_spectrum_ch_str[19] = "CCpi0_FC_norm_numi";
++  map_input_spectrum_ch_str[20] = "CCpi0_PC_norm_numi";
++  map_input_spectrum_ch_str[21] = "NCpi0_norm_numi";
++  map_input_spectrum_ch_str[22]= "nueCC_FC_ext_numi";
++  map_input_spectrum_ch_str[23]= "nueCC_PC_ext_numi";
++  map_input_spectrum_ch_str[24]= "numuCC_FC_ext_numi";
++  map_input_spectrum_ch_str[25]= "numuCC_PC_ext_numi";
++  map_input_spectrum_ch_str[26]= "CCpi0_FC_ext_numi";
++  map_input_spectrum_ch_str[27]= "CCpi0_PC_ext_numi";
++  map_input_spectrum_ch_str[28]= "NCpi0_ext_numi";
+   
++  ////////////////////////////////////// pred
++  /*
+   map_input_spectrum_ch_str[1] = "nueCC_FC_norm";
+   map_input_spectrum_ch_str[2] = "nueCC_PC_norm";
+   map_input_spectrum_ch_str[3] = "numuCC_FC_norm";
+@@ -2452,7 +2502,7 @@ void TLee::Set_Spectra_MatrixCov()
+   /// flag for LEE channels corresponding to the cov_input.txt
+   map_Lee_ch[8] = 1;
+   map_Lee_ch[9] = 1;
+-  
++  */
+ 
+   ///////////////////////////////////////
+ 
+diff --git a/src/mcm_2.h b/src/mcm_2.h
+index ca22d7d..9cfde7d 100644
+--- a/src/mcm_2.h
++++ b/src/mcm_2.h
+@@ -1,5 +1,3 @@
+-#include "TRandom.h"
+-#include "TRandom3.h"
+ 
+ void LEEana::CovMatrix::gen_xf_cov_matrix(int run, std::map<int, TH1F*>& map_covch_hist, std::map<TString, TH1F*>& map_histoname_hist, TVectorD* vec_mean,  TMatrixD* cov_xf_mat){
+   // prepare the maps ... name --> no,  covch, lee
+@@ -689,16 +687,6 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+   T_KINEvars->SetBranchStatus("kine_pio_phi_2",1);
+   T_KINEvars->SetBranchStatus("kine_pio_dis_2",1);
+   T_KINEvars->SetBranchStatus("kine_pio_angle",1);
+-  if (T_KINEvars->GetBranch("vlne_v4_numu_full_primaryE")) {
+-    T_KINEvars->SetBranchStatus("vlne_v4_numu_full_primaryE",1);
+-    T_KINEvars->SetBranchStatus("vlne_v4_numu_full_totalE",1);
+-    T_KINEvars->SetBranchStatus("vlne_v4_numu_partial_primaryE",1);
+-    T_KINEvars->SetBranchStatus("vlne_v4_numu_partial_totalE",1);
+-    // T_KINEvars->SetBranchStatus("vlne_nue_full_primaryE",1);
+-    // T_KINEvars->SetBranchStatus("vlne_nue_full_totalE",1);
+-    // T_KINEvars->SetBranchStatus("vlne_nue_partial_primaryE",1);
+-    // T_KINEvars->SetBranchStatus("vlne_nue_partial_totalE",1);
+-  }
+ 
+   T_PFeval->SetBranchStatus("*",0);
+   T_PFeval->SetBranchStatus("reco_nuvtxX",1);
+@@ -733,12 +721,6 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+     T_PFeval->SetBranchStatus("mcflux_gen2vtx",1);
+     T_PFeval->SetBranchStatus("mcflux_ndecay",1);
+   }
+-  if (T_PFeval->GetBranch("truth_startMomentum")){
+-    T_PFeval->SetBranchStatus("truth_Ntrack",1);
+-    T_PFeval->SetBranchStatus("truth_pdg",1); 
+-    T_PFeval->SetBranchStatus("truth_mother",1); 
+-    T_PFeval->SetBranchStatus("truth_startMomentum",1); 
+-  }
+ 
+   WeightInfo weight;
+   TTree *T_weight = (TTree*)file->Get("wcpselection/T_weight");
+@@ -779,11 +761,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+   weight.reinteractions_proton_Geant4 = new std::vector<float>; 
+   
+   TString option;
+-  if (rw_type == 1){
+-    option = "reweight";
+-  }else if (rw_type == 2){
+-    option = "reweight_cor";
+-  }else if (T_weight->GetBranch("expskin_FluxUnisim")){
++  if (T_weight->GetBranch("expskin_FluxUnisim")){
+     option = "expskin_FluxUnisim";
+   }else if (T_weight->GetBranch("horncurrent_FluxUnisim")){
+     option = "horncurrent_FluxUnisim";
+@@ -873,11 +851,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+     }
+     // apply oscillation ...
+     std::get<0>(event_info) *= osc_weight;
+-    //apply reweight
+-    double reweight = get_weight("add_weight", eval, pfeval, kine, tagger, get_rw_info());//automatically 1 if reweighting is not applied
+-    std::get<0>(event_info) *= reweight; 
+-
+- 
++    
+     if (std::get<4>(event_info).size()>0){
+       if (option == "expskin_FluxUnisim"){
+ 	std::get<2>(event_info).resize(weight.expskin_FluxUnisim->size());
+@@ -1050,39 +1024,7 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+ 	  for (size_t j=0; j!= weight.reinteractions_proton_Geant4->size(); j++){
+ 	    std::get<2>(event_info).at(j) = weight.reinteractions_proton_Geant4->at(j) - 1.0;
+ 	  }
+-        }
+-	
+-      }else if (option == "reweight"){
+-        std::get<2>(event_info).resize(1000);
+-        std::get<3>(event_info).push_back(1000);
+-        if(!(flag_reweight)) reweight = get_weight("add_weight", eval, pfeval, kine, tagger, get_rw_info(true));
+-        for (size_t j=0;j!=1000;j++){
+-          if(flag_reweight){
+-            if (weight.weight_cv>0 && reweight!=1){
+-              gRandom->SetSeed(j*reweight*77777);
+-              double rand = gRandom->Gaus(reweight,abs(1-reweight));
+-              std::get<2>(event_info).at(j) = (rand-reweight)/reweight;
+-            }else std::get<2>(event_info).at(j) = 0;
+-          }else{
+-            gRandom->SetSeed(j*reweight*77777);
+-            double rand = gRandom->Gaus(1,abs(1-reweight));
+-            std::get<2>(event_info).at(j) = rand-1;
+-          }
+-        }
+-      }else if (option == "reweight_cor"){
+-        std::get<2>(event_info).resize(1);
+-        std::get<3>(event_info).push_back(1);
+-        if(flag_reweight){
+-          if (weight.weight_cv>0 && reweight!=1){
+-            std::get<2>(event_info).at(0) = (1-reweight)/reweight;
+-          }else{
+-            std::get<2>(event_info).at(0) = 0;
+-          }
+-        }else{
+-           reweight = get_weight("add_weight", eval, pfeval, kine, tagger, get_rw_info(true));
+-           std::get<2>(event_info).at(0) = reweight-1;
+-        }
+-
++	}
+       }else if (option == "UBGenieFluxSmallUni"){
+ 	int acc_no = 0;
+ 	std::get<2>(event_info).resize(weight.All_UBGenie->size());
+@@ -1298,10 +1240,6 @@ std::pair<std::vector<int>, std::vector<int> > LEEana::CovMatrix::get_events_wei
+     sup_lengths.push_back(1000);
+   }else if (option == "reinteractions_proton_Geant4"){
+     sup_lengths.push_back(1000);
+-  }else if (option == "reweight"){
+-    sup_lengths.push_back(1000);
+-  }else if (option == "reweight_cor"){
+-    sup_lengths.push_back(1);
+   }else if (option == "UBGenieFluxSmallUni"){
+     sup_lengths.push_back(600); // all_ubgenie
+     sup_lengths.push_back(1);   // AxFFCCQEshape_UBGenie-

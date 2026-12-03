@@ -104,6 +104,23 @@ BNB signal block (rows 26*14..26*21-1) := BNB overlay block (0..26*7-1),
 NuMI signal block := NuMI overlay block, including the corresponding
 cross-blocks ("hack oscillation: use the intrinsic").
 
+## 3b. Known internal inconsistency of the Nature input set (document this)
+
+The MC-stat file 0.log carries the PRE-PATCH NuMI statistics: its column 3
+disagrees with the merge.root CV in 71 bins, all in the seven NuMI channels
+(BNB matches to 1e-5), with per-channel ratios 0.959-1.028 and per-bin spread
+0.86-1.09 in the (Enu, baseline)-dependent shape of the NuMI flux patch.
+History: the patch regenerated merge.root's NuMI CV; 0.log was never
+regenerated. Quantified impact had production used a consistent post-patch
+0.log: median NuMI per-bin total-variance shift 0.3%, 90th percentile 3%,
+worst single bin 19% (9% on the error, an MC-stat-dominated low-population
+bin); curve-level effect far below the published curves' own MC precision.
+Consequences: (a) exact reproduction of the published curves requires using
+this 0.log AS-IS (we do); (b) anyone REGENERATING inputs (TLee rerun) gets a
+consistent post-patch 0.log and will see this difference: it is expected and
+benign (first observed by Shanshan Zhai, 2026-12-03, confirmed here);
+(c) future analyses reusing the set should regenerate 0.log.
+
 ## 4. Open items for the full document
 
 - DetVar run coverage RESOLVED: run1 + run3/run3b only (det_input config);

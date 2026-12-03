@@ -163,3 +163,15 @@ is against a PRE-patch 0.log, or acceptance of the difference with this
 explanation. Confirmatory test queued for Phase 5: build the CV from the
 pre-patch vintage (BNBNuMI_TOsc_input2/merge.root or numi_before_flux_patch
 checkouts) and check it matches 0.log column 3 in the NuMI block.
+
+## Production snapshot unpacked (2026-12-03): the hack record is complete
+
+The rescued tarballs contain the production worktrees WITH their uncommitted
+modifications: LEEana main@a401506 + 77 modified files, wcp-uboone-bdt
+main@f30d566 + 16 modified files (merge_hist, xf_cov_matrix, det_cov_matrix,
+read_TLee_v20, TLee.cxx, Configure_Lee.h, cuts.h, mcm_2.h,
+extractNuMIGeometryWeights.C, convert_checkout_hist.cxx: the latter carries
+the eventlist machinery commented out, matching our rescued variants).
+Full diffs archived in-repo: ToAll_basic_nospeedup/prod_diffs/. Phase 5
+recipe is therefore exact: checkout the two commits, apply the two diffs,
+run the documented stages.

@@ -78,6 +78,7 @@ static TMatrixD pearson_inv(const TMatrixD &P, const TMatrixD &S)
 int main(int argc, char** argv)
 {
   int ijob=0, njobs=1, ntoys=7000, nsm=500, n_t24=50, num_dm2=60, num_amp=60, onerow=-1, crn=0, fcmode=0, toyflip=0, toyclip=0, submode=0, asimovdata=0, smdata=0, fcsel=0, plane=0;
+  double amplo_opt = 0;// 0 = default per plane
   double toythresh = 2;
   double t14max = 1.0, t24max = 1.0;// official lattice bounds: 0.9963 / 0.955
   TString fluxdir_override = "";// test stale-flux hypothesis: alternate XsFlux_edit dir
@@ -102,6 +103,7 @@ int main(int argc, char** argv)
     if( strcmp(argv[i],"-smdata")==0 ){ stringstream c(argv[i+1]); c>>smdata; }
     if( strcmp(argv[i],"-fcsel")==0 ){ stringstream c(argv[i+1]); c>>fcsel; }
     if( strcmp(argv[i],"-plane")==0 ){ stringstream c(argv[i+1]); c>>plane; }
+    if( strcmp(argv[i],"-amplo")==0 ){ stringstream c(argv[i+1]); c>>amplo_opt; }
     if( strcmp(argv[i],"-toythresh")==0 ){ stringstream c(argv[i+1]); c>>toythresh; }
     if( strcmp(argv[i],"-t14max")==0 ){ stringstream c(argv[i+1]); c>>t14max; }
     if( strcmp(argv[i],"-t24max")==0 ){ stringstream c(argv[i+1]); c>>t24max; }
@@ -117,7 +119,7 @@ int main(int argc, char** argv)
   gROOT->SetBatch(1);
 
   const int    NUM_dm2 = num_dm2;  const double DM2_LO = -2, DM2_HI = 2;
-  const int    NUM_amp = num_amp;  const double AMP_LO = (plane==1)? -2.4 : -4, AMP_HI = 0;
+  const int    NUM_amp = num_amp;  const double AMP_LO = (amplo_opt!=0)? amplo_opt : ((plane==1)? -2.4 : -4), AMP_HI = 0;
   TH1D *h1d_dm2 = new TH1D("h1d_dm2", "", NUM_dm2, DM2_LO, DM2_HI);
   TH1D *h1d_amp = new TH1D("h1d_amp", "", NUM_amp, AMP_LO, AMP_HI);
 

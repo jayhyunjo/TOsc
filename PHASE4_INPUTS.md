@@ -127,7 +127,9 @@ benign (first observed by Shanshan Zhai, 2026-12-03, confirmed here);
   run2 is covered by the fractional covariances of run1/run3 applied to the
   full-run prediction (standard WC practice; state explicitly in final doc).
 - The LY-vs-WMdEdx discrepancy above.
-- POT normalisations per sample (pot files in LEEana; tabulate).
+- POT normalisations: MC-sample POT extracted from the certified checkout
+  files (ToAll_basic_nospeedup/pot_table.txt, 2026-12-03). Data/EXT POT and
+  trigger counts still to tabulate from the LEEana pot files.
 - Upstream provenance: which productions (uboonegpvm paths / SAM definitions)
   produced the checkout files; the processed_checkout_rootfiles universes
   referenced by xf_input.txt.TOscInput.

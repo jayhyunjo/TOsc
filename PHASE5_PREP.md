@@ -160,9 +160,13 @@ reproduction keeps it as-is.
 Phase 5 verification consequence: a regenerated 0.log (as Shanshan did) will
 legitimately differ from Nature's in the NuMI block: the correct comparison
 is against a PRE-patch 0.log, or acceptance of the difference with this
-explanation. Confirmatory test queued for Phase 5: build the CV from the
-pre-patch vintage (BNBNuMI_TOsc_input2/merge.root or numi_before_flux_patch
-checkouts) and check it matches 0.log column 3 in the NuMI block.
+explanation. Confirmatory test attempted 2026-12-03 with BNBNuMI_TOsc_input2/merge.root:
+INCONCLUSIVE: input2's merge is NOT the pre-patch sibling (it differs from
+the confirmed merge by up to 99% in some bins: a different production lineage),
+and 0.log matches neither vintage bin-by-bin. The patch-shaped ratio pattern
+remains the leading explanation but is UNCONFIRMED. Proper test, queued for
+Phase 5 execution: regenerate the CV with TLee from the
+numi_before_flux_patch checkout tree and compare to 0.log column 3.
 
 ## Production snapshot unpacked (2026-12-03): the hack record is complete
 

@@ -711,3 +711,18 @@ Band-resolved verdict vs published:
 Both observables, one production-fidelity run, every band within the MC floor.
 This is the frozen result: output_3p1_fcfinal2 / contour_3p1_fcfinal2.root /
 verdict_*_fcfinal2.png / fcfinal2_compare.txt / phase1_readout.txt.
+
+## Phase 3 (ee disappearance) status 2026-12-03
+
+Validation rows (fcsel 3, plane 1), ratios to published:
+  reduced stats  r40 data 0.980 med 0.974 | r47 1.009/0.958 | r52 1.013/0.955 | r61 1.015/0.963
+  prod stats     r47 1.009/0.962 | r61 1.010/0.962
+  uncapped toys  r47 0.987/0.965 | r61 0.967/0.959   (fcsel 0: NOT the cause here)
+  axis 1e-2 base r47 1.003/0.960 | r61 0.995/0.948   (lattice pitch: not the cause)
+DATA reproduces (0.99-1.02); MEDIAN uniformly 4-5% strong at every dm2 tested,
+insensitive to the two knobs that mattered in the appearance plane.
+Published ee median/asimov ratio is 0.46-0.72 (vs 0.6-0.7 in appearance), so
+the ee toy distributions are strongly non-Gaussian too: the residual is in the
+per-toy ensemble behaviour, the one detail we emulate rather than copy.
+HELD: no production grid until this is understood. Asked Xiangpan (2026-12-03)
+for the step_3 fit source and the ee-plane zz_results_pvalue_map equivalent.

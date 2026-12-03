@@ -94,3 +94,6 @@ dump_fig1: dump_fig1.o $(DIR_SRC)/TOsc.o
 
 dump_sf1: dump_sf1.o $(DIR_SRC)/TOsc.o
 	$(CC) -o $@ dump_sf1.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2
+
+dump_cv_alt: dump_cv_alt.o $(DIR_SRC)/TOsc.o
+	$(CC) -o $@ dump_cv_alt.o $(DIR_SRC)/TOsc.o $(LDFLAGS) -lMinuit2

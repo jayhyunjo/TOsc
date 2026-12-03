@@ -698,3 +698,16 @@ fit already validated against his data map (+0.005 at rows 56-78). Corrected
 grid: final_fcsel3_grid.sh -> output_3p1_fcfinal2, t=10000 m=1000, log
 fcfinal2.log, marker FCFINAL2 COMPLETE, ETA ~Wed morning EST. Readout rule:
 BAND-RESOLVED comparison (band-resolved-veto memory).
+
+## 2026-12-03: PHASE 1 CONFIRMED. The reproduction is final.
+
+fcfinal2 (fcsel 3, production statistics) complete 2026-12-02 23:48.
+Band-resolved verdict vs published:
+  DATA band means: 1.013 / 1.005 / 0.989 / 0.999 (0.03-0.3/0.3-2/2-8/8-80 eV2)
+    mean |log ratio| 0.0526, better than every previous run (floor was 0.0577)
+  MEDIAN: 0.95-1.06 at all 13 sampled dm2 (kink 1.02); mean |log ratio| 0.0272
+  EDGES: -1s 0.95-1.07, +1s 0.94-1.05, -2s 0.93-1.05, +2s 0.99-1.10
+  Distributions on production files: 0.003-0.013 dex (row 47), 0.009-0.026 (61)
+Both observables, one production-fidelity run, every band within the MC floor.
+This is the frozen result: output_3p1_fcfinal2 / contour_3p1_fcfinal2.root /
+verdict_*_fcfinal2.png / fcfinal2_compare.txt / phase1_readout.txt.

@@ -312,13 +312,24 @@ production: kink median 1.029 (clean construction: 1.18; production files
 rebuilt: 1.022), plateau 1.006, per-toy crossing distribution on production's
 to <0.01 dex.
 
+One refinement after that run: the lattice caps belong to the toy fits only
+(they emulate the production Minuit fits' locality); the DATA fit explores the
+full physical family (validated per-point against production's data map). This
+is `-fcsel 3`, and the definitive run is:
+
 ```bash
-# definitive production-fidelity run (started 2026-11-27, ~2.5 days on 19 cores)
+# THE definitive run (completed 2026-12-02): both observables confirmed
 for j in $(seq 0 18); do ./scan_3p1_exact -j $j -n 19 -t 10000 -m 1000 -k 50 \
-    -gdm2 80 -gamp 60 -toyclip 0 -t14max 0.9963 -t24max 0.955 -fc 2 \
-    -o output_3p1_fcfinal > logs_fcfinal/job_$j.log 2>&1 & done; wait
-root -l -b -q 'plot_3p1_exact.C("output_3p1_fcfinal", 80, 60)'
+    -gdm2 80 -gamp 60 -toyclip 0 -fc 2 -fcsel 3 \
+    -o output_3p1_fcfinal2 > logs_fcfinal2/job_$j.log 2>&1 & done; wait
+root -l -b -q 'plot_3p1_exact.C("output_3p1_fcfinal2", 80, 60)'
 ```
+
+**Final verdict vs the published curves** (band-resolved): data band means
+1.013 / 1.005 / 0.989 / 0.999 across 0.03-0.3 / 0.3-2 / 2-8 / 8-80 eV2
+(mean |log ratio| 0.053); median 0.95-1.06 at every dm2 (kink 1.02, mean
+|log ratio| 0.027); 1sigma edges within 7%, 2sigma within 10%; per-toy
+crossing distributions on the production intermediates to 0.01-0.03 dex.
 
 ### Performance note
 

@@ -726,3 +726,21 @@ the ee toy distributions are strongly non-Gaussian too: the residual is in the
 per-toy ensemble behaviour, the one detail we emulate rather than copy.
 HELD: no production grid until this is understood. Asked Xiangpan (2026-12-03)
 for the step_3 fit source and the ee-plane zz_results_pvalue_map equivalent.
+
+## ee diagnostics 2026-12-03 evening
+
+ASIMOV-as-data (ee plane, fcsel 3) vs published graph_95_00002 ("gh_asimov"):
+  row 47 (2.371): ours 0.3282 vs 0.2973 -> 1.104
+  row 61 (11.885): ours 0.4853 vs 0.4492 -> 1.080
+So in the ee plane our ASIMOV curve is 8-10% WEAK while our MEDIAN is 4-5%
+STRONG and our DATA curve is right. The two sensitivity observables miss in
+OPPOSITE directions, i.e. our ee toy distribution has a different SHAPE, not a
+shift: ours med/asimov = 0.477 at row 47 vs published 0.547. (In appearance
+the analogous numbers agreed to 1-2% once the construction was right.)
+This is now a shape question about the per-toy ensembles in this plane, which
+is exactly what Xiangpan's ee pvalue map would settle in one comparison.
+
+INVALID TEST, for the record: the fc0 (fixed-hypothesis) ee run produced no
+crossings because the ee family is wired only into the fc2 code path; the
+non-FC path still builds the appearance family. Wiring it there is ~20 lines
+if that hypothesis is worth testing after his reply.

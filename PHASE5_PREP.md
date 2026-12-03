@@ -140,3 +140,26 @@ file opens cleanly in ROOT with the full detvar structure (paired *_cv /
 secured locally. FOLLOW-UP for Jay: replace or delete the corrupt dCache
 copy on scratch so nobody else trips on it (good copies now exist on xqian
 and aswork).
+
+## MC-stat discrepancy (Shanshan, 2026-12-03): CONFIRMED and explained
+
+Shanshan regenerated the TLee stage and found the NuMI MC-stat component
+inconsistent with Nature's, and an INTERNAL inconsistency in Nature's own set
+(0.log column 3 should equal the merge.root CV but does not in some bins).
+Verified locally on the certified set: 71 bins disagree >1%, ALL in the seven
+NuMI channels, ZERO in BNB (BNB channel totals match to 1e-5). Per-channel
+0.log/merge ratios: nueFC 1.011, nuePC 1.028, numuFC 0.983, numuPC 0.980,
+CCpi0FC 0.998, CCpi0PC 0.995, NCpi0 0.959; per-bin spread 0.86-1.09,
+non-uniform in energy: the fingerprint of the (Enu, baseline)-dependent NuMI
+flux patch. CONCLUSION: when the flux patch regenerated merge.root's NuMI CV,
+0.log (MC-stat) was NEVER regenerated: Nature's 0.log carries the PRE-PATCH
+NuMI statistics. Not an adjustment by Jay; a production vintage artifact.
+Impact on results: tiny (MC-stat is a small diagonal addition to the
+covariance); the published curves were produced WITH this 0.log, so an exact
+reproduction keeps it as-is.
+Phase 5 verification consequence: a regenerated 0.log (as Shanshan did) will
+legitimately differ from Nature's in the NuMI block: the correct comparison
+is against a PRE-patch 0.log, or acceptance of the difference with this
+explanation. Confirmatory test queued for Phase 5: build the CV from the
+pre-patch vintage (BNBNuMI_TOsc_input2/merge.root or numi_before_flux_patch
+checkouts) and check it matches 0.log column 3 in the NuMI block.

@@ -114,4 +114,11 @@ cross-blocks ("hack oscillation: use the intrinsic").
 - Upstream provenance: which productions (uboonegpvm paths / SAM definitions)
   produced the checkout files; the processed_checkout_rootfiles universes
   referenced by xf_input.txt.TOscInput.
-- The exact TLee version/commit used for the Nature merge stage.
+- TLee vintage RESOLVED from the rescued production tarballs
+  (gpvm_rescue/configuration_check_20261116, snapshot 2026-11-16):
+    LEEana          HEAD = main @ a4015069f422b6d1e81552beba12d707ea7425d6
+    wcp-uboone-bdt  HEAD = main @ f30d5663519f154af5fcd17abfa23cbe02702315
+  (full .git histories preserved inside the tarballs; note the snapshot is
+  the configuration-check vintage Jay archived, i.e. the state used for the
+  2026-11 verification: confirm with Xiangpan if the 2024 production commit
+  must be distinguished from it).
